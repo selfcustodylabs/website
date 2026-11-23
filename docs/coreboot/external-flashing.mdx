@@ -15,7 +15,7 @@ External flashing is needed in three cases. The stock firmware locks the ME regi
 
 ## Step 1: Put serprog on the Pico
 
-Step 1 puts serprog, the open-source firmware that turns a Raspberry Pi Pico into an SPI programmer that flashrom drives over USB, on the Pico. Libreboot publishes serprog prebuilt and signed with each of its releases, so you can download it without Libreboot's build system. The commands are for Libreboot 26.10rev16, the current release as of November 2026.
+Step 1 puts serprog, the open-source firmware that turns a Raspberry Pi Pico into an SPI programmer that flashrom drives over USB, on the Pico. Libreboot publishes serprog prebuilt and signed with each of its releases, so you can download it without Libreboot's build system. The commands are for Libreboot 26.11rev4, the current release as of November 2026.
 
 Use Libreboot's serprog, not the original pico-serprog it was forked from. The original puts chip select on GP1 instead of GP5, so it would not match the wiring in step 2.
 
@@ -23,9 +23,9 @@ Download the serprog archive and its signature from a Libreboot mirror, and Libr
 
 ```bash
 mkdir -p ~/serprog && cd ~/serprog
-MIRROR=https://www.mirrorservice.org/sites/libreboot.org/release/stable/26.10rev16/roms
-curl -O $MIRROR/libreboot-26.10rev16-pico-serprog-default.tar.xz
-curl -O $MIRROR/libreboot-26.10rev16-pico-serprog-default.tar.xz.sig
+MIRROR=https://www.mirrorservice.org/sites/libreboot.org/release/stable/26.11rev4/roms
+curl -O $MIRROR/libreboot-26.11rev4-pico-serprog-default.tar.xz
+curl -O $MIRROR/libreboot-26.11rev4-pico-serprog-default.tar.xz.sig
 curl -O https://libreboot.org/lbkey.asc
 ```
 
@@ -33,13 +33,13 @@ Any HTTPS mirror on [Libreboot's download page](https://libreboot.org/download.h
 
 ```bash
 gpg --import lbkey.asc
-gpg --verify libreboot-26.10rev16-pico-serprog-default.tar.xz.sig libreboot-26.10rev16-pico-serprog-default.tar.xz
+gpg --verify libreboot-26.11rev4-pico-serprog-default.tar.xz.sig libreboot-26.11rev4-pico-serprog-default.tar.xz
 ```
 
 You should see:
 
 ```text
-gpg: Signature made Thu 05 Nov 2026 04:44:58 UTC
+gpg: Signature made Sat 21 Nov 2026 22:38:45 UTC
 gpg:                using RSA key 8BB1F7D28CF7696DBF4F71925C654067D383B1FF
 gpg: Good signature from "Leah Rowe <info@minifree.org>" [unknown]
 gpg: WARNING: This key is not certified with a trusted signature!
@@ -52,7 +52,7 @@ The line that matters is `Good signature`, from the key whose fingerprint Libreb
 Unpack the archive and copy out the firmware for your board:
 
 ```bash
-tar -xf libreboot-26.10rev16-pico-serprog-default.tar.xz
+tar -xf libreboot-26.11rev4-pico-serprog-default.tar.xz
 cp elf/pico-serprog/default/default/noconfig/xbmk/serprog_pico.uf2 ~/
 ```
 
@@ -61,7 +61,7 @@ The archive holds a `.uf2` file for every board the Raspberry Pi Pico SDK knows.
 <details>
 <summary>Build serprog from source instead</summary>
 
-Libreboot's build system, lbmk, builds serprog from two sources: Libreboot's pico-serprog, at a commit lbmk pins, and the Raspberry Pi Pico SDK 1.5.1. You can build the same firmware without lbmk. On top of the packages from [step 1 of Build coreboot](/docs/coreboot/build/#step-1-install-the-build-tools-and-libraries), install CMake and an ARM cross-compiler, with the package names lbmk's own dependency lists use.
+Libreboot's build system, lbmk, builds serprog from two sources: Libreboot's pico-serprog, at a commit lbmk pins, and the Raspberry Pi Pico SDK 1.5.1. You can build the same firmware without lbmk. On top of the packages from [step 1 of Build coreboot](/docs/coreboot/build/#step-1-install-the-build-tools-and-libraries), install CMake and an ARM cross-compiler.
 
 Debian-based distros (e.g., Ubuntu, Linux Mint):
 
@@ -81,7 +81,7 @@ Red Hat-based distros (e.g., Fedora, CentOS, RHEL):
 sudo dnf install cmake python3 arm-none-eabi-binutils arm-none-eabi-gcc arm-none-eabi-gcc-cs-c++ arm-none-eabi-newlib
 ```
 
-Then fetch both sources at the revisions lbmk uses in 26.10rev16 and build for the Pico. The `sed` line is the one-line fix lbmk applies to pico-serprog: without it the build fails on GCC 16, which Arch ships.
+Then fetch both sources at the revisions lbmk uses in 26.11rev4 and build for the Pico. The `sed` line is the one-line fix lbmk applies to pico-serprog: without it the build fails on GCC 16, which Arch ships.
 
 ```bash
 mkdir -p ~/serprog && cd ~/serprog

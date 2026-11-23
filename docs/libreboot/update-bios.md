@@ -10,6 +10,14 @@ date: "2025-03-29"
 
 Once Libreboot is installed, newer releases can be written from Linux on the laptop itself, without opening it: build the new image as in [build ROMs](/docs/libreboot/roms/), allow flashprog to reach the flash chip (which may need the `iomem=relaxed` kernel option), read the current chip three times and keep a matching backup, then write the new image with `flashprog -p internal` and check it before rebooting. If you instead download a pre-built release from libreboot.org, it ships without the vendor files your board needs; insert them first with `./mk inject`, following Libreboot's instructions for your board.
 
+Libreboot 26.11 boots in UEFI mode only on every ThinkPad except the X60 and T60. Before updating one of those boards from an older release, check how your operating system started:
+
+```bash
+[ -d /sys/firmware/efi ] && echo UEFI || echo BIOS
+```
+
+If it prints `BIOS`, convert the installation to UEFI first, following your distribution's documentation, or it will not start after the update. [Libreboot's legacy payload page](https://libreboot.org/docs/install/legacy.html) covers the alternative of adding a legacy payload to your build.
+
 ## Step 1: Let flashprog reach the chip
 
 Step 1 checks that the kernel lets flashprog access the flash. Run:

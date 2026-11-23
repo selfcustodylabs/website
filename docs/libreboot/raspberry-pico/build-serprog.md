@@ -8,7 +8,7 @@ date: "2025-03-29"
 ---
 # Build serprog
 
-serprog is open-source firmware that turns a Raspberry Pi Pico into an SPI programmer that flashprog can drive over USB. Build it with lbmk, unpack the `.uf2` file for your Pico from the archive lbmk leaves in `bin/`, copy it onto the Pico while it is in bootloader mode, and check that it reappears as a serial device. Commands are for Libreboot 26.10rev16 (4 November 2026).
+serprog is open-source firmware that turns a Raspberry Pi Pico into an SPI programmer that flashprog can drive over USB. Build it with lbmk, unpack the `.uf2` file for your Pico from the archive lbmk leaves in `bin/`, copy it onto the Pico while it is in bootloader mode, and check that it reappears as a serial device. Commands are for Libreboot 26.11rev4 (21 November 2026).
 
 ## Step 1: Build the firmware
 
@@ -25,11 +25,11 @@ ls bin/
 ```
 
 ```text
-libreboot-26.10rev16-pico-serprog-default.tar.xz
-libreboot-26.10rev16_lenovo_thinkpad_t480s_16mb.tar.xz
+libreboot-26.11rev4-pico-serprog-default.tar.xz
+libreboot-26.11rev4_lenovo_thinkpad_t480s_16mb.tar.xz
 ```
 
-As with the ROM archive, the version after `libreboot-` should read `26.10rev16`; anything longer means lbmk is not on the release tag ([build Libreboot, step 2](/docs/libreboot/build/#step-2-clone-lbmk)).
+As with the ROM archive, the version after `libreboot-` should read `26.11rev4`; anything longer means lbmk is not on the release tag ([build Libreboot, step 2](/docs/libreboot/build/#step-2-clone-lbmk)).
 
 ## Step 2: Unpack the firmware
 
@@ -37,7 +37,7 @@ Step 2 unpacks the serprog archive into the `~/libreboot` folder that already ho
 
 ```bash
 mkdir -p ~/libreboot
-tar -xf bin/libreboot-26.10rev16-pico-serprog-default.tar.xz -C ~/libreboot
+tar -xf bin/libreboot-26.11rev4-pico-serprog-default.tar.xz -C ~/libreboot
 ls ~/libreboot/elf/pico-serprog/default/default/noconfig/xbmk/
 ```
 

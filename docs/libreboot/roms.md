@@ -8,7 +8,7 @@ date: "2025-03-29"
 ---
 # Build ROMs
 
-A Libreboot ROM is the firmware image written to the laptop's flash chip. `./mk -b coreboot` followed by your laptop's target name builds every image for that laptop and packs them into one `.tar.xz` archive in lbmk's `bin/` folder. Unpack the archive and pick one image: as of Libreboot 26.10rev16 (4 November 2026) the recommended one starts with `uefi_edk2_grub_` and boots like a normal UEFI computer. If your laptop's firmware sits on two flash chips, the last step splits that image into one file for each chip.
+A Libreboot ROM is the firmware image written to the laptop's flash chip. `./mk -b coreboot` followed by your laptop's target name builds the image for that laptop and packs it into a `.tar.xz` archive in lbmk's `bin/` folder. Unpack the archive and copy out the image: as of Libreboot 26.11rev4 (21 November 2026) each ThinkPad gets one, which starts with `uefi_edk2_` and boots like a normal UEFI computer, except on the X60 and T60, where it starts with `bios_seabios_`. If your laptop's firmware sits on two flash chips, the last step splits that image into one file for each chip.
 
 ## Step 1: Find your laptop's target
 
@@ -18,7 +18,7 @@ Step 1 finds the lbmk target name for your laptop, which also tells you whether 
 ./mk -b coreboot list | grep thinkpad
 ```
 
-As of 26.10rev16 that prints:
+As of 26.11rev4 that prints:
 
 ```text
 legacy_lenovo_thinkpad_t440pmrc_12mb
@@ -83,62 +83,56 @@ An unmodified X230 or X230 Tablet has 12 MB, an 8 MB and a 4 MB chip, so it take
 
 ## Step 2: Build the images
 
-Step 2 builds every image for your target. It takes a while the first time, because lbmk downloads and compiles coreboot and its toolchain:
+Step 2 builds the image for your target. It takes a while the first time, because lbmk downloads and compiles coreboot and its toolchain:
 
 ```bash
 ./mk -b coreboot lenovo_thinkpad_t480s_16mb
 ```
 
-Replace the target with yours. When the build finishes, lbmk packs the images into one archive in `bin/`, inserts the vendor files your laptop needs into every image inside it, and deletes the folder it built them in. List `bin/` to find the archive:
+Replace the target with yours. When the build finishes, lbmk packs the image into an archive in `bin/`, inserts the vendor files your laptop needs, and deletes the folder it built the image in. List `bin/` to find the archive:
 
 ```bash
 ls bin/
 ```
 
 ```text
-libreboot-26.10rev16_lenovo_thinkpad_t480s_16mb.tar.xz
+libreboot-26.11rev4_lenovo_thinkpad_t480s_16mb.tar.xz
 ```
 
-The part after `libreboot-` is the version lbmk is checked out at, and it should read `26.10rev16`. A longer version such as `26.10rev3-158-gb2b6e2ec` means the clone is on lbmk's development branch rather than the release; [step 2 of build Libreboot](/docs/libreboot/build/#step-2-clone-lbmk) explains why and how to check out the release.
+The part after `libreboot-` is the version lbmk is checked out at, and it should read `26.11rev4`. A longer version such as `26.11-30-g9763ad8d` means the clone is on lbmk's development branch rather than the release; [step 2 of build Libreboot](/docs/libreboot/build/#step-2-clone-lbmk) explains why and how to check out the release.
 
 ## Step 3: Unpack the archive
 
-Step 3 unpacks the images from the archive into a folder of their own, outside lbmk, so the next build cannot touch them:
+Step 3 unpacks the image from the archive into a folder of its own, outside lbmk, so the next build cannot touch it:
 
 ```bash
 mkdir -p ~/libreboot
-tar -xf bin/libreboot-26.10rev16_lenovo_thinkpad_t480s_16mb.tar.xz -C ~/libreboot
+tar -xf bin/libreboot-26.11rev4_lenovo_thinkpad_t480s_16mb.tar.xz -C ~/libreboot
 ls ~/libreboot/bin/lenovo_thinkpad_t480s_16mb/
 ```
 
-The archive holds one folder, `bin/` followed by your target's name, with every image built for the board. For the T480s in 26.10rev16 that is 33 files:
+The archive holds one folder, `bin/` followed by your target's name, with the image built for the board. For the T480s in 26.11rev4 that is one file:
 
 ```text
-bios_seabios_lenovo_thinkpad_t480s_16mb_libgfxinit_corebootfb.rom
-bios_seabios_lenovo_thinkpad_t480s_16mb_libgfxinit_txtmode.rom
-bios_seagrub_lenovo_thinkpad_t480s_16mb_libgfxinit_corebootfb_colemak.rom
-...
-bios_seagrub_lenovo_thinkpad_t480s_16mb_libgfxinit_txtmode_usqwerty.rom
-uefi_edk2_grub_lenovo_thinkpad_t480s_16mb_libgfxinit_corebootfb.rom
+uefi_edk2_lenovo_thinkpad_t480s_16mb_libgfxinit_corebootfb.rom
 ```
 
 ## Step 4: Choose the image
 
-Step 4 picks the one image to flash. The start of each file name says what it boots:
+Step 4 identifies the image to flash. As of 26.11rev4 every ThinkPad target has exactly one, and the start of its name says what it boots:
 
-| Image name starts with | What it boots | Use it if |
+| Image name starts with | Boards | What it boots |
 |---|---|---|
-| `uefi_edk2_grub_` | EDK2, an open-source UEFI, with Libreboot's GRUB built in | You want the default. Libreboot recommends it, and current Linux installers boot from it normally. Older 32-bit-only boards do not have one |
-| `bios_seabios_` | SeaBIOS, a legacy BIOS, whose boot menu can also start GRUB and memtest | You want the old BIOS-style boot. Since 26.10rev12 the UEFI image no longer contains SeaBIOS, so this is the way to get it |
-| `bios_seagrub_` | SeaBIOS, set to start GRUB first | You want GRUB first. There is one file per keyboard layout (`usqwerty`, `ukqwerty`, `deqwertz` and others), so pick yours |
+| `uefi_edk2_` | Every ThinkPad target except the X60 and T60 | EDK2, an open-source UEFI. Install your operating system in UEFI mode |
+| `bios_seabios_` | X60 and T60 | SeaBIOS, a legacy BIOS |
 
-The end of the name records how the screen is driven: `libgfxinit_corebootfb` gives a graphical screen, and `libgfxinit_txtmode` a text-only one, which Libreboot suggests for FreeBSD and DragonFlyBSD. The UEFI image comes only as `corebootfb`. Copy the image you chose to your home folder as `libreboot.rom`, the name the rest of this guide uses:
+Libreboot 26.11 no longer builds GRUB or memtest86+, and EDK2 boards no longer get a SeaBIOS image. If you need one of them, [Libreboot's legacy payload page](https://libreboot.org/docs/install/legacy.html) explains how to add it to your build. Copy the image to your home folder as `libreboot.rom`, the name the rest of this guide uses:
 
 ```bash
-cp ~/libreboot/bin/lenovo_thinkpad_t480s_16mb/uefi_edk2_grub_lenovo_thinkpad_t480s_16mb_libgfxinit_corebootfb.rom ~/libreboot.rom
+cp ~/libreboot/bin/lenovo_thinkpad_t480s_16mb/uefi_edk2_lenovo_thinkpad_t480s_16mb_libgfxinit_corebootfb.rom ~/libreboot.rom
 ```
 
-Replace the target with yours in both places.
+Replace the target with yours in both places. On an X60 or T60, also replace `uefi_edk2` with `bios_seabios`.
 
 ## Step 5: Split the image if your board has two chips
 

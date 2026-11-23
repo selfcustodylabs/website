@@ -31,7 +31,7 @@ Libreboot replaces the vendor firmware that starts the computer with open-source
 | Intel Management Engine (ME) | Fully enabled | Cut down with me_cleaner and disabled; on the X220, T420 and newer it cannot be removed entirely |
 | Intel Boot Guard (T480s) | Enforced: only Lenovo-signed firmware runs | Disabled with deguard |
 | Other vendor code | Built in | Only what the board needs to boot, such as CPU microcode and memory set-up code on some models |
-| Boot menu | Lenovo's | EDK2 (UEFI), with SeaBIOS and GRUB available |
+| Boot menu | Lenovo's | EDK2 (UEFI); SeaBIOS on the X60 and T60 |
 
 The **Intel Management Engine** is a separate processor inside Intel chipsets, running its own closed firmware with access to memory and the network, that operates independently of the operating system. On the X220, the T420 and every newer ThinkPad the CPU will not run without part of its firmware, so Libreboot cannot remove it. It uses me_cleaner to strip the ME firmware to the minimum needed to start the machine and to switch it off after that. The ME is removed completely only on older boards such as the ThinkPad X200 and T400. No ThinkPad Libreboot supports uses an AMD processor, so AMD's equivalent (the PSP) does not arise.
 
@@ -39,7 +39,7 @@ What this buys a Bitcoin computer is firmware you can audit and rebuild yourself
 
 ## Which ThinkPads can this guide flash? {#which-laptops-does-this-guide-cover}
 
-This guide flashes any ThinkPad that Libreboot builds firmware for and whose firmware sits on SOIC-8 chips, the 8-pin package the clip grips; [build ROMs](/docs/libreboot/roms/#step-1-find-your-laptops-target) lists every ThinkPad target as of Libreboot 26.10rev16 (4 November 2026). What changes the steps is whether the firmware is on one flash chip or two, and the size at the end of the target name tells you which:
+This guide flashes any ThinkPad that Libreboot builds firmware for and whose firmware sits on SOIC-8 chips, the 8-pin package the clip grips; [build ROMs](/docs/libreboot/roms/#step-1-find-your-laptops-target) lists every ThinkPad target as of Libreboot 26.11rev4 (21 November 2026). What changes the steps is whether the firmware is on one flash chip or two, and the size at the end of the target name tells you which:
 
 | Flash | Target name ends in | For example | What you do differently |
 |---|---|---|---|
@@ -52,9 +52,11 @@ A few models need something extra on top:
 - On some two-chip boards the chip you are not flashing interferes with the one you are, and needs its chip-select line held high; the T530 and W530 do, and Libreboot documents the same for the W541. See [connection](/docs/libreboot/raspberry-pico/connection/).
 - Older one-chip boards such as the X200, T400 and T500 can have a SOIC-16 chip instead, and the X200S and X200 Tablet a WSON-8 one, which the SOIC-8 clip does not fit. Libreboot's [install page](https://libreboot.org/docs/install/) for each board says which.
 
-## What changed in Libreboot 26.10?
+## What changed in Libreboot 26.11?
 
-Libreboot 26.10 "Ominous Olive", released on 15 October 2026, made EDK2, an open-source UEFI implementation, the default payload on most boards, with SeaBIOS and GRUB still available. Board targets now carry the vendor's name (`lenovo_thinkpad_t480s_16mb` rather than `t480s_16mb`), and image names start with `uefi_` or `bios_`. Revisions have followed up to 26.10rev16 on 4 November 2026: a build now comes out as a `.tar.xz` archive of images, and since 26.10rev12 SeaBIOS is only in the `bios_` images, no longer inside the UEFI one. The build and ROM pages of this guide follow 26.10rev16. If you are updating a machine flashed with an older release, see [update Libreboot](/docs/libreboot/update-bios/).
+Libreboot 26.11 "Rubber Duck", released on 12 November 2026, made almost every board UEFI-only. Each ThinkPad now gets one image, with EDK2, an open-source UEFI implementation, as its only payload. The exceptions are the X60 and T60, which keep SeaBIOS. Libreboot no longer builds GRUB or memtest86+, so an operating system installed in legacy BIOS mode must be converted to UEFI before you flash, or you must add a legacy payload yourself as [Libreboot's legacy payload page](https://libreboot.org/docs/install/legacy.html) explains.
+
+Revisions have followed up to 26.11rev4 on 21 November 2026. 26.11rev4 turns Thunderbolt off on Kaby Lake ThinkPads such as the T480, because it broke sleep on some of them; Libreboot keeps 26.11rev3 online for anyone who needs Thunderbolt PCIe. The build and ROM pages of this guide follow 26.11rev4. If you are updating a machine flashed with an older release, see [update Libreboot](/docs/libreboot/update-bios/).
 
 ## What are the steps?
 
