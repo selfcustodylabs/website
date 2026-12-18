@@ -27,7 +27,7 @@ Prices are the makers' own store prices, checked on 26 October 2026: in US dolla
 | BitBox02 Nova | €175 | No | Yes | Yes, EAL6+ | Vendor procedure | Simplicity |
 | Jade | $79 | Yes, QR with the optional camera | Yes | No: virtual, "blind oracle" | Vendor procedure | Budget |
 | Jade Plus | $149 ($169 metal) | Yes, QR | Yes | No: virtual, "blind oracle" | Vendor procedure | Verifiable security |
-| Passport Prime | $565 | Yes, QR, plus encrypted Bluetooth | Yes | Yes | Vendor procedure | Premium air-gap |
+| Passport Prime | $349 | Yes, QR, plus encrypted Bluetooth | Yes | Yes | Vendor procedure | Premium air-gap |
 | Keystone 3 Pro | $149 | Yes, QR only | Yes | Yes, three chips | On the device | QR air-gap value |
 | SeedSigner or Krux | About $50-80 in parts | Yes, stateless QR | Yes | None: stateless | On the device | Building your own |
 | Coldcard Mk5 or Q | $219 or $319 | Yes, microSD (and QR on the Q) | Source visible, not open licence | Yes, two | On the device | Not recommended for new purchases |
@@ -132,7 +132,7 @@ The Passport Prime is the premium air-gapped device, and the most expensive one 
 
 | Aspect | Details |
 |--------|---------|
-| Price | $565 |
+| Price | $349 |
 | Screen | Large colour touchscreen |
 | Connectivity | QR codes, and QuantumLink encrypted Bluetooth |
 | Open source | Yes, fully (KeyOS, with sandboxed apps) |
