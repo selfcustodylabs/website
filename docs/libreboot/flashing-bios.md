@@ -131,6 +131,13 @@ sha1sum libreboot.rom flashed.bin
 
 ### Two chips
 
+Each chip takes its own part of the 12 MB image: the first 8 MB go on the 8 MB chip and the last 4 MB on the 4 MB chip. If you have not split the image yet, do it now, from your home folder:
+
+```bash
+dd if=libreboot.rom of=libreboot_8mb.rom bs=1M count=8
+dd if=libreboot.rom of=libreboot_4mb.rom bs=1M skip=8
+```
+
 With the clip on the 4 MB chip, write the 4 MB file:
 
 ```bash

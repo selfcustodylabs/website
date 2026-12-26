@@ -39,7 +39,7 @@ What this buys a Bitcoin computer is firmware you can audit and rebuild yourself
 
 ## Which ThinkPads can this guide flash? {#which-laptops-does-this-guide-cover}
 
-This guide flashes any ThinkPad that Libreboot builds firmware for and whose firmware sits on SOIC-8 chips, the 8-pin package the clip grips; [build ROMs](/docs/libreboot/roms/#step-1-find-your-laptops-target) lists every ThinkPad target as of Libreboot 26.11rev4 (21 November 2026). What changes the steps is whether the firmware is on one flash chip or two, and the size at the end of the target name tells you which:
+This guide flashes any ThinkPad that Libreboot builds firmware for and whose firmware sits on SOIC-8 chips, the 8-pin package the clip grips; [build ROMs](/docs/libreboot/roms/#step-1-find-your-laptops-target) lists every ThinkPad target as of December 2026. What changes the steps is whether the firmware is on one flash chip or two, and the size at the end of the target name tells you which:
 
 | Flash | Target name ends in | For example | What you do differently |
 |---|---|---|---|
@@ -56,7 +56,7 @@ A few models need something extra on top:
 
 Libreboot 26.11 "Rubber Duck", released on 12 November 2026, made almost every board UEFI-only. Each ThinkPad now gets one image, with EDK2, an open-source UEFI implementation, as its only payload. The exceptions are the X60 and T60, which keep SeaBIOS. Libreboot no longer builds GRUB or memtest86+, so an operating system installed in legacy BIOS mode must be converted to UEFI before you flash, or you must add a legacy payload yourself as [Libreboot's legacy payload page](https://libreboot.org/docs/install/legacy.html) explains.
 
-Revisions have followed up to 26.11rev4 on 21 November 2026. 26.11rev4 turns Thunderbolt off on Kaby Lake ThinkPads such as the T480, because it broke sleep on some of them; Libreboot keeps 26.11rev3 online for anyone who needs Thunderbolt PCIe. The build and ROM pages of this guide follow 26.11rev4. If you are updating a machine flashed with an older release, see [update Libreboot](/docs/libreboot/update-bios/).
+Revisions have followed up to 26.11rev4 on 21 November 2026. 26.11rev4 turns Thunderbolt off on Kaby Lake ThinkPads such as the T480, because it broke sleep on some of them; Libreboot keeps 26.11rev3 online for anyone who needs Thunderbolt PCIe. This guide builds from Libreboot's latest code, which also has Thunderbolt off on those laptops as of 26 December 2026. If you are updating a machine flashed with an older release, see [update Libreboot](/docs/libreboot/update-bios/).
 
 ## What are the steps?
 

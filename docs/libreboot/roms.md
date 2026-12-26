@@ -8,7 +8,7 @@ date: "2025-03-29"
 ---
 # Build ROMs
 
-A Libreboot ROM is the firmware image written to the laptop's flash chip. `./mk -b coreboot` followed by your laptop's target name builds the image for that laptop and packs it into a `.tar.xz` archive in lbmk's `bin/` folder. Unpack the archive and copy out the image: as of Libreboot 26.11rev4 (21 November 2026) each ThinkPad gets one, which starts with `uefi_edk2_` and boots like a normal UEFI computer, except on the X60 and T60, where it starts with `bios_seabios_`. If your laptop's firmware sits on two flash chips, the last step splits that image into one file for each chip.
+A Libreboot ROM is the firmware image written to the laptop's flash chip. `./mk -b coreboot` followed by your laptop's target name builds the image for that laptop and packs it into a `.tar.xz` archive in lbmk's `bin/` folder. Unpack the archive and copy out the image: as of Libreboot 26.11 (December 2026) each ThinkPad gets one, which starts with `uefi_edk2_` and boots like a normal UEFI computer, except on the X60 and T60, where it starts with `bios_seabios_`. If your laptop's firmware sits on two flash chips, the last step splits that image into one file for each chip.
 
 ## Step 1: Find your laptop's target
 
@@ -18,7 +18,7 @@ Step 1 finds the lbmk target name for your laptop, which also tells you whether 
 ./mk -b coreboot list | grep thinkpad
 ```
 
-As of 26.11rev4 that prints:
+As of December 2026 that prints:
 
 ```text
 legacy_lenovo_thinkpad_t440pmrc_12mb
@@ -96,10 +96,10 @@ ls bin/
 ```
 
 ```text
-libreboot-26.11rev4_lenovo_thinkpad_t480s_16mb.tar.xz
+libreboot-26.11-243-g712a81ff_lenovo_thinkpad_t480s_16mb.tar.xz
 ```
 
-The part after `libreboot-` is the version lbmk is checked out at, and it should read `26.11rev4`. A longer version such as `26.11-30-g9763ad8d` means the clone is on lbmk's development branch rather than the release; [step 2 of build Libreboot](/docs/libreboot/build/#step-2-clone-lbmk) explains why and how to check out the release.
+The part after `libreboot-` is the version of lbmk you cloned, here 243 commits after the 26.11 release. Yours will differ, so the commands below match it with `*`. If `bin/` holds more than one archive for your laptop, use the full name of the newest one instead.
 
 ## Step 3: Unpack the archive
 
@@ -107,11 +107,11 @@ Step 3 unpacks the image from the archive into a folder of its own, outside lbmk
 
 ```bash
 mkdir -p ~/libreboot
-tar -xf bin/libreboot-26.11rev4_lenovo_thinkpad_t480s_16mb.tar.xz -C ~/libreboot
+tar -xf bin/libreboot-*_lenovo_thinkpad_t480s_16mb.tar.xz -C ~/libreboot
 ls ~/libreboot/bin/lenovo_thinkpad_t480s_16mb/
 ```
 
-The archive holds one folder, `bin/` followed by your target's name, with the image built for the board. For the T480s in 26.11rev4 that is one file:
+The archive holds one folder, `bin/` followed by your target's name, with the image built for the board. For the T480s in Libreboot 26.11 that is one file:
 
 ```text
 uefi_edk2_lenovo_thinkpad_t480s_16mb_libgfxinit_corebootfb.rom
@@ -119,7 +119,7 @@ uefi_edk2_lenovo_thinkpad_t480s_16mb_libgfxinit_corebootfb.rom
 
 ## Step 4: Choose the image
 
-Step 4 identifies the image to flash. As of 26.11rev4 every ThinkPad target has exactly one, and the start of its name says what it boots:
+Step 4 identifies the image to flash. As of Libreboot 26.11 every ThinkPad target has exactly one, and the start of its name says what it boots:
 
 | Image name starts with | Boards | What it boots |
 |---|---|---|
