@@ -27,8 +27,8 @@ export default function Worksheet({ slug, children }) {
           </p>
           <h1 className={styles.title}>{sheet.heading}</h1>
           <p className={styles.lede}>
-            {sheet.use} The guide, <Link to={guideHref}>{guideLabel}</Link>, explains each step.
-            This is a paper form: print it and fill it in by hand.
+            {sheet.use} The guide, <Link to={guideHref}>{guideLabel}</Link>, explains each step.{" "}
+            {sheet.how ?? "This is a paper form: print it and fill it in by hand."}
           </p>
           <p className={styles.actions}>
             <button type="button" className={styles.print} onClick={() => window.print()}>

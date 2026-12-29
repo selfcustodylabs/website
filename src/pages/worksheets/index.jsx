@@ -40,10 +40,10 @@ export default function WorksheetsIndex() {
         <h1 className={styles.title}>Worksheets</h1>
         <p className={styles.lede}>
           Paper forms for the parts of self-custody that happen at a desk, away from a computer:
-          the dice grid for a seed you make yourself, a passphrase sheet, a multisig record, a
-          backup test, the checks before a first deposit, and a letter for your heirs. Print one
-          from its page, or download it as a PDF in A4 or US Letter. Nothing is typed into this
-          site: every sheet is filled in by hand.
+          the dice grid for a seed you make yourself and the word table that goes with it, a
+          passphrase sheet, a multisig record, a backup test, the checks before a first deposit,
+          and a letter for your heirs. Print one from its page, or download it as a PDF in A4 or
+          US Letter. Nothing is typed into this site: the forms are filled in by hand.
         </p>
         <div className={styles.section}>
           <table className={`${styles.table} ${styles.contentsTable}`}>

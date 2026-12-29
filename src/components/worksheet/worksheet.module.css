@@ -321,6 +321,67 @@
   width: 4.2rem;
 }
 
+/* The binary word table: one block per first four digits, 16 lines by 8 columns. */
+.wordBlock {
+  margin-top: 1.6rem;
+  break-inside: avoid;
+}
+
+.wordBlockHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: 0;
+  color: var(--scl-ink);
+  font: 700 1.15rem var(--scl-font-mono);
+}
+
+.wordRange {
+  color: var(--scl-muted);
+  font: 400 0.8rem var(--scl-font-sans);
+}
+
+.words {
+  table-layout: fixed;
+  min-width: 46rem;
+}
+
+.words thead th,
+.words tbody th {
+  color: var(--scl-ink);
+  font: 700 0.8rem var(--scl-font-mono);
+  letter-spacing: 0;
+}
+
+.words th:first-child {
+  width: 3.6rem;
+}
+
+.words td {
+  padding: 0 0.35rem;
+  font-size: 0.85rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.words tbody tr:nth-child(2n) {
+  background: var(--scl-hairline);
+}
+
+.wordCell {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.wordNo {
+  color: var(--scl-faint);
+  font: 0.62rem var(--scl-font-mono);
+}
+
 .lineNo {
   width: 3.6rem;
 }
@@ -469,5 +530,61 @@
 
   .checksum {
     background: repeating-linear-gradient(135deg, #fff 0 3px, #bbb 3px 4px);
+  }
+
+  /* Three blocks to a page of A4 or Letter; two on the first, under the head. */
+  .wordBlock {
+    margin-top: 3.5mm;
+  }
+
+  .wordBlockHead {
+    margin-bottom: 0.8mm;
+    color: #000 !important;
+    font-size: 11.5pt;
+  }
+
+  .wordRange {
+    color: #333;
+    font-size: 8pt;
+  }
+
+  /* A little under full width: the outer border was clipped on Letter. */
+  .words {
+    width: calc(100% - 0.5mm);
+    min-width: 0;
+  }
+
+  .words th,
+  .words td {
+    height: 4.3mm;
+    line-height: 1;
+  }
+
+  .words thead th,
+  .words tbody th {
+    padding: 0;
+    color: #000 !important;
+    font-size: 8.5pt;
+  }
+
+  .words th:first-child {
+    width: 11mm;
+  }
+
+  .words td {
+    padding: 0 0.8mm;
+    border-color: #777 !important;
+    font-size: 8pt;
+  }
+
+  .words tbody tr:nth-child(2n) {
+    background: #ececec;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .wordNo {
+    color: #444;
+    font-size: 5.5pt;
   }
 }

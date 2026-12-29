@@ -6,9 +6,11 @@
  * from the built page by scripts/build-worksheets.mjs. npm run check fails if a
  * sheet here is missing either PDF.
  *
- * Every sheet is a paper form: nothing is ever typed into the site. `warning`
- * is printed on the paper itself, because the paper is what ends up in a
- * drawer: what the filled-in sheet is, and how to keep or destroy it.
+ * Every sheet is paper: nothing is ever typed into the site. `warning` is
+ * printed on the paper itself, because the paper is what ends up in a drawer:
+ * what the filled-in sheet is, and how to keep or destroy it. `how` replaces
+ * the page's "print it and fill it in by hand" for a sheet that is read, not
+ * filled in.
  *
  * @type {{
  *   slug: string,
@@ -19,6 +21,7 @@
  *   use: string,
  *   guide: [string, string],
  *   warning?: string,
+ *   how?: string,
  * }[]}
  */
 export const worksheets = [
@@ -33,6 +36,19 @@ export const worksheets = [
     guide: ["/docs/learn/keys/random/", "Generate your own seed phrase with dice"],
     warning:
       "Filled in, this sheet is your seed phrase: anyone who sees it can take your bitcoin. Never photograph it. Once the words are on metal and checked against it, burn it.",
+  },
+  {
+    slug: "binary-word-table",
+    title: "BIP39 Binary Word Table: 11 Bits to a Seed Word",
+    heading: "Binary word table",
+    label: "Binary word table",
+    description:
+      "All 2048 BIP39 seed words in a printable table ordered by their 11 binary digits, so a row of dice bits becomes a seed word with no decimal conversion.",
+    use: "Find the block for a row's first four digits, the line for the next four and the column for the last three: that cell is the seed word, with its BIP39 number beside it.",
+    how: "Print it before you roll any dice, or copy the PDF to the offline computer. Do not look your own rows up on this page.",
+    guide: ["/docs/learn/keys/random/", "Generate your own seed phrase with dice"],
+    warning:
+      "Unmarked, this table is no secret. Do not circle, tick or underline the words you look up: a marked table is a copy of your seed phrase.",
   },
   {
     slug: "diceware-passphrase",

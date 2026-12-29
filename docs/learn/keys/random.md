@@ -112,7 +112,7 @@ You do need a computer. Steps 1, 2 and 4 can be done with pen and paper, but ste
 
 ### Paper and pen
 
-Paper is only a temporary record of the process, and every sheet is burned once the seed phrase is on metal. The [dice seed worksheet](/worksheets/dice-seed/) is the grid from steps 1 to 4 as a printable sheet, with the column values, the checksum boxes and a column for each word.
+Paper is only a temporary record of the process, and every sheet is burned once the seed phrase is on metal. The [dice seed worksheet](/worksheets/dice-seed/) is the grid from steps 1 to 4 as a printable sheet, with the column values, the checksum boxes and a column for each word. The [binary word table](/worksheets/binary-word-table/) is the BIP39 word list in binary order, six pages, for [method C in step 2](#method-c-printed-word-table). Print both before you start.
 
 ### Metal seed storage
 
@@ -213,7 +213,7 @@ Do the conversion on the air-gapped computer or with pen and paper, never with a
 
 With 11 binary digits, the smallest number is 0 (`00000000000`) and the largest is 2047 (`11111111111`). Each result will therefore fall in the range 0–2047.
 
-You can convert in either of two ways.
+There are three ways to do it. Methods A and B give you the number, and step 4 turns it into a word. Method C goes from the 11 digits straight to the word, with nothing to add up.
 
 ### Method A: air-gapped shell
 
@@ -278,6 +278,20 @@ Repeat this for rows 1 through 23. You will have 23 decimal numbers, each in the
 |**24)**|0|0|1|–|–|–|–|–|–|–|–|*Step 3*|
 
 </div>
+
+### Method C: printed word table
+
+The [binary word table](/worksheets/binary-word-table/) lists all 2048 BIP39 words by their binary digits, split into 4, 4 and 3 like your grid. For each row:
+
+1. Find the block headed with the row's first four digits.
+2. In that block, find the line for the next four digits.
+3. Follow the line to the column for the last three digits, and write down the word and the small number beside it.
+
+For example, the first row is `1011 1000 101`. Block `1011`, line `1000`, column `101` holds "reward", number 1477.
+
+There is no arithmetic to get wrong, but it is easy to read the line above or below. Look every row up twice, or convert it with method A or B as well and check that the numbers match.
+
+Have the table on paper, or its PDF on the air-gapped computer, before you roll. Do not look rows up on this website, and do not mark the words on the table: a marked table is a copy of your seed phrase.
 
 ## Step 3: Calculate the checksum
 
@@ -525,6 +539,8 @@ The effect is more visible with 12-word seeds, where the last word carries 7 ent
 ## Step 4: Look up the BIP39 words
 
 Step 4 turns each of the 24 numbers into a word. BIP39 (Bitcoin Improvement Proposal 39) defines a list of 2048 words in alphabetical order, numbered from 0: position 0 (`00000000000`) is "abandon" and position 2047 (`11111111111`) is "zoo".
+
+If you used [method C](#method-c-printed-word-table), you already have the first 23 words. Look up row 24 in the same table, and use the numbers below only to check your work.
 
 The [official BIP39 word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt) on GitHub numbers its lines from 1, so add 1 to each number when you look it up there. The first row's 1477 is on GitHub line 1478: "reward".
 

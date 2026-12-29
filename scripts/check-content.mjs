@@ -14,6 +14,7 @@
  */
 
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
@@ -230,6 +231,17 @@ for (const url of Object.keys(manifest)) {
   }
   for (const f of present) {
     if (!expected.has(f)) errors.push(`static/worksheets/${f} has no worksheet in src/data/worksheets.js`);
+  }
+}
+
+// The binary word table prints src/data/bip39English.json in order, so one wrong
+// or moved word there would put a wrong seed word on paper. The hash is that of
+// english.txt in bitcoin/bips (bip-0039), one word per line.
+{
+  const words = JSON.parse(readFileSync(join(ROOT, "src/data/bip39English.json"), "utf8"));
+  const hash = createHash("sha256").update(`${words.join("\n")}\n`).digest("hex");
+  if (hash !== "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda") {
+    errors.push("src/data/bip39English.json is not the official BIP39 English word list");
   }
 }
 

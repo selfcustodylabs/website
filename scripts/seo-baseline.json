@@ -4388,6 +4388,22 @@
         "https://selfcustodylabs.com/#organization"
       ]
     },
+    "/worksheets/binary-word-table/": {
+      "title": "BIP39 Binary Word Table: 11 Bits to a Seed Word | Self Custody Labs",
+      "description": "All 2048 BIP39 seed words in a printable table ordered by their 11 binary digits, so a row of dice bits becomes a seed word with no decimal conversion.",
+      "canonical": "https://selfcustodylabs.com/worksheets/binary-word-table/",
+      "robots": [
+        "max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "ogImage": "https://selfcustodylabs.com/img/social-card.png",
+      "jsonLd": [
+        "Organization+EducationalOrganization",
+        "WebSite"
+      ],
+      "organizationIds": [
+        "https://selfcustodylabs.com/#organization"
+      ]
+    },
     "/worksheets/dice-seed/": {
       "title": "Dice Seed Worksheet: 24 Words from 256 Rolls | Self Custody Labs",
       "description": "A printable grid for making a 24-word BIP39 seed with dice: 256 bit boxes in 24 rows, powers of two for each decimal, and a column for every word.",
@@ -4698,6 +4714,7 @@
     "https://selfcustodylabs.com/worksheets/",
     "https://selfcustodylabs.com/worksheets/backup-check/",
     "https://selfcustodylabs.com/worksheets/before-you-deposit/",
+    "https://selfcustodylabs.com/worksheets/binary-word-table/",
     "https://selfcustodylabs.com/worksheets/dice-seed/",
     "https://selfcustodylabs.com/worksheets/diceware-passphrase/",
     "https://selfcustodylabs.com/worksheets/inheritance-letter/",
