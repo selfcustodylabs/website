@@ -16,7 +16,7 @@ This comparison weighs devices differently from most. In July 2026, attackers dr
 
 ## Quick comparison table
 
-Prices are the makers' own store prices, checked on 26 October 2026: in US dollars, except BitBox, which sells in euros. Bitkey's, marked "Aug", was last confirmed in August 2026.
+Prices are the makers' own store prices, checked on 26 October 2026: in US dollars, except BitBox, which sells in euros. The Passport Prime's was checked on 29 December 2026. Bitkey's, marked "Aug", was last confirmed in August 2026.
 
 <div class="fixed-width-table">
 
@@ -128,7 +128,7 @@ In April 2026 Blockstream added the Jade Core ($99), which has no camera and the
 
 ### Passport Prime
 
-The Passport Prime is the premium air-gapped device, and the most expensive one here.
+The Passport Prime is the premium air-gapped device, at more than twice the price of the Jade Plus or the Keystone 3 Pro.
 
 | Aspect | Details |
 |--------|---------|
@@ -140,7 +140,7 @@ The Passport Prime is the premium air-gapped device, and the most expensive one 
 | Dice entropy | Supported by drawing seed words yourself and importing them; ships an app for testing the device's entropy |
 | Bitcoin-only | Yes, by design |
 | Strengths | A verification-first interface, US assembly, sandboxed apps, entropy you can test yourself |
-| Weaknesses | Far the most expensive device here; more device than most people need; the extra features (2FA codes, file storage) widen what it has to protect |
+| Weaknesses | Expensive; more device than most people need; the extra features (2FA codes, file storage) widen what it has to protect |
 | Best for | People who want air-gapped, verification-friendly hardware and will pay for it |
 
 Foundation responded to the 2026 incident faster than almost anyone, confirming its entropy paths the same night, and then shipped an entropy-testing app so owners can check the distribution of the random number generator's output themselves.
