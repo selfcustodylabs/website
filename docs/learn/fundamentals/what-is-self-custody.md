@@ -28,10 +28,10 @@ There are three common setups, and the right one depends on how much you hold an
 
 <div class="fixed-width-table">
 
-| Setup | Best for | Protection | Cost (October 2026) |
+| Setup | Best for | Protection | Cost (December 2026) |
 |--------|----------|----------|------|
 | Software wallet | Learning, small amounts, spending | Keys live on a phone or computer that also runs other software | Free |
-| Hardware wallet | Savings you would miss | Keys stay on a dedicated device, which signs transactions itself | About $80 to $250 |
+| Hardware wallet | Savings you would miss | Keys stay on a dedicated device, which signs transactions itself | About $70 to $350 |
 | Air-gapped setup | Large holdings | Keys stay on a device that never connects to a network | From about $50 for a DIY [SeedSigner](/docs/seedsigner/) |
 
 </div>

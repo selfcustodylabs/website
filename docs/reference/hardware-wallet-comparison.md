@@ -10,13 +10,13 @@ date: "2026-01-15"
 
 # Hardware wallet comparison
 
-For a first Bitcoin hardware wallet in October 2026, the BitBox02 Nova (€175) and the Trezor Safe 5 ($129) are the easiest devices to use safely. For security you can verify yourself rather than take on trust, the Blockstream Jade Plus ($149) signs over QR codes without a cable and is fully open source. Our favourite is the [SeedSigner](/docs/seedsigner/), a stateless signer you build yourself, for anyone comfortable with the assembly; it is not a beginner's device. Coldcard is not recommended after the 2026 entropy incident, and Ledger and Bitkey are not recommended because their critical parts cannot be verified. Which device you buy matters less than three habits: supply your own dice entropy when the seed is created, add a passphrase, and split keys across vendors once the balance is significant.
+For a first Bitcoin hardware wallet in December 2026, the BitBox02 Nova (about $187) and the Trezor Safe 5 ($129) are the easiest devices to use safely. For security you can verify yourself rather than take on trust, the Blockstream Jade Plus ($149) signs over QR codes without a cable and is fully open source. Our favourite is the [SeedSigner](/docs/seedsigner/), a stateless signer you build yourself, for anyone comfortable with the assembly; it is not a beginner's device. Coldcard is not recommended after the 2026 entropy incident, and Ledger and Bitkey are not recommended because their critical parts cannot be verified. Which device you buy matters less than three habits: supply your own dice entropy when the seed is created, add a passphrase, and split keys across vendors once the balance is significant.
 
 This comparison weighs devices differently from most. In July 2026, attackers drained about $116 million from wallets whose seeds had been generated on Coldcards running firmware with a five-year-old flaw: the devices were air-gapped and worked as designed, but their seeds were guessable. [What happened and who is affected](/docs/learn/wallets/coldcard-entropy-incident/) is the full account. Since then, whether you can check a device's randomness, and how its maker behaves when something goes wrong, count for as much as its screen and chips.
 
 ## Quick comparison table
 
-Prices are the makers' own store prices, checked on 26 October 2026: in US dollars, except BitBox, which sells in euros. The Passport Prime's was checked on 29 December 2026. Bitkey's, marked "Aug", was last confirmed in August 2026.
+Prices are the makers' own US prices, in US dollars before shipping and tax, checked on 29 December 2026. The BitBox, Keystone and Blockstream stores did not load for us that day, so the prices of the BitBox02 models, the Keystone 3 Pro, the original Jade and the metal Jade Plus come from the stores' listings in search results. BitBox sets its prices in euros, so its dollar price moves with the exchange rate. Trezor's holiday sale cuts the Safe 5 to $79 and the Safe 7 to $179 until 5 January 2027; the table gives the regular prices.
 
 <div class="fixed-width-table">
 
@@ -24,19 +24,19 @@ Prices are the makers' own store prices, checked on 26 October 2026: in US dolla
 |--------|-------|---------|-------------|----------------|---------------------|----------|
 | Trezor Safe 5 | $129 | No | Yes | Yes, EAL6+ | Import only | Beginners |
 | Trezor Safe 7 | $249 | No | Yes | Yes, two (including the auditable TROPIC01) | Import only | Transparency with polish |
-| BitBox02 Nova | €175 | No | Yes | Yes, EAL6+ | Vendor procedure | Simplicity |
-| Jade | $79 | Yes, QR with the optional camera | Yes | No: virtual, "blind oracle" | Vendor procedure | Budget |
+| BitBox02 Nova | About $187 | No | Yes | Yes, EAL6+ | Vendor procedure | Simplicity |
+| Jade | $67 | Yes, QR with the optional camera | Yes | No: virtual, "blind oracle" | Vendor procedure | Budget |
 | Jade Plus | $149 ($169 metal) | Yes, QR | Yes | No: virtual, "blind oracle" | Vendor procedure | Verifiable security |
 | Passport Prime | $349 | Yes, QR, plus encrypted Bluetooth | Yes | Yes | Vendor procedure | Premium air-gap |
 | Keystone 3 Pro | $149 | Yes, QR only | Yes | Yes, three chips | On the device | QR air-gap value |
-| SeedSigner or Krux | About $50-80 in parts | Yes, stateless QR | Yes | None: stateless | On the device | Building your own |
+| SeedSigner or Krux | About $30-85 in parts | Yes, stateless QR | Yes | None: stateless | On the device | Building your own |
 | Coldcard Mk5 or Q | $219 or $319 | Yes, microSD (and QR on the Q) | Source visible, not open licence | Yes, two | On the device | Not recommended for new purchases |
 | Ledger (Nano, Flex, Stax) | $69-399 | No | No: secure element firmware is closed | Yes | Import only | Not recommended |
-| Bitkey | $250 (Aug) | No | Partly: source published, not reproducible | Yes, secure enclave | No | Not recommended |
+| Bitkey | $250 | No | Partly: source published, not reproducible | Yes, secure enclave | No | Not recommended |
 
 </div>
 
-The Coldcard prices are the store's reduced prices on 26 October 2026; the list prices are $269 and $369. In the dice column, "on the device" means you enter dice rolls on the device itself; "vendor procedure" means the maker documents a way to choose the words yourself and enter them; "import only" means you make the seed with [dice](/docs/learn/keys/random/) yourself and restore it onto the device, which works on every device here except Bitkey.
+The Coldcard prices are the store's reduced prices on 29 December 2026; the list prices are $269 and $369. In the dice column, "on the device" means you enter dice rolls on the device itself; "vendor procedure" means the maker documents a way to choose the words yourself and enter them; "import only" means you make the seed with [dice](/docs/learn/keys/random/) yourself and restore it onto the device, which works on every device here except Bitkey.
 
 ## How should you choose? Practices before devices
 
@@ -56,7 +56,7 @@ The Trezor Safe 5 is the beginner default: a polished, open-source device with a
 
 | Aspect | Details |
 |--------|---------|
-| Price | $129 |
+| Price | $129; on sale at $79 until 5 January 2027 |
 | Screen | 1.54-inch colour touchscreen, Gorilla Glass 3 |
 | Connectivity | USB-C |
 | Open source | Yes: firmware and hardware designs |
@@ -73,7 +73,7 @@ The Trezor Safe 7 is Trezor's flagship, built around a secure element whose desi
 
 | Aspect | Details |
 |--------|---------|
-| Price | $249 |
+| Price | $249; on sale at $179 until 5 January 2027 |
 | Screen | 2.5-inch colour touchscreen |
 | Connectivity | USB-C and encrypted Bluetooth |
 | Open source | Yes, including the design of the TROPIC01 secure element |
@@ -92,7 +92,7 @@ The BitBox02 Nova is the Swiss-made BitBox02 with an EAL6+ secure chip and the s
 
 | Aspect | Details |
 |--------|---------|
-| Price | €175 (October 2026); the classic BitBox02 is €149 |
+| Price | About $187 (December 2026); the classic BitBox02 is about $159 |
 | Screen | Glass OLED with touch sliders |
 | Connectivity | USB-C, and Bluetooth for iPhone and iPad |
 | Open source | Yes, fully |
@@ -109,7 +109,7 @@ The Jade and Jade Plus are the verifiable-security pick: fully open source, able
 
 | Aspect | Details |
 |--------|---------|
-| Price | Jade $79; Jade Plus $149 in plastic, $169 in metal |
+| Price | Jade $67; Jade Plus $149 in plastic, $169 in metal |
 | Screen | Colour LCD (the Plus has a larger screen and a better camera) |
 | Connectivity | USB, Bluetooth, and a camera for QR air-gapping |
 | Open source | Yes, fully |
@@ -151,7 +151,7 @@ The Keystone 3 Pro is a QR-only air-gapped device at a mid-range price.
 
 | Aspect | Details |
 |--------|---------|
-| Price | $149 (October 2026, sold as a pre-order) |
+| Price | $149 (December 2026) |
 | Screen | 4-inch colour touchscreen, fingerprint reader |
 | Connectivity | QR codes and microSD only |
 | Open source | Yes, fully |
@@ -168,7 +168,7 @@ SeedSigner and Krux are stateless signers you assemble yourself from commodity p
 
 | Aspect | Details |
 |--------|---------|
-| Price | SeedSigner about $50-80 in parts; Krux about $30-80 (K210-based devices) |
+| Price | SeedSigner about $50-80 in parts; Krux $27-86 depending on the K210 board, by the [Krux project's own list](https://selfcustody.github.io/krux/parts/) |
 | Screen | Small LCD (SeedSigner: 1.3-inch, with a camera for QR codes) |
 | Connectivity | QR codes only, fully air-gapped |
 | Open source | Yes, fully, community-built and reproducible |
@@ -183,11 +183,11 @@ SeedSigner (built on a Raspberry Pi Zero) and Krux take the 2026 lesson furthest
 
 Coldcard is not currently recommended for new purchases. For years it was this site's security pick. Then came the [entropy incident](/docs/learn/wallets/coldcard-entropy-incident/): a 2021 firmware bug silently replaced hardware randomness with a predictable software generator, about $116 million was stolen from more than 5,200 wallets, and, decisively for us, a developer had warned Coinkite about that exact code in May 2025 and been dismissed. As of October 2026, no compensation has been offered.
 
-The current hardware (Mk5 $219, Q $319 at the store's October 2026 prices) is capable, the fixed firmware has been independently reviewed, and seeds generated with dice rolls were never affected. If you already own one, update the firmware, [check whether your seed needs moving](/docs/learn/wallets/coldcard-entropy-incident/#am-i-affected), and make any new seed with dice. For new buyers, we do not recommend rewarding a vendor whose handling of a credible warning cost its users nine figures, at least until a longer record rebuilds that trust.
+The current hardware (Mk5 $219, Q $319 at the store's December 2026 prices) is capable, the fixed firmware has been independently reviewed, and seeds generated with dice rolls were never affected. If you already own one, update the firmware, [check whether your seed needs moving](/docs/learn/wallets/coldcard-entropy-incident/#am-i-affected), and make any new seed with dice. For new buyers, we do not recommend rewarding a vendor whose handling of a credible warning cost its users nine figures, at least until a longer record rebuilds that trust.
 
 ### Ledger
 
-Ledger devices (Nano S Plus, Nano X and Nano Gen5, Flex, Stax; $69 to $399 as of October 2026) have strong secure elements and came through 2026 without an entropy incident; the company was quick to point to its certified hardware random number generator. Our concerns are unchanged. The secure element firmware is closed source; the 2023 Ledger Recover service showed the firmware can export seed material, split into shares; and the 2020 customer-data breach exposed buyers to years of phishing. You cannot verify the parts that matter most, and 2026 showed how much silent trust that asks for. Ledger suits people committed to its multi-coin ecosystem; for bitcoin self-custody, the open devices above are stronger choices.
+Ledger devices (Nano S Plus, Nano X and Nano Gen5, Flex, Stax; $69 to $399 as of December 2026) have strong secure elements and came through 2026 without an entropy incident; the company was quick to point to its certified hardware random number generator. Our concerns are unchanged. The secure element firmware is closed source; the 2023 Ledger Recover service showed the firmware can export seed material, split into shares; and the 2020 customer-data breach exposed buyers to years of phishing. You cannot verify the parts that matter most, and 2026 showed how much silent trust that asks for. Ledger suits people committed to its multi-coin ecosystem; for bitcoin self-custody, the open devices above are stronger choices.
 
 ### Bitkey
 
@@ -195,7 +195,7 @@ Bitkey, from Block, uses a different trust model entirely, and one you cannot ve
 
 | Aspect | Details |
 |--------|---------|
-| Price | $250 (August 2026; the 2026 model with a touchscreen; the original was $150) |
+| Price | $250 (the 2026 model with a touchscreen); the original is still sold at $150 |
 | Screen | Touchscreen for checking transactions on the device (2026 model) |
 | Connectivity | Bluetooth, with a companion phone app; no air-gap |
 | Open source | Partly: source is published, but it cannot be built, because the fingerprint library is closed |
@@ -265,7 +265,7 @@ When the Coldcard news broke, the speed and honesty of each vendor's response va
 |---|---|---|
 | First hardware wallet | BitBox02 Nova (Bitcoin-only) or Trezor Safe 5 | Polished, open source, secure element; both restore a seed you made with dice |
 | Verifiable security | Jade Plus or Passport Prime, seeded with [dice](/docs/learn/keys/random/) | Air-gapped workflows from vendors that treat verification, including of their own randomness, as a feature |
-| Budget | Blockstream Jade ($79) | Nothing else at this price is open source, air-gap capable and backed by this response record |
+| Budget | Blockstream Jade ($67) | Nothing else at this price is open source, air-gap capable and backed by this response record |
 | Building your own, maximum verification | [SeedSigner](/docs/seedsigner/) (our favourite) or Krux | Stateless, assembled from commodity parts, with the entropy fully in your hands; see the [build guide](/docs/seedsigner/build-guide/) |
 | Significant holdings | Multisig across vendors, for example Jade Plus, Keystone 3 Pro and Trezor Safe 5 | Three designs, three supply chains, three firmware teams. Multisig users with a weak Coldcard key lost nothing in July 2026; see the [multisig guide](/docs/learn/wallets/multisig/) |
 
@@ -296,7 +296,7 @@ Amazon, eBay and other marketplace sellers have been sources of tampered devices
 
 ### What is the best Bitcoin hardware wallet in 2026?
 
-There is no single best device, and after the 2026 Coldcard entropy incident the practices matter more than the hardware. For beginners, the Trezor Safe 5 ($129) or the BitBox02 Nova (€175) is the easiest to use safely. For verifiable security on a budget, the Blockstream Jade Plus ($149) signs over QR codes. SeedSigner is our favourite for people comfortable building their own device, though it is not for beginners. Whichever you choose, supply your own dice entropy when the seed is created, add a passphrase, and use multisig across vendors for significant holdings.
+There is no single best device, and after the 2026 Coldcard entropy incident the practices matter more than the hardware. For beginners, the Trezor Safe 5 ($129) or the BitBox02 Nova (about $187) is the easiest to use safely. For verifiable security on a budget, the Blockstream Jade Plus ($149) signs over QR codes. SeedSigner is our favourite for people comfortable building their own device, though it is not for beginners. Whichever you choose, supply your own dice entropy when the seed is created, add a passphrase, and use multisig across vendors for significant holdings.
 
 ### Is Coldcard still safe to use in 2026?
 

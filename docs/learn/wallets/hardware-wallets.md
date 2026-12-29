@@ -116,7 +116,7 @@ After 2026, supplying your own randomness is a requirement rather than a feature
 |--------|----------|-------------|------|----------|
 | Exchange account | Low | High | Free | Not self-custody |
 | Software wallet | Medium | High | Free | Small amounts |
-| Hardware wallet | High | Medium | About $80 to $250 | Most people |
+| Hardware wallet | High | Medium | About $70 to $350 | Most people |
 | Air-gapped computer | Very high | Low | $50 to $200 | Advanced users |
 | Multisig | Highest | Low | $200 to $750 | Large holdings |
 

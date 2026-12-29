@@ -92,13 +92,13 @@ The last factor caps everything else: do not run security you do not understand.
 
 ## Which setup fits your profile?
 
-Four profiles cover most readers, each loosely matching one of the threat levels. Costs are hardware only, as of October 2026.
+Four profiles cover most readers, each loosely matching one of the threat levels. Costs are hardware only, as of December 2026.
 
 <div class="fixed-width-table">
 
 | Profile | Fits | Core setup | Cost | Complexity |
 |---------|------|------------|----------------|------------|
-| A. Casual holder | Small amounts, learning, low profile | Hardware wallet and a tested backup | About $80 to $170 | Low |
+| A. Casual holder | Small amounts, learning, low profile | Hardware wallet and a tested backup | About $70 to $190 | Low |
 | B. Serious holder | Savings you would miss, privacy matters | Hardware wallet, dice-generated seed, passphrase, own node | $200 to $400 | Medium |
 | C. High-value holder | Significant holdings, some public exposure | 2-of-3 multisig across vendors and locations, node over Tor | $500 to $1,000 or more | High |
 | D. Maximum security | Very large holdings, public figures, hostile jurisdictions | 3-of-5 multisig, air-gapped signing, legal and estate planning | $2,000 or more, plus professional services | Very high |

@@ -30,10 +30,10 @@ If you already have a hardware wallet, start with [backup verification](/docs/wa
 
 ## Which hardware wallet should you use?
 
-| Situation | Recommendation (prices October 2026) |
+| Situation | Recommendation (prices December 2026) |
 |-----------|----------------|
-| Budget | Blockstream Jade ($79) |
-| Simplicity | BitBox02 Nova, Bitcoin-only edition (€175) or Trezor Safe 5 ($129) |
+| Budget | Blockstream Jade ($67) |
+| Simplicity | BitBox02 Nova, Bitcoin-only edition (about $187) or Trezor Safe 5 ($129) |
 | Verifiable security | Jade Plus ($149) with a [dice-generated seed](/docs/learn/keys/random/) |
 | Full transparency | Trezor Safe 7 ($249, with an auditable secure element) |
 

@@ -8,7 +8,7 @@ slug: /wallet-setup/hardware-wallet
 guide:
   time: "1-2 hours"
   level: "Beginner to intermediate"
-  cost: "$80-250 (hardware wallet)"
+  cost: "$70-350 (hardware wallet)"
 date: "2026-01-14"
 ---
 

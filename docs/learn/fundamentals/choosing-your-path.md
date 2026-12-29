@@ -16,7 +16,7 @@ Choose the setup by how much bitcoin you hold now and expect to hold in the next
 
 <div class="fixed-width-table">
 
-| Tier | Holdings | Core setup | Hardware cost (October 2026) |
+| Tier | Holdings | Core setup | Hardware cost (December 2026) |
 |------|----------|-----------|------------------|
 | Starter | Under $1,000 | Phone wallet app | Free |
 | Standard | $1,000 to $10,000 | Hardware wallet and metal backup | About $80 to $200 |
@@ -54,7 +54,7 @@ Move to the standard setup once the balance passes about $1,000, or sooner if yo
 
 The standard setup is a hardware wallet, a metal copy of its seed phrase and a desktop app to drive it. A hardware wallet is a small device that keeps the private keys offline and signs transactions on the device itself, so malware on your computer cannot reach the keys or change a payment without the device's screen showing it.
 
-Any of the devices the [comparison](/docs/reference/hardware-wallet-comparison/) recommends works at this tier. As of October 2026 they cost from $79 (Blockstream Jade) to $249 (Trezor Safe 7), and a steel backup plate adds $20 to $50 so that the seed phrase survives a fire or flood. [Sparrow Wallet](https://sparrowwallet.com/), free, runs the device from a computer; it can start on Sparrow's default public servers, and your own node can come later, because the hardware wallet does the security work either way.
+Any of the devices the [comparison](/docs/reference/hardware-wallet-comparison/) recommends works at this tier. As of December 2026 they cost from $67 (Blockstream Jade) to $349 (Passport Prime), and a steel backup plate adds $20 to $50 so that the seed phrase survives a fire or flood. [Sparrow Wallet](https://sparrowwallet.com/), free, runs the device from a computer; it can start on Sparrow's default public servers, and your own node can come later, because the hardware wallet does the security work either way.
 
 | Strengths | Limits |
 |---|---|

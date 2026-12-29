@@ -22,7 +22,7 @@ Step 1 picks the devices. Mixing manufacturers means one vendor's firmware flaw,
 | Easiest to use | Trezor Safe 5 (USB) | BitBox02 Nova (USB) | Blockstream Jade (USB or QR) |
 | Lowest cost | Blockstream Jade (USB or QR) | Trezor Safe 3 (USB) | [SeedSigner](/docs/seedsigner/), built yourself (QR) |
 
-As of October 2026 three devices cost about $200 to $750 depending on the combination; the [comparison](/docs/reference/hardware-wallet-comparison/) has current prices. A Coldcard you already own can still serve as one key, after you [check whether its seed needs replacing](/docs/learn/wallets/coldcard-entropy-incident/#am-i-affected) and make a new one with dice on fixed firmware; we just do not recommend buying one new.
+As of December 2026 three devices cost about $200 to $750 depending on the combination; the [comparison](/docs/reference/hardware-wallet-comparison/) has current prices. A Coldcard you already own can still serve as one key, after you [check whether its seed needs replacing](/docs/learn/wallets/coldcard-entropy-incident/#am-i-affected) and make a new one with dice on fixed firmware; we just do not recommend buying one new.
 
 ## Step 2: Check each device and update its firmware
 

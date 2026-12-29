@@ -15,16 +15,16 @@ Building it yourself is the point, not a way to save money: generic parts mean t
 
 ## Step 1: Buy the parts
 
-Step 1 buys the parts, about $40 to $70 in total at the prices below:
+Step 1 buys the parts, about $40 to $70 in total before a case, at US prices checked in December 2026:
 
 <div class="fixed-width-table">
 
 | Part | Notes | Approx. price |
 |------|-------|---------------|
 | Raspberry Pi Zero v1.3 | The recommended board: it has **no WiFi or Bluetooth hardware at all** | $10-15 |
-| WaveShare 1.3" LCD HAT | 240x240 screen with joystick and buttons | $15-20 |
-| Pi Zero camera module (OV5647) | Must include a Zero-sized ribbon cable | $10-15 |
-| MicroSD card (4GB+) | Any decent brand; the OS is tiny | $5-8 |
+| WaveShare 1.3" LCD HAT | 240x240 screen with joystick and buttons | $14-20 |
+| Pi Zero camera module (OV5647) | Must include a Zero-sized ribbon cable | $10-22 |
+| MicroSD card (4GB+) | Any decent brand; the OS is tiny | $5-15 |
 | Case (optional) | Community designs exist to 3D print, or buy one | $0-15 |
 
 </div>

@@ -8,7 +8,7 @@ tags: ["hardware wallet", "setup", "seed", "security"]
 date: "2026-10-26"
 guide:
   time: "1-2 hours, plus the dice"
-  cost: "About €175 (device)"
+  cost: "About $187 (device)"
   level: "Beginner"
   needs: "A BitBox02 Nova, five dice and a coin, the BitBoxApp, and optionally Sparrow"
   reviewed: "2026-10-26"
