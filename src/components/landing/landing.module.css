@@ -1,480 +1,135 @@
 /*
- * Landing pages (/, /learn/, /guides/, /404): the contents pages of the lab
- * manual. Same grammar as the docs: hairlines, mono caps structure, amber only
- * for the subject (the advisory, the one primary action).
+ * What the landing pages (/, /learn/, /guides/, /worksheets/, /notes/, 404)
+ * share: sections, the advisory bulletin, and the notes and worksheets tables.
  */
 
 .page {
-  width: min(72rem, 100% - 2rem);
-  margin: 0 auto;
-  padding: 2.5rem 0 6rem;
-}
-
-/* /, /learn/ and /guides/: a full-width cover (Cover.jsx), then the content
-   in a wider wrap whose left edge the cover's words line up with. */
-.landing {
-  --landing-wrap: 82.5rem;
-  --landing-gutter: clamp(1rem, 4vw, 3rem);
-  padding-bottom: 6rem;
-}
-
-.wide {
-  width: min(var(--landing-wrap), 100% - 2 * var(--landing-gutter));
-  margin: 0 auto;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-/* ---------- intro ---------- */
-
-.eyebrow {
-  margin: 0;
-}
-
-.title {
-  max-width: 22ch;
-  margin: 0.5rem 0 1rem;
-  color: var(--scl-ink);
-  font-size: clamp(2rem, 4.6vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
-
-.lede {
-  max-width: 62ch;
-  margin: 0;
-  color: var(--scl-ink-2);
-  font-size: 1.125rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-  margin-top: 1.6rem;
-}
-
-.primary,
-.secondary {
-  display: inline-flex;
-  gap: 0.5rem;
-  align-items: center;
-  padding: 0.72rem 1.05rem;
-  border: 1px solid var(--scl-dim2);
-  border-radius: var(--scl-radius);
-  color: var(--scl-ink);
-  font-family: var(--scl-font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  line-height: 1;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s,
-    color 0.2s;
-}
-
-.primary svg {
-  width: 0.9rem;
-  height: 0.9rem;
-}
-
-/* The one amber action of the page. */
-.primary {
-  border-color: var(--scl-amber);
-  background: var(--scl-amber);
-  color: var(--scl-bg);
-}
-
-.primary:hover {
-  border-color: var(--scl-amber-lit);
-  background: var(--scl-amber-lit);
-  color: var(--scl-bg);
-  text-decoration: none;
-}
-
-.secondary:hover {
-  border-color: var(--scl-faint);
-  color: var(--scl-amber-lit);
-  text-decoration: none;
-}
-
-.primary:focus-visible,
-.secondary:focus-visible {
-  outline: 2px solid var(--scl-amber);
-  outline-offset: 2px;
-}
-
-.link {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-}
-
-.link:hover {
-  color: var(--scl-amber-lit);
-}
-
-/* ---------- advisory bulletin ---------- */
-
-/* Above the cover on the homepage. */
-.bulletinWrap {
-  padding-top: 2rem;
-}
-
-.bulletin {
-  margin: 0 0 3rem;
-  padding: 1rem 1.25rem 1.1rem;
-  border: var(--scl-rule);
-  border-left: 3px solid var(--scl-amber);
-  border-radius: 0 var(--scl-radius) var(--scl-radius) 0;
-  background: var(--scl-band);
-}
-
-.bulletinLabel {
-  margin: 0;
-  color: var(--scl-amber);
-  font-family: var(--scl-font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.bulletinTitle {
-  margin: 0.35rem 0 0.4rem;
-  color: var(--scl-ink);
-  font-size: 1.1rem;
-  font-weight: 650;
-  line-height: 1.35;
-}
-
-.bulletinText {
-  max-width: 78ch;
-  margin: 0;
-  color: var(--scl-muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.bulletinLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.4rem;
-  margin: 0.7rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.95rem;
-}
-
-.bulletinLinks a {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 0.22em;
+  padding-bottom: 5rem;
 }
 
 /* ---------- sections ---------- */
 
 .section {
-  margin-top: 4rem;
+  padding-block: clamp(2.75rem, 5vw, 5rem);
 }
 
-/* Landing-page sections (Section.jsx): eyebrow and H2 on the left, a
-   one-line description on the right, closed by a rule. */
-.block {
-  margin-top: 5.5rem;
+/* Two plain sections in a row share the space between them. */
+.section:not(.deep) + .section:not(.deep) {
+  padding-top: 0;
 }
 
-.blockHead {
-  display: flex;
-  gap: 1rem 2.5rem;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 1.6rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid var(--scl-dim2);
+.deep {
+  background: var(--scl-deep);
 }
 
-.blockHeading {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  min-width: 0;
-}
-
-.blockEyebrow {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
+.sectionTitle {
   margin: 0;
-  color: var(--scl-muted);
-  font-family: var(--scl-font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  font-size: clamp(1.8rem, 3.3vw, 2.875rem);
+  line-height: 1.06;
 }
 
-/* The OG card's tally bar, small. */
-.blockEyebrow::before {
-  content: "";
-  flex: none;
-  width: 3px;
-  height: 0.95rem;
-  background: var(--scl-amber);
+.sectionText {
+  max-width: 44em;
+  margin: 0.8rem 0 1.85rem;
+  font-size: 1.125rem;
+  line-height: 1.52;
 }
-
-.blockNumber {
-  color: var(--scl-amber);
-  font-weight: 700;
-}
-
-.blockTitle {
-  margin: 0;
-  color: var(--scl-ink);
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
-  font-weight: 680;
-  letter-spacing: -0.022em;
-  line-height: 1.14;
-  text-wrap: balance;
-}
-
-.blockDescription {
-  max-width: 25rem;
-  margin: 0;
-  color: var(--scl-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.blockDescription a {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 0.22em;
-}
-
-.blockDescription a:hover {
-  color: var(--scl-amber-lit);
-}
-
-@media (max-width: 900px) {
-  .blockHead {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 640px) {
-  .block {
-    margin-top: 4rem;
-  }
-}
-
-/* ---------- tables ---------- */
-
-/* Infima styles every <table>; it sits in a cascade layer, so these win. */
-.table {
-  display: table;
-  width: 100%;
-  margin: 0;
-  border-collapse: collapse;
-  font-size: 0.925rem;
-  line-height: 1.5;
-}
-
-.table thead,
-.table tr,
-.table tbody tr:nth-child(2n) {
-  border: 0;
-  background: none;
-}
-
-.table th,
-.table td {
-  padding: 0.85rem 1rem 0.85rem 0.75rem;
-  border: 0;
-  border-bottom: var(--scl-rule);
-  color: var(--scl-ink-2);
-  text-align: left;
-  vertical-align: top;
-}
-
-.table th:last-child,
-.table td:last-child {
-  padding-right: 0;
-}
-
-/* Head as in the docs (theme/chrome.css): amber mono caps on a faint amber
-   wash, closed by an amber rule. */
-.table thead {
-  background: var(--scl-amber-wash);
-}
-
-.table thead th {
-  padding-top: 0.6rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--scl-amber);
-  color: var(--scl-amber);
-  font-family: var(--scl-font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.table tbody th {
-  font-weight: 400;
-}
-
-.rowLink {
-  color: var(--scl-ink);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.rowLink:hover {
-  color: var(--scl-amber-lit);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 0.22em;
-}
-
-.rowNote {
-  display: block;
-  max-width: 60ch;
-  margin-top: 0.25rem;
-  color: var(--scl-muted);
-  font-size: 0.875rem;
-  font-weight: 400;
-  text-wrap: pretty;
-}
-
-.rowMeta {
-  display: block;
-  margin-top: 0.35rem;
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-/* Contents table (/worksheets/): title, then what the page is for. */
-.contentsTable {
-  table-layout: fixed;
-}
-
-.contentsTable thead th:first-child {
-  width: 36%;
-}
-
-.contentsTable td {
-  color: var(--scl-muted);
-}
-
-/* Phone: rows become blocks, header cells become inline labels. */
-@media (max-width: 720px) {
-  .table,
-  .table tbody,
-  .table tr,
-  .table th,
-  .table td {
-    display: block;
-    width: auto !important;
-  }
-
-  .table thead {
-    display: none;
-  }
-
-  .table tbody tr,
-  .table tbody tr:nth-child(2n) {
-    padding: 0.85rem 0;
-    border-bottom: var(--scl-rule);
-  }
-
-  .table th,
-  .table td {
-    padding: 0;
-    border: 0;
-  }
-
-  .table td {
-    margin-top: 0.3rem;
-  }
-
-  /* The label sits in its own gutter so a wrapped value stays aligned. */
-  .table td[data-label] {
-    position: relative;
-    padding-left: 5.5rem;
-  }
-
-  .table td[data-label]::before {
-    content: attr(data-label);
-    position: absolute;
-    top: 0.2em;
-    left: 0;
-    color: var(--scl-faint);
-    font-family: var(--scl-font-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-}
-
-/* ---------- closing line ---------- */
 
 .closing {
-  max-width: 68ch;
-  margin: 3.5rem 0 0;
+  max-width: 46em;
+  margin: 0;
+}
+
+/* ---------- advisory bulletin (homepage, when there is one) ---------- */
+
+.bulletin {
+  background: var(--scl-danger);
+  color: #fff;
+}
+
+.bulletin > div {
+  padding-block: 1.6rem;
+}
+
+.bulletin h2 {
+  margin: 0 0 0.35rem;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.bulletin p {
+  max-width: 60em;
+  margin: 0;
+}
+
+.bulletin ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bulletin a {
+  --scl-link-rule: #fff;
+  --scl-link-on: #8d1c0b;
+}
+
+.bulletin a:not(:hover) {
+  color: #fff;
+}
+
+/* ---------- notes: date, then the note ---------- */
+
+.notes thead th:first-child {
+  width: 9.5rem;
+}
+
+.notes tbody td:first-child {
   color: var(--scl-muted);
-  font-size: 0.95rem;
-}
-
-.closing a {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 0.22em;
-}
-
-.lede a {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 0.22em;
-}
-
-/* Notes table on /notes/ and the homepage: date, then the note. */
-.notesTable {
-  table-layout: fixed;
-}
-
-.notesTable thead th:first-child {
-  width: 9rem;
-}
-
-.notesTable td:first-child {
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-weight: 460;
   white-space: nowrap;
+}
+
+.notes tbody th {
+  color: var(--scl-ink);
+  font-size: 1.0625rem;
+  font-weight: 620;
+}
+
+.noteText {
+  display: block;
+  max-width: 52em;
+  margin-top: 0.3rem;
+  color: var(--scl-ink-2);
+  font-size: 1rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* ---------- worksheets: name, what it is for, the PDFs ---------- */
+
+.sheets tbody th {
+  width: 24%;
+  font-size: 1.0625rem;
+}
+
+.sheets td:last-child {
+  width: 11rem;
+  white-space: nowrap;
+}
+
+.sheets td:last-child a + a {
+  margin-left: 0.9rem;
+}
+
+@media (max-width: 680px) {
+  .notes tbody td:first-child {
+    font-size: 0.94rem;
+  }
+
+  .sheets tbody :is(th, td):is(:first-child, :last-child) {
+    width: auto;
+  }
 }

@@ -14,8 +14,14 @@ export default function AuthorByline() {
       <span className={styles.mark}>Self Custody Labs</span>
       <span>
         Independent: no affiliate links, no sponsors. Found a mistake?{" "}
-        <a href="mailto:selfcustodylabs@proton.me">Tell us</a> and we will fix it and say what
-        changed. <Link to="/about/">How we work</Link>.
+        <a href="mailto:selfcustodylabs@proton.me" className="scl-link">
+          Tell us
+        </a>{" "}
+        and we will fix it and say what changed.{" "}
+        <Link to="/about/" className="scl-link">
+          How we work
+        </Link>
+        .
       </span>
     </aside>
   );

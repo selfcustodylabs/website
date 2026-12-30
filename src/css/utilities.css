@@ -1,6 +1,114 @@
 /**
- * Content utility classes used inside docs markdown.
+ * Utility classes: buttons, marks and page scaffolding shared by the React
+ * pages, then the content classes used inside docs markdown.
  */
+
+/* ---------- buttons ---------- */
+
+.scl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 1.35rem;
+  border: 0;
+  border-radius: var(--scl-radius-s);
+  background: var(--scl-panel);
+  box-shadow:
+    inset 0 1px 0 #ffffff1f,
+    inset 0 -2px 0 #0006;
+  color: var(--scl-ink);
+  font: 640 1.03rem var(--scl-font-sans);
+  font-stretch: 106%;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.scl-btn:hover {
+  background: var(--scl-panel-hover);
+  color: var(--scl-ink);
+  text-decoration: none;
+}
+
+.scl-btn:active {
+  box-shadow: inset 0 2px 0 #0006;
+  transform: translateY(1px);
+}
+
+/* The one main action of a page. */
+.scl-btn--hot {
+  background: var(--scl-hot);
+  box-shadow:
+    inset 0 1px 0 #fff6,
+    inset 0 -3px 0 var(--scl-hot-edge);
+  color: var(--scl-on-hot);
+}
+
+.scl-btn--hot:hover {
+  background: var(--scl-hot-lit);
+  color: var(--scl-on-hot);
+}
+
+.scl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ---------- the mark: solid is yes, half is partly, a ring is no ---------- */
+
+.scl-mark {
+  --scl-mark-on: var(--scl-hot);
+  flex: none;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--scl-ring);
+}
+
+.scl-mark--yes {
+  background: var(--scl-mark-on);
+  box-shadow: none;
+}
+
+.scl-mark--half {
+  background: linear-gradient(90deg, var(--scl-mark-on) 50%, transparent 50%);
+  box-shadow: inset 0 0 0 2px var(--scl-mark-on);
+}
+
+@media (forced-colors: active) {
+  .scl-mark {
+    border: 2px solid;
+    forced-color-adjust: none;
+  }
+}
+
+/* ---------- page scaffolding ---------- */
+
+.scl-wide {
+  width: 100%;
+  max-width: var(--scl-wrap);
+  margin-inline: auto;
+  padding-inline: var(--scl-gutter);
+}
+
+.scl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.scl-nowrap {
+  white-space: nowrap;
+}
+
+/* ===========================================
+   Inside docs markdown
+   =========================================== */
 
 /*
  * Line-drawn SVG diagrams (static/img/diagrams/). Scale to the container on
@@ -10,7 +118,7 @@
  * 24 Aug 2026).
  */
 .doc-diagram {
-  margin: 1.75rem 0;
+  margin: 1.9rem 0;
 }
 
 .doc-diagram img {
@@ -99,20 +207,6 @@
   .photo-aside > p {
     margin-top: 0.3rem;
   }
-}
-
-/*
- * Section-index entries on a few docs index pages: a titled block with a
- * hairline above it, not a card.
- */
-.guide-card {
-  margin: 0;
-  padding: 1.1rem 0 0.4rem;
-  border-top: var(--scl-rule);
-}
-
-.guide-card h3 {
-  margin-top: 0;
 }
 
 /* Long single-line values (a 256-bit string) wrap instead of scrolling. */

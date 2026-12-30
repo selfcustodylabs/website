@@ -3,8 +3,8 @@ import Link from "@docusaurus/Link";
 import Head from "@docusaurus/Head";
 import { useLocation } from "@docusaurus/router";
 
-import styles from "@site/src/components/landing/landing.module.css";
-import own from "./NotFound.module.css";
+import PageHead from "@site/src/components/landing/PageHead";
+import styles from "./NotFound.module.css";
 
 const LINKS = [
   ["/", "Home"],
@@ -37,40 +37,40 @@ export default function NotFound() {
   }, [pathname]);
 
   return (
-    <main className={styles.page}>
+    <main>
       <Head>
         <meta name="robots" content="noindex, follow" />
       </Head>
-      <p className={`scl-label ${styles.eyebrow}`}>404 · Not found</p>
-      <h1 className={styles.title}>Nothing at this address</h1>
-      <p className={styles.lede}>
-        Pages that moved when the site was reorganised redirect to their new address. This one does
-        not, so the link is probably mistyped or points at something we removed. Search for it, or
-        start from one of these.
-      </p>
-      <form className={own.search} action="/search/" method="get" role="search">
-        <input
-          type="search"
-          name="q"
-          aria-label="Search the guides"
-          className={own.input}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="seed phrase, passphrase, libreboot"
-        />
-        <button type="submit" className={styles.primary}>
-          Search
-        </button>
-      </form>
-      <ul className={own.links}>
-        {LINKS.map(([to, label]) => (
-          <li key={to}>
-            <Link to={to} className={styles.link}>
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <PageHead title="Nothing at this address">
+        <p>
+          Pages that moved when the site was reorganised redirect to their new address. This one does
+          not, so the link is probably mistyped or points at something we removed. Search for it, or
+          start from one of these.
+        </p>
+        <form className={styles.search} action="/search/" method="get" role="search">
+          <input
+            type="search"
+            name="q"
+            aria-label="Search the guides"
+            className={styles.input}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="seed phrase, passphrase, libreboot"
+          />
+          <button type="submit" className="scl-btn scl-btn--hot">
+            Search
+          </button>
+        </form>
+        <ul className={styles.links}>
+          {LINKS.map(([to, label]) => (
+            <li key={to}>
+              <Link to={to} className="scl-link">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </PageHead>
     </main>
   );
 }

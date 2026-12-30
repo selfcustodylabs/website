@@ -1,72 +1,83 @@
+/* The pages of a guide as a strip of steel: punched behind you, orange here,
+   a dimple ahead. The same marks as the contents strip, laid flat. */
+
 .wrap {
-  margin-bottom: 1.25rem;
-}
-
-.label {
-  margin: 0 0 0.45rem;
-  color: var(--scl-muted);
-  font-family: var(--scl-font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.dot {
-  color: var(--scl-faint);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.1rem;
+  align-items: center;
+  margin-bottom: 1.35rem;
 }
 
 .steps {
   display: flex;
-  gap: 4px;
   margin: 0;
-  padding: 0;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: linear-gradient(170deg, #dfe3e4, #a3aaae);
+  box-shadow: inset 0 -2px 0 #6d7478;
   list-style: none;
 }
 
 .step {
-  flex: 1;
+  margin: 0;
 }
 
 .segment {
-  display: block;
-  height: 3px;
-  /* A taller hit area than the visible bar. */
-  padding: 6px 0;
-  background-clip: content-box;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  place-items: center;
 }
 
-.done {
-  background-color: var(--scl-ink-2);
+.segment::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--scl-dimple);
+  box-shadow:
+    inset 0 1px 2px #0006,
+    0 1px 0 #fff;
 }
 
-.here {
-  background-color: var(--scl-amber);
+.done::before {
+  background: var(--scl-hole);
+  box-shadow:
+    inset 0 2px 3px #000,
+    0 1px 0 #fff;
 }
 
-.todo {
-  background-color: var(--scl-dim2);
+.here::before,
+.segment:hover::before {
+  background: var(--scl-hot);
+  box-shadow: inset 0 0 0 1px #a7440a;
 }
 
-.segment:hover {
-  background-color: var(--scl-amber-lit);
+.label {
+  margin: 0;
+  color: var(--scl-ink);
+  font-size: 0.97rem;
+  font-weight: 560;
+  line-height: 1.4;
 }
 
 .next {
-  margin: 0.2rem 0 0;
-  color: var(--scl-faint);
-  font-size: 0.8rem;
+  margin: 0;
+  color: var(--scl-muted);
+  font-size: 0.97rem;
+  line-height: 1.4;
 }
 
 .next a {
-  color: var(--scl-muted);
+  color: var(--scl-ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--scl-ring);
+  text-underline-offset: 4px;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+.next a:hover {
+  color: var(--scl-ink);
+  text-decoration-color: var(--scl-hot);
 }

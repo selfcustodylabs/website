@@ -5,7 +5,7 @@ import styles from "./doc/NextSteps.module.css";
 
 /**
  * "Where next": the links at the end of a doc, from src/data/nextStepsData.js.
- * A plain list, a mono label per row, no cards.
+ * One row each: why you would go there, then the page.
  *
  * @param {object} props
  * @param {Array<{label: string, title: string, href: string, description?: string}>} props.items
@@ -23,7 +23,7 @@ export default function NextSteps({ items = [] }) {
           <li key={item.href} className={styles.row}>
             <span className={styles.label}>{item.label}</span>
             <span className={styles.body}>
-              <Link to={item.href} className={styles.title}>
+              <Link to={item.href} className={`scl-link ${styles.title}`}>
                 {item.title}
               </Link>
               {item.description ? <span className={styles.desc}>{item.description}</span> : null}

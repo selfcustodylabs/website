@@ -5,26 +5,28 @@
  * it here, rewrite the reasoning on the linked page, and say what changed
  * (CLAUDE.md: /about is the entity page an assistant reads to judge us).
  *
- * `stance` starts lower case unless it starts with a name: /about/ prints it
- * after a colon ("Coldcard: warned, not recommended") and the homepage
- * capitalises the first letter in CSS.
+ * `stance` starts lower case unless it starts with a name: both pages print it
+ * after the subject and a colon ("Coldcard: warned, not recommended").
  *
  * `text` is plain text with Markdown-style links, `[label](/path/)`, rendered
  * by src/components/InlineLinks.jsx. Nothing else of Markdown is supported.
  *
- * The first position is set large on the homepage, with its optional `figures`
- * (label and value pairs) in a window beside the text. Figures repeat numbers
- * from `text`, so change both together.
+ * The homepage sets SeedSigner and Coldcard large (src/components/landing/
+ * Stances.jsx) and lists the rest. Coldcard's block shows `figures` (label and
+ * value pairs) beside `brief`, the same story as `text` without the numbers.
+ * Both repeat facts from `text`, so change all three together.
  */
 export const positions = [
   {
     subject: "Coldcard",
     stance: "warned, not recommended",
     text: "The [2026 entropy incident](/docs/learn/wallets/coldcard-entropy-incident/) drained roughly 1,816 BTC from more than 5,200 addresses through a seed-generation flaw that went undetected for 1,978 days, after a developer's warning about the same code was dismissed in 2025. Coinkite fixed it quickly once draining began. We still point new buyers elsewhere.",
+    brief:
+      "A seed-generation flaw let attackers guess keys made on the device. A developer's warning about the same code was dismissed in 2025. Seeds made from dice were untouched, and Coinkite fixed the flaw quickly once draining began.",
     figures: [
-      ["Drained", "About 1,816 BTC"],
-      ["Addresses", "More than 5,200"],
-      ["Undetected", "1,978 days"],
+      ["Drained, about", "1,816 BTC"],
+      ["Addresses, more than", "5,200"],
+      ["Undetected for", "1,978 days"],
     ],
   },
   {

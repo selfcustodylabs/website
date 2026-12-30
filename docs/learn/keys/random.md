@@ -71,7 +71,9 @@ The seed is only as safe as the room and the machine it is made in. Before start
 - Its cameras and microphones are covered or disconnected.
 - Nobody can see the screen or the paper, and no phones, smartwatches or other electronics are in the room, since they can record screens and keystrokes.
 
-If any of these is not true, the seed may be exposed before you finish making it.
+:::warning Stop if any of these is not true
+The seed may be exposed before you finish making it.
+:::
 
 ## What do you need?
 
@@ -174,30 +176,30 @@ Write your 256 bits into 23 rows of 11 binary digits, plus a 24th row that will 
 
 |#||||||||||||
 |-|-|-|-|-|-|-|-|-|-|-|-|
-|**1)**|1|0|1|1|1|0|0|0|1|0|1|
-|**2)**|1|1|0|1|1|1|0|0|1|0|0|
-|**3)**|1|0|1|1|1|1|0|0|1|1|1|
-|**4)**|0|1|1|0|1|0|0|0|1|0|1|
-|**5)**|1|1|1|1|1|0|1|0|1|0|1|
-|**6)**|1|1|1|1|1|0|0|1|0|0|0|
-|**7)**|0|0|1|0|0|0|0|0|1|0|1|
-|**8)**|1|0|1|1|1|0|0|0|1|0|1|
-|**9)**|1|0|1|0|1|0|1|0|1|0|0|
-|**10)**|1|0|1|1|1|0|1|1|1|0|1|
-|**11)**|1|1|1|1|1|0|0|0|1|0|1|
-|**12)**|0|1|1|1|1|0|0|1|1|1|0|
-|**13)**|1|0|1|1|1|0|1|0|1|0|0|
-|**14)**|1|0|0|1|1|0|0|0|1|1|1|
-|**15)**|1|0|1|1|1|0|0|0|1|1|1|
-|**16)**|1|1|1|1|1|0|1|1|1|0|1|
-|**17)**|0|0|0|1|1|0|0|0|1|0|1|
-|**18)**|1|0|1|0|1|0|0|0|1|1|0|
-|**19)**|1|1|1|1|1|0|1|0|1|0|0|
-|**20)**|1|1|1|1|1|0|0|0|1|0|0|
-|**21)**|0|0|1|0|1|0|0|0|1|0|1|
-|**22)**|1|0|1|1|1|0|1|0|1|0|1|
-|**23)**|1|0|0|1|1|0|0|0|1|0|1|
-|**24)**|0|0|1|||||||||
+|**1**|1|0|1|1|1|0|0|0|1|0|1|
+|**2**|1|1|0|1|1|1|0|0|1|0|0|
+|**3**|1|0|1|1|1|1|0|0|1|1|1|
+|**4**|0|1|1|0|1|0|0|0|1|0|1|
+|**5**|1|1|1|1|1|0|1|0|1|0|1|
+|**6**|1|1|1|1|1|0|0|1|0|0|0|
+|**7**|0|0|1|0|0|0|0|0|1|0|1|
+|**8**|1|0|1|1|1|0|0|0|1|0|1|
+|**9**|1|0|1|0|1|0|1|0|1|0|0|
+|**10**|1|0|1|1|1|0|1|1|1|0|1|
+|**11**|1|1|1|1|1|0|0|0|1|0|1|
+|**12**|0|1|1|1|1|0|0|1|1|1|0|
+|**13**|1|0|1|1|1|0|1|0|1|0|0|
+|**14**|1|0|0|1|1|0|0|0|1|1|1|
+|**15**|1|0|1|1|1|0|0|0|1|1|1|
+|**16**|1|1|1|1|1|0|1|1|1|0|1|
+|**17**|0|0|0|1|1|0|0|0|1|0|1|
+|**18**|1|0|1|0|1|0|0|0|1|1|0|
+|**19**|1|1|1|1|1|0|1|0|1|0|0|
+|**20**|1|1|1|1|1|0|0|0|1|0|0|
+|**21**|0|0|1|0|1|0|0|0|1|0|1|
+|**22**|1|0|1|1|1|0|1|0|1|0|1|
+|**23**|1|0|0|1|1|0|0|0|1|0|1|
+|**24**|0|0|1|||||||||
 
 </div>
 
@@ -209,7 +211,9 @@ Do not roll dice for the remaining 8 bits. They are the checksum, which is calcu
 
 Step 2 converts rows 1 to 23 to decimal. Each 11-bit row becomes one number, which step 4 uses to look up a seed word. Skip row 24: it has only 3 of its 11 bits so far, and step 3 completes it.
 
-Do the conversion on the air-gapped computer or with pen and paper, never with an online tool. Pasting the binary into a web calculator could expose your seed.
+:::danger Never use an online tool for this
+Do the conversion on the air-gapped computer or with pen and paper. Pasting the binary into a web calculator could expose your seed, and with it your bitcoin.
+:::
 
 With 11 binary digits, the smallest number is 0 (`00000000000`) and the largest is 2047 (`11111111111`). Each result will therefore fall in the range 0–2047.
 
@@ -250,32 +254,32 @@ Repeat this for rows 1 through 23. You will have 23 decimal numbers, each in the
 
 <div class="fixed-width-table">
 
-|#|1024|512|256|128|64|32|16|8|4|2|1|TOT|
+|#|1024|512|256|128|64|32|16|8|4|2|1|Total|
 |-|-|-|-|-|-|-|-|-|-|-|-|-|
-|**1)**|1|0|1|1|1|0|0|0|1|0|1|**1477**|
-|**2)**|1|1|0|1|1|1|0|0|1|0|0|**1764**|
-|**3)**|1|0|1|1|1|1|0|0|1|1|1|**1511**|
-|**4)**|0|1|1|0|1|0|0|0|1|0|1|**837**|
-|**5)**|1|1|1|1|1|0|1|0|1|0|1|**2005**|
-|**6)**|1|1|1|1|1|0|0|1|0|0|0|**1992**|
-|**7)**|0|0|1|0|0|0|0|0|1|0|1|**261**|
-|**8)**|1|0|1|1|1|0|0|0|1|0|1|**1477**|
-|**9)**|1|0|1|0|1|0|1|0|1|0|0|**1364**|
-|**10)**|1|0|1|1|1|0|1|1|1|0|1|**1501**|
-|**11)**|1|1|1|1|1|0|0|0|1|0|1|**1989**|
-|**12)**|0|1|1|1|1|0|0|1|1|1|0|**974**|
-|**13)**|1|0|1|1|1|0|1|0|1|0|0|**1492**|
-|**14)**|1|0|0|1|1|0|0|0|1|1|1|**1223**|
-|**15)**|1|0|1|1|1|0|0|0|1|1|1|**1479**|
-|**16)**|1|1|1|1|1|0|1|1|1|0|1|**2013**|
-|**17)**|0|0|0|1|1|0|0|0|1|0|1|**197**|
-|**18)**|1|0|1|0|1|0|0|0|1|1|0|**1350**|
-|**19)**|1|1|1|1|1|0|1|0|1|0|0|**2004**|
-|**20)**|1|1|1|1|1|0|0|0|1|0|0|**1988**|
-|**21)**|0|0|1|0|1|0|0|0|1|0|1|**325**|
-|**22)**|1|0|1|1|1|0|1|0|1|0|1|**1493**|
-|**23)**|1|0|0|1|1|0|0|0|1|0|1|**1221**|
-|**24)**|0|0|1|–|–|–|–|–|–|–|–|*Step 3*|
+|**1**|1|0|1|1|1|0|0|0|1|0|1|**1477**|
+|**2**|1|1|0|1|1|1|0|0|1|0|0|**1764**|
+|**3**|1|0|1|1|1|1|0|0|1|1|1|**1511**|
+|**4**|0|1|1|0|1|0|0|0|1|0|1|**837**|
+|**5**|1|1|1|1|1|0|1|0|1|0|1|**2005**|
+|**6**|1|1|1|1|1|0|0|1|0|0|0|**1992**|
+|**7**|0|0|1|0|0|0|0|0|1|0|1|**261**|
+|**8**|1|0|1|1|1|0|0|0|1|0|1|**1477**|
+|**9**|1|0|1|0|1|0|1|0|1|0|0|**1364**|
+|**10**|1|0|1|1|1|0|1|1|1|0|1|**1501**|
+|**11**|1|1|1|1|1|0|0|0|1|0|1|**1989**|
+|**12**|0|1|1|1|1|0|0|1|1|1|0|**974**|
+|**13**|1|0|1|1|1|0|1|0|1|0|0|**1492**|
+|**14**|1|0|0|1|1|0|0|0|1|1|1|**1223**|
+|**15**|1|0|1|1|1|0|0|0|1|1|1|**1479**|
+|**16**|1|1|1|1|1|0|1|1|1|0|1|**2013**|
+|**17**|0|0|0|1|1|0|0|0|1|0|1|**197**|
+|**18**|1|0|1|0|1|0|0|0|1|1|0|**1350**|
+|**19**|1|1|1|1|1|0|1|0|1|0|0|**2004**|
+|**20**|1|1|1|1|1|0|0|0|1|0|0|**1988**|
+|**21**|0|0|1|0|1|0|0|0|1|0|1|**325**|
+|**22**|1|0|1|1|1|0|1|0|1|0|1|**1493**|
+|**23**|1|0|0|1|1|0|0|0|1|0|1|**1221**|
+|**24**|0|0|1|–|–|–|–|–|–|–|–|*Step 3*|
 
 </div>
 
@@ -337,10 +341,11 @@ Our example output:
 
 </div>
 
-:::danger The `-0` flag is not optional
+:::warning The `-0` flag is not optional
 `-0` (also written `--01`) puts `shasum` into BITS mode, where each `0` and `1` character is read as an actual bit. BIP39 hashes the 256 raw bits, not the text `"1011…"`.
 
 Drop the `-0` and the command still runs and still prints a perfectly normal-looking hash, but it is the hash of 256 ASCII characters instead: `03ab8729…` rather than `52831c83…`. That produces a wrong checksum, a wrong 24th word, and an invalid seed phrase. The `^` in the output above is `shasum` confirming BITS mode was used.
+:::
 
 If `shasum` is unavailable, this gives the same result:
 
@@ -353,7 +358,6 @@ python3 -c "import hashlib; b='YOUR_256_BITS'; print(hashlib.sha256(int(b,2).to_
 </div>
 
 Running both and comparing is a good way to catch a mistyped bit string.
-:::
 
 The checksum is the first 8 bits of that hash, which are its first two hexadecimal characters: `52`.
 
@@ -363,7 +367,7 @@ Convert the two hexadecimal digits `5` and `2` into their 4-bit binary equivalen
 
 <div class="fixed-width-table">
 
-|HEX|Decimal|Binary|
+|Hex|Decimal|Binary|
 |-|-|-|
 |0|0|0000|
 |1|1|0001|
@@ -393,36 +397,36 @@ Together, the checksum is `01010010` (8 bits).
 
 ### Complete row 24
 
-Append those 8 bits to the 3 bits already in row 24. It now holds 11 bits and your grid is complete at 264 bits:
+Append those 8 bits to the 3 bits already in row 24. It now holds 11 bits and your grid is complete at 264 bits, with the checksum bits marked:
 
 <div class="fixed-width-table">
 
 |#||||||||||||
 |-|-|-|-|-|-|-|-|-|-|-|-|
-|**1)**|1|0|1|1|1|0|0|0|1|0|1|
-|**2)**|1|1|0|1|1|1|0|0|1|0|0|
-|**3)**|1|0|1|1|1|1|0|0|1|1|1|
-|**4)**|0|1|1|0|1|0|0|0|1|0|1|
-|**5)**|1|1|1|1|1|0|1|0|1|0|1|
-|**6)**|1|1|1|1|1|0|0|1|0|0|0|
-|**7)**|0|0|1|0|0|0|0|0|1|0|1|
-|**8)**|1|0|1|1|1|0|0|0|1|0|1|
-|**9)**|1|0|1|0|1|0|1|0|1|0|0|
-|**10)**|1|0|1|1|1|0|1|1|1|0|1|
-|**11)**|1|1|1|1|1|0|0|0|1|0|1|
-|**12)**|0|1|1|1|1|0|0|1|1|1|0|
-|**13)**|1|0|1|1|1|0|1|0|1|0|0|
-|**14)**|1|0|0|1|1|0|0|0|1|1|1|
-|**15)**|1|0|1|1|1|0|0|0|1|1|1|
-|**16)**|1|1|1|1|1|0|1|1|1|0|1|
-|**17)**|0|0|0|1|1|0|0|0|1|0|1|
-|**18)**|1|0|1|0|1|0|0|0|1|1|0|
-|**19)**|1|1|1|1|1|0|1|0|1|0|0|
-|**20)**|1|1|1|1|1|0|0|0|1|0|0|
-|**21)**|0|0|1|0|1|0|0|0|1|0|1|
-|**22)**|1|0|1|1|1|0|1|0|1|0|1|
-|**23)**|1|0|0|1|1|0|0|0|1|0|1|
-|**24)**|0|0|1|**0**|**1**|**0**|**1**|**0**|**0**|**1**|**0**|
+|**1**|1|0|1|1|1|0|0|0|1|0|1|
+|**2**|1|1|0|1|1|1|0|0|1|0|0|
+|**3**|1|0|1|1|1|1|0|0|1|1|1|
+|**4**|0|1|1|0|1|0|0|0|1|0|1|
+|**5**|1|1|1|1|1|0|1|0|1|0|1|
+|**6**|1|1|1|1|1|0|0|1|0|0|0|
+|**7**|0|0|1|0|0|0|0|0|1|0|1|
+|**8**|1|0|1|1|1|0|0|0|1|0|1|
+|**9**|1|0|1|0|1|0|1|0|1|0|0|
+|**10**|1|0|1|1|1|0|1|1|1|0|1|
+|**11**|1|1|1|1|1|0|0|0|1|0|1|
+|**12**|0|1|1|1|1|0|0|1|1|1|0|
+|**13**|1|0|1|1|1|0|1|0|1|0|0|
+|**14**|1|0|0|1|1|0|0|0|1|1|1|
+|**15**|1|0|1|1|1|0|0|0|1|1|1|
+|**16**|1|1|1|1|1|0|1|1|1|0|1|
+|**17**|0|0|0|1|1|0|0|0|1|0|1|
+|**18**|1|0|1|0|1|0|0|0|1|1|0|
+|**19**|1|1|1|1|1|0|1|0|1|0|0|
+|**20**|1|1|1|1|1|0|0|0|1|0|0|
+|**21**|0|0|1|0|1|0|0|0|1|0|1|
+|**22**|1|0|1|1|1|0|1|0|1|0|1|
+|**23**|1|0|0|1|1|0|0|0|1|0|1|
+|**24**|0|0|1|**0**|**1**|**0**|**1**|**0**|**0**|**1**|**0**|
 
 </div>
 
@@ -455,7 +459,7 @@ BITS=101110001011101110010010111100111011010001011111101010111111001000001000001
 Option 1 prints just the checksum. It finishes row 24 and leaves the word lookups in step 4 to you:
 
 <details>
-<summary>Just the Checksum</summary>
+<summary>Just the checksum</summary>
 
 ```bash
 python3 -c "
@@ -483,7 +487,7 @@ row 24 decimal: 338
 Option 2 prints all 24 numbers, every row's decimal value, so it checks step 2 as well as step 3:
 
 <details>
-<summary>All 24 Numbers</summary>
+<summary>All 24 numbers</summary>
 
 ```bash
 python3 -c "
@@ -501,7 +505,7 @@ for n in range(24):
 
 </details>
 
-If you have saved the [official BIP39 word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt) as `english.txt` in the same folder, this also prints the words, giving you an independent check on the lookups you do in Step 4. Without that file it prints the numbers only, which is all you need.
+If you have saved the [official BIP39 word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt) as `english.txt` in the same folder, this also prints the words, giving you an independent check on the lookups you do in step 4. Without that file it prints the numbers only, which is all you need.
 
 Both commands refuse to guess. If the string is not exactly 256 binary digits, they stop with an error instead of printing a plausible wrong answer; miscounting the bits is the most common mistake in the whole process.
 
@@ -511,10 +515,10 @@ A 24-word seed does have more than one possible valid last word, and it is the m
 
 <div class="fixed-width-table">
 
-|Row 24's 3 rolled bits|24th word|
+|Rolled bits|24th word|
 |-|-|
 |000|believe|
-|**001**|**clean** ← what our dice rolled|
+|**001**|**clean** (our roll)|
 |010|gap|
 |011|hover|
 |100|message|
@@ -550,30 +554,30 @@ Look up all 24 values the same way and write down each word.
 
 |#|BIP39|GitHub|Word|
 |-|-|-|-|
-|**1)**|**1477**|1478|**reward**|
-|**2)**|**1764**|1765|**symptom**|
-|**3)**|**1511**|1512|**rude**|
-|**4)**|**837**|838|**hamster**|
-|**5)**|**2005**|2006|**wide**|
-|**6)**|**1992**|1993|**weekend**|
-|**7)**|**261**|262|**camera**|
-|**8)**|**1477**|1478|**reward**|
-|**9)**|**1364**|1365|**pride**|
-|**10)**|**1501**|1502|**roof**|
-|**11)**|**1989**|1990|**weather**|
-|**12)**|**974**|975|**keep**|
-|**13)**|**1492**|1493|**ritual**|
-|**14)**|**1223**|1224|**ocean**|
-|**15)**|**1479**|1480|**rib**|
-|**16)**|**2013**|2014|**wing**|
-|**17)**|**197**|198|**board**|
-|**18)**|**1350**|1351|**potato**|
-|**19)**|**2004**|2005|**whisper**|
-|**20)**|**1988**|1989|**weasel**|
-|**21)**|**325**|326|**chunk**|
-|**22)**|**1493**|1494|**rival**|
-|**23)**|**1221**|1222|**obvious**|
-|**24)**|**338**|339|**clean**|
+|**1**|**1477**|1478|**reward**|
+|**2**|**1764**|1765|**symptom**|
+|**3**|**1511**|1512|**rude**|
+|**4**|**837**|838|**hamster**|
+|**5**|**2005**|2006|**wide**|
+|**6**|**1992**|1993|**weekend**|
+|**7**|**261**|262|**camera**|
+|**8**|**1477**|1478|**reward**|
+|**9**|**1364**|1365|**pride**|
+|**10**|**1501**|1502|**roof**|
+|**11**|**1989**|1990|**weather**|
+|**12**|**974**|975|**keep**|
+|**13**|**1492**|1493|**ritual**|
+|**14**|**1223**|1224|**ocean**|
+|**15**|**1479**|1480|**rib**|
+|**16**|**2013**|2014|**wing**|
+|**17**|**197**|198|**board**|
+|**18**|**1350**|1351|**potato**|
+|**19**|**2004**|2005|**whisper**|
+|**20**|**1988**|1989|**weasel**|
+|**21**|**325**|326|**chunk**|
+|**22**|**1493**|1494|**rival**|
+|**23**|**1221**|1222|**obvious**|
+|**24**|**338**|339|**clean**|
 
 </div>
 
@@ -584,7 +588,7 @@ Keep the words in this exact order and number each one as you write it. The same
 Step 5 checks the seed phrase before any money depends on it. Install a software wallet such as Sparrow on the air-gapped computer and enter the 24 words in order.
 
 - If the wallet accepts the seed, the checksum inside the phrase is consistent. That is necessary but not sufficient, so continue to the re-derivation check below.
-- If the wallet rejects the seed, the checksum is wrong. Do not adjust words at random, and do not swap the last word for another one that happens to be accepted. Go back and re-check, in this order: the 256-bit string you hashed in Step 3 (exactly 256 characters, no typos), that you used the `-0` flag, the two hex characters you converted, row 24's binary, and finally the word lookups.
+- If the wallet rejects the seed, the checksum is wrong. Do not adjust words at random, and do not swap the last word for another one that happens to be accepted. Go back and re-check, in this order: the 256-bit string you hashed in step 3 (exactly 256 characters, no typos), that you used the `-0` flag, the two hex characters you converted, row 24's binary, and finally the word lookups.
 
 Keep this wallet offline. It is being used to check the arithmetic, not to hold funds.
 
@@ -618,11 +622,13 @@ Then compare, in this order:
 2. The first receive address, character for character.
 3. One address further down, say index 5 or 10, as a spot check that the two agree past index 0.
 
-If the two disagree, do not fund anything. Re-check path, script type and passphrase before you suspect the seed, then re-check the words you typed into each wallet. A mismatch is far more often a settings difference than a bad seed. If the settings are identical and the addresses still differ, trust the dice grid over both wallets and find the error there.
+:::warning If the two disagree, do not fund anything
+Re-check path, script type and passphrase before you suspect the seed, then re-check the words you typed into each wallet. A mismatch is far more often a settings difference than a bad seed. If the settings are identical and the addresses still differ, trust the dice grid over both wallets and find the error there.
+:::
 
 A stateless device makes the better second wallet. [SeedSigner](/docs/seedsigner/) has no persistent storage for a seed to sit in, so the words are exposed only while it is powered, and it is a reasonable second opinion here if you already own one (building and running it is not a beginner project, which is why it is a cross-check in this guide rather than a prerequisite). A second general-purpose computer has storage and may have been online at some point in its life; if you use one, wipe it afterwards and treat it as burned.
 
-This check proves two independent implementations agree on which wallet your words open, so one tampered wallet build cannot quietly point you at somebody else's addresses. It does not prove your entropy was good: that is what the dice in Step 1 are for, and two wallets fed the same words will always agree on the addresses whether those words came from dice or from a backdoored generator. It also does not prove either machine kept your seed to itself, and it costs you a second place the phrase has been. One extra exposure buys a real check; a third device buys nothing.
+This check proves two independent implementations agree on which wallet your words open, so one tampered wallet build cannot quietly point you at somebody else's addresses. It does not prove your entropy was good: that is what the dice in step 1 are for, and two wallets fed the same words will always agree on the addresses whether those words came from dice or from a backdoored generator. It also does not prove either machine kept your seed to itself, and it costs you a second place the phrase has been. One extra exposure buys a real check; a third device buys nothing.
 
 Comparing addresses across devices protects the setup, not the coins. Once funded, the defence against any single compromised device is [multisig](/docs/learn/wallets/multisig/) across different vendors, where no one device can move funds on its own.
 
@@ -637,4 +643,8 @@ Step 6 moves the seed phrase from paper to metal and destroys the paper. Metal s
 3. Only then destroy every paper record of the process, the dice grid, the decimal working and the word list, by burning it.
 4. Store the plate somewhere secure, such as a safe or a safe deposit box.
 
-For larger amounts, keep a second copy in a separate place. Never store the seed phrase digitally or photograph it.
+For larger amounts, keep a second copy in a separate place.
+
+:::danger Never photograph the seed phrase or store it digitally
+Anyone who sees the 24 words can take the bitcoin, and a photo or a file can be copied without you knowing.
+:::

@@ -7,35 +7,37 @@
   flex-wrap: wrap;
   margin: 0;
   padding: 0;
+  font-size: 0.97rem;
+  line-height: 1.4;
   list-style: none;
-  font-family: var(--scl-font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .item {
+  margin: 0;
   color: var(--scl-muted);
 }
 
 .item + .item::before {
   content: "/";
   margin: 0 0.6em;
-  color: var(--scl-faint);
+  color: var(--scl-ring);
 }
 
 .item a {
   color: var(--scl-muted);
-  text-decoration: none;
 }
 
 .item a:hover {
   color: var(--scl-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--scl-hot);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-/* The section the page belongs to is its subject: amber, like the OG eyebrow. */
+/* The section the page belongs to. */
 .item:last-child,
 .item:last-child a {
-  color: var(--scl-amber);
+  color: var(--scl-ink);
+  font-weight: 560;
 }

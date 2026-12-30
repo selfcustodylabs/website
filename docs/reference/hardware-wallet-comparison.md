@@ -18,7 +18,7 @@ This comparison weighs devices differently from most. In July 2026, attackers dr
 
 Prices are the makers' own US prices, in US dollars before shipping and tax, checked on 29 December 2026. The BitBox, Keystone and Blockstream stores did not load for us that day, so the prices of the BitBox02 models, the Keystone 3 Pro, the original Jade and the metal Jade Plus come from the stores' listings in search results. BitBox sets its prices in euros, so its dollar price moves with the exchange rate. Trezor's holiday sale cuts the Safe 5 to $79 and the Safe 7 to $179 until 5 January 2027; the table gives the regular prices.
 
-<div class="fixed-width-table">
+<WalletMatrix>
 
 | Wallet | Price | Air-gapped | Open source | Secure element | Your own dice entropy | Best for |
 |--------|-------|---------|-------------|----------------|---------------------|----------|
@@ -34,7 +34,7 @@ Prices are the makers' own US prices, in US dollars before shipping and tax, che
 | Ledger (Nano, Flex, Stax) | $69-399 | No | No: secure element firmware is closed | Yes | Import only | Not recommended |
 | Bitkey | $250 | No | Partly: source published, not reproducible | Yes, secure enclave | No | Not recommended |
 
-</div>
+</WalletMatrix>
 
 The Coldcard prices are the store's reduced prices on 29 December 2026; the list prices are $269 and $369. In the dice column, "on the device" means you enter dice rolls on the device itself; "vendor procedure" means the maker documents a way to choose the words yourself and enter them; "import only" means you make the seed with [dice](/docs/learn/keys/random/) yourself and restore it onto the device, which works on every device here except Bitkey.
 

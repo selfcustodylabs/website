@@ -6,7 +6,7 @@ import { formatDate } from "@site/src/data/guideFacts";
 import styles from "./styles.module.css";
 
 /**
- * A field note's header: the mono eyebrow a doc page has ("FIELD NOTES / date"),
+ * A field note's header: the trail a doc page has ("Field notes / date"),
  * then the title. Replaces the stock title, date and author avatars; every note
  * is published by Self Custody Labs, which the colophon under it says.
  */

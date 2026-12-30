@@ -3,12 +3,11 @@ import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 import Head from "@docusaurus/Head";
 
-import Cover, { CoverMosaic } from "@site/src/components/landing/Cover";
+import IndexPlate from "@site/src/components/landing/IndexPlate";
+import PageHead from "@site/src/components/landing/PageHead";
+import PageList from "@site/src/components/landing/PageList";
 import Section from "@site/src/components/landing/Section";
-import PageRows from "@site/src/components/landing/PageRows";
-import { Arrow } from "@site/src/components/landing/Bento";
 import { sidebars, getDoc, absolute } from "@site/src/components/landing/siteIndex";
-import styles from "@site/src/components/landing/landing.module.css";
 
 const TITLE = "Learn Bitcoin Self-Custody: Keys, Wallets, Transactions & Privacy";
 const DESCRIPTION =
@@ -94,73 +93,73 @@ export default function LearnPage() {
       <Head>
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Head>
-      <main className={styles.landing}>
-        <Cover
-          eyebrow="Learn"
+      <main>
+        <PageHead
           title={
             <>
-              Learn Bitcoin <span className={styles.nowrap}>self-custody</span>
+              Learn Bitcoin <span className="scl-nowrap">self-custody</span>
             </>
           }
-          facts={[
-            { label: "Pages", value: listed.length },
-            { label: "Sections", value: sections.length },
-          ]}
-          band={<CoverMosaic bands={sections.map((s) => getDoc(s.pages[0]).band)} />}
+          plate={
+            <IndexPlate
+              label="Sections on this page"
+              unit="page"
+              sections={[
+                ...sections.map((s) => ({
+                  id: slug(s.label),
+                  name: s.label.replace("&", "and"),
+                  count: s.pages.length,
+                })),
+                { id: "reference", name: "Reference", count: REFERENCE.length },
+              ]}
+            />
+          }
         >
-          <p className={styles.lede}>
-            The concepts behind the guides, in reading order: what bitcoin and self-custody are, how
-            keys and seed phrases work, the kinds of wallet, how transactions move coins, privacy, and
-            nodes. Read from the top if you are new; every page also stands on its own.
+          <p>
+            The concepts behind the guides, in reading order: what bitcoin and self-custody are, how keys
+            and seed phrases work, the kinds of wallet, how transactions move coins, privacy, and nodes.
+            Read from the top if you are new; every page also stands on its own.
           </p>
-          <div className={styles.actions}>
-            <Link to="/docs/learn/fundamentals/" className={styles.primary}>
+          <div className="scl-actions">
+            <Link to="/docs/learn/fundamentals/" className="scl-btn scl-btn--hot">
               Read from the start
-              <Arrow />
             </Link>
-            <Link to="/guides/" className={styles.secondary}>
+            <Link to="/guides/" className="scl-btn">
               Hands-on guides
             </Link>
-            <Link to="/docs/reference/glossary/" className={styles.secondary}>
-              Glossary
-            </Link>
-            <Link to="/docs/reference/faq/" className={styles.secondary}>
-              FAQ
-            </Link>
           </div>
-        </Cover>
+        </PageHead>
 
-        <div className={styles.wide}>
-          {sections.map((section, i) => {
-            const [title, description] = headingFor(section.label);
-            return (
-              <Section
-                key={section.label}
-                id={slug(section.label)}
-                number={String(i + 1).padStart(2, "0")}
-                eyebrow={section.label.replace("&", "and")}
-                title={title}
-                description={description}
-              >
-                <PageRows pages={section.pages.map(getDoc)} />
-              </Section>
-            );
-          })}
+        {sections.map((section, i) => {
+          const [title, description] = headingFor(section.label);
+          return (
+            <Section
+              key={section.label}
+              id={slug(section.label)}
+              title={title}
+              description={description}
+              deep={i % 2 === 0}
+            >
+              <PageList pages={section.pages.map(getDoc)} />
+            </Section>
+          );
+        })}
 
-          <Section
-            id="reference"
-            eyebrow={`Reference · ${REFERENCE.length}`}
-            title="Keep these open while you read"
-            description={
-              <>
-                Definitions, prices and address prefixes to check against.{" "}
-                <Link to="/docs/reference/">All reference pages</Link>
-              </>
-            }
-          >
-            <PageRows pages={REFERENCE.map(getDoc)} />
-          </Section>
-        </div>
+        <Section
+          id="reference"
+          deep={sections.length % 2 === 0}
+          title="Keep these open while you read"
+          description={
+            <>
+              Definitions, prices and address prefixes to check against.{" "}
+              <Link to="/docs/reference/" className="scl-link">
+                All reference pages
+              </Link>
+            </>
+          }
+        >
+          <PageList pages={REFERENCE.map(getDoc)} />
+        </Section>
       </main>
     </Layout>
   );

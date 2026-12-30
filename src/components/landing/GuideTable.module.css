@@ -1,0 +1,130 @@
+.table tbody th {
+  width: 40%;
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 1100px) {
+  .table :is(td:nth-child(2), .skill) {
+    white-space: nowrap;
+  }
+}
+
+.group {
+  table-layout: fixed;
+}
+
+.group thead th:nth-child(1) {
+  width: 42%;
+}
+
+.group thead th:nth-child(4) {
+  width: 14%;
+}
+
+.group thead th:nth-child(5) {
+  width: 11.5%;
+}
+
+.group tbody th {
+  font-size: 1.0625rem;
+}
+
+.group .skill {
+  flex-wrap: wrap;
+}
+
+.group :is(tbody th, td) {
+  padding-block: 1rem;
+}
+
+.brief {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--scl-ink-2);
+  font-size: 0.97rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.skill {
+  display: inline-flex;
+  gap: 0.25rem 0.7rem;
+  align-items: center;
+}
+
+.marks {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.marks :global(.scl-mark) {
+  --scl-mark-on: var(--scl-ink);
+  width: 13px;
+  height: 13px;
+}
+
+/* A tablet: the facts go under the guide's name and text, as on a phone. */
+@media (max-width: 996px) {
+  .group {
+    display: block;
+  }
+
+  .group thead {
+    display: none;
+  }
+
+  .group tbody {
+    display: block;
+  }
+
+  .group tbody tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem 1.25rem;
+    margin-bottom: 0.5rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: var(--scl-radius);
+    background: var(--scl-panel);
+  }
+
+  .group tbody tr > *,
+  .group tbody tr:hover > * {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .group tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .group td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--scl-muted);
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .group tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* On the homepage's table: name, then the three facts side by side. */
+  .table tbody tr {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .table tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .table tbody td:last-child {
+    grid-column: 1 / -1;
+  }
+}

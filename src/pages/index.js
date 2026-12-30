@@ -2,23 +2,19 @@ import React from "react";
 import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 
-import Cover from "@site/src/components/landing/Cover";
-import CoverPath from "@site/src/components/landing/CoverPath";
+import GuideTable from "@site/src/components/landing/GuideTable";
+import NotesTable from "@site/src/components/landing/NotesTable";
+import PageHead, { Facts } from "@site/src/components/landing/PageHead";
+import PageList from "@site/src/components/landing/PageList";
 import Section from "@site/src/components/landing/Section";
-import RouteFlow from "@site/src/components/landing/RouteFlow";
-import HomeBento from "@site/src/components/landing/HomeBento";
-import { Arrow } from "@site/src/components/landing/Bento";
-import { getDoc, allGuides, lastChange } from "@site/src/components/landing/siteIndex";
+import SeedPlate from "@site/src/components/landing/SeedPlate";
+import { Favourite, OtherStances, Warning } from "@site/src/components/landing/Stances";
+import StartingPoints from "@site/src/components/landing/StartingPoints";
+import { groupGuides } from "@site/src/components/landing/guideGroups";
+import { allGuides, getDoc, lastChange, notes, sidebars } from "@site/src/components/landing/siteIndex";
 import { currentAdvisory } from "@site/src/data/advisories";
 import { formatDate } from "@site/src/data/guideFacts";
 import styles from "@site/src/components/landing/landing.module.css";
-
-/** The cover's band: the share card's three things, in the order you do them, each with its page. */
-const PATH = [
-  { label: "Dice-rolled seed", motif: "dice", to: "/docs/learn/keys/random/" },
-  { label: "Air-gapped signing", motif: "airgap", to: "/docs/learn/wallets/air-gapped-wallets/" },
-  { label: "Your own node", motif: "node", to: "/docs/bitcoin-node/" },
-];
 
 /** Situations and where each should start: the short form of the Start Here table. */
 const ROUTES = [
@@ -48,28 +44,45 @@ const ROUTES = [
     then: ["/docs/learn/privacy/coinjoin/", "CoinJoin"],
   },
   {
+    situation: "You want to run your own node",
+    start: ["/docs/bitcoin-node/", "What a node setup takes"],
+    then: ["/docs/bitcoin-node/parmanode-setup/", "Install it with Parmanode"],
+  },
+  {
     situation: "Not sure what you are defending against",
     start: ["/docs/learn/fundamentals/threat-models/", "Threat models"],
     then: ["/docs/learn/fundamentals/choosing-your-path/", "Choose your setup"],
   },
 ];
 
+/** The Start Here section of the learn sidebar: its overview, then its pages in order. */
+function firstPages() {
+  const start = "/docs/learn/fundamentals/";
+  const group = sidebars.learn.find((g) => g.link === start);
+  if (!group) throw new Error(`[home] no learn sidebar category links to ${start}`);
+  return [start, ...group.items.filter((p) => p !== start)].map(getDoc);
+}
+
 function Bulletin({ advisory }) {
   return (
     <aside className={styles.bulletin} aria-label="Current advisory">
-      <p className={styles.bulletinLabel}>Advisory · {formatDate(advisory.date)}</p>
-      <p className={styles.bulletinTitle}>{advisory.title}</p>
-      <p className={styles.bulletinText}>{advisory.summary}</p>
-      <ul className={styles.bulletinLinks}>
-        {advisory.links.map((l) => (
-          <li key={l.to}>
-            <Link to={l.to}>{l.label}</Link>
-          </li>
-        ))}
-        <li>
-          <Link to="/docs/reference/advisories/">All incidents since 2013</Link>
-        </li>
-      </ul>
+      <div className="scl-wide">
+        <h2>{advisory.title}</h2>
+        <p>
+          {formatDate(advisory.date)}. {advisory.summary}
+        </p>
+        <ul>
+          {[...advisory.links, { to: "/docs/reference/advisories/", label: "All incidents since 2013" }].map(
+            (l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="scl-link">
+                  {l.label}
+                </Link>
+              </li>
+            ),
+          )}
+        </ul>
+      </div>
     </aside>
   );
 }
@@ -83,75 +96,133 @@ export default function Home() {
       title="Bitcoin Self-Custody Guides & Tutorials"
       description="Learn Bitcoin self-custody: hardware wallet setup, seed phrase security, multisig configurations, privacy best practices, and running your own node. Free step-by-step guides."
     >
-      <main className={styles.landing}>
-        {currentAdvisory ? (
-          <div className={`${styles.wide} ${styles.bulletinWrap}`}>
-            <Bulletin advisory={currentAdvisory} />
-          </div>
-        ) : null}
+      <main>
+        {currentAdvisory ? <Bulletin advisory={currentAdvisory} /> : null}
 
-        <Cover
-          eyebrow="Bitcoin self-custody guides"
+        <PageHead
+          home
           title={
             <>
-              Hold your own <span className={styles.nowrap}>Bitcoin keys.</span>
+              Hold your own <span className="scl-nowrap">Bitcoin keys.</span>
             </>
           }
-          facts={[
-            { label: "Affiliate links", value: "None" },
-            { label: "Sponsors", value: "None" },
-            {
-              label: "Source",
-              value: (
-                <>
-                  Public on <a href="https://github.com/selfcustodylabs/website">GitHub</a>
-                </>
-              ),
-            },
-            ...(updated ? [{ label: "Last change", value: updated }] : []),
-          ]}
-          band={<CoverPath steps={PATH.map((s) => ({ ...s, name: getDoc(s.to).name }))} />}
+          plate={<SeedPlate />}
         >
-          <p className={styles.lede}>
+          <p>
             How to do it, step by step: making a seed with dice, setting up a hardware wallet, multisig,
             running your own node, and flashing Libreboot onto a ThinkPad. Every guide states how long
             it takes and the skill it needs.
           </p>
-          <div className={styles.actions}>
-            <Link to="/docs/learn/fundamentals/" className={styles.primary}>
-              Start here
-              <Arrow />
+          <div className="scl-actions">
+            <Link to="#start" className="scl-btn scl-btn--hot">
+              Find your starting point
             </Link>
-            <Link to="/guides/" className={styles.secondary}>
+            <Link to="/guides/" className="scl-btn">
               All {guides.length} guides
             </Link>
-            <Link to="/learn/" className={styles.secondary}>
-              Learn the concepts
-            </Link>
-            <Link to="/worksheets/" className={styles.secondary}>
-              Worksheets
-            </Link>
           </div>
-        </Cover>
+        </PageHead>
 
-        <div className={styles.wide}>
-          <Section
-            id="start"
-            eyebrow={`Start · ${ROUTES.length} situations`}
-            title="Where are you starting from?"
-            description="Pick the line that describes you. Each names the page to read first and the one after it."
-          >
-            <RouteFlow routes={ROUTES} />
-          </Section>
+        <Facts
+          items={[
+            "No affiliate links",
+            "No sponsors",
+            <>
+              Source public on{" "}
+              <a href="https://github.com/selfcustodylabs/website" className="scl-link">
+                GitHub
+              </a>
+            </>,
+            updated ? `Last change ${updated}` : "Corrected in public",
+          ]}
+        />
 
-          <HomeBento />
+        <Section
+          id="start"
+          title="Where are you starting from?"
+          description="Pick the line that describes you. Each names the page to read first and the one after it."
+        >
+          <StartingPoints routes={ROUTES} />
+        </Section>
 
+        <Section
+          id="guides"
+          title={`All ${guides.length} guides`}
+          description={
+            <>
+              Sort by any column, or show one subject. The forms you fill in by hand are under{" "}
+              <Link to="/worksheets/" className="scl-link">
+                worksheets
+              </Link>
+              .
+            </>
+          }
+        >
+          <GuideTable groups={groupGuides(guides)} />
+        </Section>
+
+        <Favourite />
+        <Warning />
+
+        <Section
+          id="positions"
+          title="Where else we stand"
+          description={
+            <>
+              Our other standing recommendations.{" "}
+              <Link to="/about/" className="scl-link">
+                Why, and how we decide
+              </Link>
+            </>
+          }
+        >
+          <OtherStances />
+        </Section>
+
+        <Section
+          id="read-first"
+          deep
+          title="What self-custody is"
+          description={
+            <>
+              What holding your own keys means, what happens to coins left on an exchange, and what you
+              are defending against. Read in this order, or see{" "}
+              <Link to="/learn/" className="scl-link">
+                every concept
+              </Link>
+              .
+            </>
+          }
+        >
+          <PageList pages={firstPages()} />
+        </Section>
+
+        <Section
+          id="notes"
+          title="What changed, and why"
+          description={
+            <>
+              Dated notes on recommendations dropped and guides rewritten.{" "}
+              <Link to="/notes/" className="scl-link">
+                All {notes.length} notes
+              </Link>
+            </>
+          }
+        >
+          <NotesTable notes={notes.slice(0, 3)} />
           <p className={styles.closing}>
             Self Custody Labs is published under a pseudonym, with the full source and history of every
-            page <a href="https://github.com/selfcustodylabs/website">on GitHub</a>. Mistakes get
-            corrected in public: <Link to="/about/">how to reach us and check who we are</Link>.
+            page{" "}
+            <a href="https://github.com/selfcustodylabs/website" className="scl-link">
+              on GitHub
+            </a>
+            . Mistakes get corrected in public:{" "}
+            <Link to="/about/" className="scl-link">
+              how to reach us and check who we are
+            </Link>
+            .
           </p>
-        </div>
+        </Section>
       </main>
     </Layout>
   );

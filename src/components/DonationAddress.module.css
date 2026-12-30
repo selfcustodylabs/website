@@ -1,71 +1,93 @@
 /* Selectors start at .donation: inside an MDX page the prose rules (.mdx-page article p, a, code) would otherwise win. */
 
-/* Words left, the QR as the evidence band right, as on a cover; on phones the
-   QR follows the words. No bottom rule: the next H2 draws its own. */
+/* The address across the top; under it the words left and the QR code right. On
+   phones the QR follows the words. */
 .donation {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.75rem;
-  align-items: center;
-  margin: 1.75rem 0 0;
-  padding: 1.5rem 0 0;
-  border-top: 1px solid var(--scl-dim2);
+  gap: 1.5rem 1.75rem;
+  align-items: start;
+  grid-column: 1 / -1;
+  margin: 1.25rem 0 0;
+  padding: clamp(1rem, 2.4vw, 1.9rem);
+  border-radius: var(--scl-radius);
+  background: var(--scl-panel);
+}
+
+.donation .words {
+  min-width: 0;
+}
+
+.donation .line {
+  grid-column: 1 / -1;
+  container-type: inline-size;
 }
 
 .donation .label {
-  margin: 0 0 0.5rem;
-  color: var(--scl-amber);
-  font-family: var(--scl-font-mono);
-  font-size: var(--scl-label-size);
-  font-weight: 600;
-  letter-spacing: var(--scl-label-track);
-  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+  color: var(--scl-ink);
+  font-size: 1.14rem;
+  font-weight: 700;
+  font-stretch: 108%;
 }
 
-/* The whole address stays in view on a phone: it wraps instead of scrolling,
-   clear of the copy button. */
-.donation pre code {
-  padding-right: 3rem;
-  white-space: pre-wrap;
-  word-break: break-all;
+/* One line at every width: the type is sized from the room there is. The 42
+   characters are 27.3em wide in the code font. */
+.donation .line .address {
+  display: block;
+  padding: 1.15rem 1.3rem;
+  border: var(--scl-rule);
+  border-radius: var(--scl-radius-s);
+  background: var(--scl-deep);
+  color: var(--scl-ink);
+  font-size: min(1.8rem, (100cqi - 2.8rem) / 27.6);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  user-select: all;
 }
 
-/* Copying is the one action here, so its button does not wait for a hover. */
-.donation [class*="buttonGroup"] button {
-  opacity: 1;
+/* On a phone the code font would come out at 11px. The narrow cut of the text
+   font (20em) fits the same line at 15px, and the address has no 1, b, i or o
+   after its prefix to mistake for l, 6, j or 0. */
+@container (max-width: 25rem) {
+  .donation .line .address {
+    padding: 0.95rem 0.5rem;
+    font-family: var(--scl-font-sans);
+    font-size: calc((100cqi - 1.2rem) / 20.4);
+    font-stretch: var(--scl-narrow);
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
 }
 
 .donation .facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.75rem;
-  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+  margin: 1.5rem 0 0;
 }
 
 .donation .fact {
-  display: flex;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.75rem;
   align-items: baseline;
 }
 
 .donation .fact dt {
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--scl-muted);
+  font-weight: 420;
 }
 
 .donation .fact dd {
   margin: 0;
   color: var(--scl-ink);
-  font-size: 0.875rem;
 }
 
 .donation .fact .mono {
   font-family: var(--scl-font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
 }
 
 .donation .qr {
@@ -73,11 +95,24 @@
   width: 246px;
   max-width: 100%;
   height: auto;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 640px) {
   .donation {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .donation .fact {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media print {
+  .donation button {
+    display: none;
   }
 }

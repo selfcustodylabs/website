@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "@docusaurus/Link";
+import clsx from "clsx";
 
 import { formatDate } from "@site/src/data/guideFacts";
 import styles from "./landing.module.css";
@@ -13,28 +14,34 @@ import styles from "./landing.module.css";
  */
 export default function NotesTable({ notes }) {
   return (
-    <table className={`${styles.table} ${styles.notesTable}`}>
-      <thead>
-        <tr>
-          <th scope="col">Date</th>
-          <th scope="col">Note</th>
-        </tr>
-      </thead>
-      <tbody>
-        {notes.map((note) => (
-          <tr key={note.permalink}>
-            <td>
-              <time dateTime={note.date}>{formatDate(note.date)}</time>
-            </td>
-            <th scope="row">
-              <Link to={note.permalink} className={styles.rowLink}>
-                {note.title}
-              </Link>
-              <span className={styles.rowNote}>{note.description}</span>
+    <div className="scl-tw">
+      <table role="table" className={clsx("scl-table", styles.notes)}>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">
+              Date
+            </th>
+            <th role="columnheader" scope="col">
+              Note
             </th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody role="rowgroup">
+          {notes.map((note) => (
+            <tr key={note.permalink} role="row">
+              <td role="cell">
+                <time dateTime={note.date}>{formatDate(note.date)}</time>
+              </td>
+              <th role="rowheader" scope="row">
+                <Link to={note.permalink} className="scl-link">
+                  {note.title}
+                </Link>
+                <span className={styles.noteText}>{note.description}</span>
+              </th>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

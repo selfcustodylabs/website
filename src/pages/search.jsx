@@ -50,8 +50,7 @@ export default function SearchPage() {
       <Head>
         <meta name="robots" content="noindex, follow" />
       </Head>
-      <main className={styles.page}>
-        <p className="scl-label">Search</p>
+      <main className={`scl-wide ${styles.page}`}>
         <h1 className={styles.title}>Search the guides</h1>
         <input
           type="search"
@@ -65,7 +64,7 @@ export default function SearchPage() {
           spellCheck="false"
         />
         {line ? <p className={styles.status}>{line}</p> : null}
-        {results.length > 0 ? <SearchResults id={listId} results={results} /> : null}
+        {results.length > 0 ? <SearchResults id={listId} results={results} wide /> : null}
       </main>
     </Layout>
   );

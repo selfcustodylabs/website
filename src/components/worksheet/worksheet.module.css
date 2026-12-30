@@ -1,83 +1,87 @@
 /*
- * Printable worksheets. On screen the sheet is drawn in the site's hairlines;
- * on paper (and in the PDFs, which are this page printed) it is black lines on
- * white with everything around the sheet removed.
+ * Printable worksheets. On screen the sheet is a dark form; on paper (and in the
+ * PDFs, which are this page printed) it is black lines on white with everything
+ * around the sheet removed.
  */
 
 .page {
-  width: min(58rem, 100% - 2rem);
+  width: 100%;
+  max-width: var(--scl-wrap);
   margin: 0 auto;
-  padding: 2.5rem 0 6rem;
+  padding: clamp(2rem, 4.2vw, 3.75rem) var(--scl-gutter) 6rem;
 }
 
 /* ---------- on screen, around the sheet ---------- */
 
 .eyebrow {
-  margin: 0;
+  margin: 0 0 0.9rem;
+  font-size: 0.97rem;
 }
 
 .eyebrow a {
-  color: var(--scl-amber);
-  text-decoration: none;
+  color: var(--scl-ink);
+  font-weight: 560;
+}
+
+.eyebrow a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--scl-hot);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .title {
-  margin: 0.5rem 0 1rem;
-  color: var(--scl-ink);
-  font-size: clamp(2rem, 4.2vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  text-wrap: balance;
+  margin: 0 0 1.35rem;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  letter-spacing: -0.028em;
+  line-height: 1;
 }
 
 .lede {
-  max-width: 64ch;
+  max-width: 44em;
   margin: 0;
-  color: var(--scl-ink-2);
-  font-size: 1.05rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.lede a,
-.actions a {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 0.22em;
+  font-size: 1.14rem;
+  line-height: 1.52;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1.4rem;
-  margin: 1.5rem 0 2.5rem;
-  font-size: 0.95rem;
+  gap: 0.6rem;
+  margin: 1.6rem 0 2.5rem;
 }
 
-.print {
-  padding: 0.5rem 1.1rem;
-  border: 1px solid var(--scl-amber);
-  border-radius: var(--scl-radius);
-  background: var(--scl-amber);
-  color: #111;
-  font: 600 0.9rem var(--scl-font-sans);
-  cursor: pointer;
-}
+/* On a wide screen the words stay beside the sheet, as on /learn/ and /guides/,
+   and its print buttons stay in view. */
+@media screen and (min-width: 1280px) {
+  .page {
+    display: grid;
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
 
-.print:hover {
-  background: var(--scl-amber-lit);
+  .intro {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 2rem);
+  }
+
+  .title {
+    font-size: 2.6rem;
+    line-height: 1.04;
+  }
+
+  .actions {
+    margin-bottom: 0;
+  }
 }
 
 /* ---------- the sheet ---------- */
 
 .sheet {
   padding: 1.75rem;
-  border: var(--scl-rule-strong);
   border-radius: var(--scl-radius);
-  background: var(--scl-band);
+  background: var(--scl-panel);
   color: var(--scl-ink-2);
   overflow-x: auto;
 }
@@ -89,30 +93,29 @@
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--scl-dim2);
+  border-bottom: 2px solid var(--scl-ring);
 }
 
 .brand {
   color: var(--scl-muted);
-  font: 600 0.7rem var(--scl-font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font: 600 0.94rem var(--scl-font-sans);
 }
 
 .sheetTitle {
   color: var(--scl-ink);
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 740;
+  font-stretch: 112%;
   letter-spacing: -0.015em;
 }
 
 .warning {
   margin: 1rem 0 0;
   padding: 0.6rem 0.9rem;
-  border-left: 3px solid var(--scl-amber);
-  background: var(--scl-amber-wash);
-  color: var(--scl-ink);
-  font-size: 0.9rem;
+  border-radius: var(--scl-radius-s);
+  background: var(--scl-danger);
+  color: #fff;
+  font-size: 0.97rem;
   font-weight: 600;
   line-height: 1.45;
 }
@@ -125,8 +128,8 @@
   margin-top: 1.5rem;
   padding-top: 0.6rem;
   border-top: var(--scl-rule);
-  color: var(--scl-faint);
-  font: 0.7rem var(--scl-font-mono);
+  color: var(--scl-muted);
+  font: 0.85rem var(--scl-font-sans);
 }
 
 .block {
@@ -139,9 +142,9 @@
   padding: 0;
   border: 0;
   color: var(--scl-ink);
-  font: 600 0.72rem var(--scl-font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 680 1.0625rem var(--scl-font-sans);
+  font-stretch: 106%;
+  letter-spacing: 0;
 }
 
 .note {
@@ -171,21 +174,19 @@
 }
 
 .fieldLabel {
-  color: var(--scl-faint);
-  font: 600 0.62rem var(--scl-font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--scl-muted);
+  font: 520 0.875rem var(--scl-font-sans);
 }
 
 .line {
   display: block;
   height: 1.7rem;
-  border-bottom: 1px solid var(--scl-dim2);
+  border-bottom: 1px solid var(--scl-ring);
 }
 
 .hint {
-  color: var(--scl-faint);
-  font-size: 0.72rem;
+  color: var(--scl-muted);
+  font-size: 0.85rem;
 }
 
 .lines {
@@ -202,7 +203,7 @@
 .box {
   width: 1.5rem;
   height: 1.7rem;
-  border: 1px solid var(--scl-dim2);
+  border: 1px solid var(--scl-ring);
   border-radius: 2px;
 }
 
@@ -244,7 +245,7 @@
   width: 100%;
   margin: 0;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
 }
 
 .grid thead,
@@ -258,7 +259,7 @@
 .grid td {
   padding: 0;
   height: 1.75rem;
-  border: 1px solid var(--scl-dim2);
+  border: 1px solid var(--scl-ring);
   color: var(--scl-ink-2);
   text-align: center;
   vertical-align: middle;
@@ -267,15 +268,15 @@
 .grid thead th {
   height: auto;
   padding: 0.3rem 0.15rem;
-  color: var(--scl-faint);
-  font: 600 0.6rem var(--scl-font-mono);
-  letter-spacing: 0.04em;
+  color: var(--scl-muted);
+  font: 600 0.82rem var(--scl-font-sans);
+  font-stretch: var(--scl-narrow);
 }
 
 .grid tbody th {
   width: 2.2rem;
-  color: var(--scl-faint);
-  font: 600 0.7rem var(--scl-font-mono);
+  color: var(--scl-muted);
+  font: 600 0.82rem var(--scl-font-sans);
 }
 
 .grid .left {
@@ -288,7 +289,7 @@
   width: 32%;
   font-family: var(--scl-font-sans);
   font-weight: 400;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
 }
 
 /* Dice bits: 4, 4 and 3, as the guide groups them. */
@@ -297,14 +298,14 @@
 }
 
 .groupStart {
-  border-left: 2px solid var(--scl-faint) !important;
+  border-left: 2px solid var(--scl-muted) !important;
 }
 
 .checksum {
   background: repeating-linear-gradient(
     135deg,
     transparent 0 4px,
-    var(--scl-hairline) 4px 5px
+    var(--scl-line) 4px 5px
   );
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -312,9 +313,8 @@
 
 .checksumLabel {
   color: var(--scl-muted);
-  font: 600 0.6rem var(--scl-font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 600 0.82rem var(--scl-font-sans);
+  font-stretch: var(--scl-narrow);
 }
 
 .dec {
@@ -341,7 +341,7 @@
 
 .wordRange {
   color: var(--scl-muted);
-  font: 400 0.8rem var(--scl-font-sans);
+  font: 400 0.8125rem var(--scl-font-sans);
 }
 
 .words {
@@ -352,7 +352,7 @@
 .words thead th,
 .words tbody th {
   color: var(--scl-ink);
-  font: 700 0.8rem var(--scl-font-mono);
+  font: 700 0.8125rem var(--scl-font-mono);
   letter-spacing: 0;
 }
 
@@ -368,7 +368,7 @@
 }
 
 .words tbody tr:nth-child(2n) {
-  background: var(--scl-hairline);
+  background: #ffffff0d;
 }
 
 .wordCell {
@@ -378,8 +378,9 @@
 }
 
 .wordNo {
-  color: var(--scl-faint);
-  font: 0.62rem var(--scl-font-mono);
+  color: var(--scl-muted);
+  font: 0.82rem var(--scl-font-sans);
+  font-stretch: var(--scl-narrow);
 }
 
 .lineNo {
@@ -404,7 +405,7 @@
   }
 
   .page {
-    width: auto;
+    max-width: none;
     padding: 0;
   }
 
@@ -447,6 +448,7 @@
 
   .warning {
     border-left: 2.5pt solid #000;
+    border-radius: 0;
     background: none;
     color: #000;
     font-size: 9pt;
@@ -467,6 +469,29 @@
     width: 5.5mm;
     height: 6.5mm;
     border: 0.6pt solid #000;
+  }
+
+  /* Labels are set for the screen above; on paper they shrink so the sheets fit. */
+  .brand,
+  .hint {
+    font-size: 7.5pt;
+  }
+
+  .blockTitle {
+    font-size: 9pt;
+  }
+
+  .fieldLabel,
+  .checksumLabel {
+    font-size: 7pt;
+  }
+
+  .grid thead th {
+    font-size: 6.5pt;
+  }
+
+  .grid tbody th {
+    font-size: 7.5pt;
   }
 
   /* Paper is the constraint: most sheets fit one page at these spacings. */

@@ -22,20 +22,24 @@ export default function Worksheet({ slug, children }) {
     <Layout title={sheet.title} description={sheet.description}>
       <main className={styles.page}>
         <div className={styles.intro}>
-          <p className={`scl-label ${styles.eyebrow}`}>
+          <p className={styles.eyebrow}>
             <Link to="/worksheets/">Worksheets</Link>
           </p>
           <h1 className={styles.title}>{sheet.heading}</h1>
           <p className={styles.lede}>
-            {sheet.use} The guide, <Link to={guideHref}>{guideLabel}</Link>, explains each step.{" "}
+            {sheet.use} The guide, <Link to={guideHref} className="scl-link">{guideLabel}</Link>, explains each step.{" "}
             {sheet.how ?? "This is a paper form: print it and fill it in by hand."}
           </p>
           <p className={styles.actions}>
-            <button type="button" className={styles.print} onClick={() => window.print()}>
+            <button type="button" className="scl-btn scl-btn--hot" onClick={() => window.print()}>
               Print
             </button>
-            <a href={`/worksheets/${slug}-a4.pdf`}>PDF, A4</a>
-            <a href={`/worksheets/${slug}-letter.pdf`}>PDF, US Letter</a>
+            <a href={`/worksheets/${slug}-a4.pdf`} className="scl-btn">
+              PDF, A4
+            </a>
+            <a href={`/worksheets/${slug}-letter.pdf`} className="scl-btn">
+              PDF, US Letter
+            </a>
           </p>
         </div>
 

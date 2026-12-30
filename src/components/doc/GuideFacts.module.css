@@ -1,52 +1,62 @@
+/*
+ * A guide's facts: the short ones as cells in one strip, then a row each for
+ * the long ones and for what you need.
+ */
+
 .wrap {
-  margin: 1.25rem 0 1.75rem;
-  border-top: 1px solid var(--scl-dim2);
-  border-bottom: var(--scl-rule);
+  display: grid;
+  gap: 2px;
+  margin: 0 0 1.75rem;
+  overflow: hidden;
+  border-radius: var(--scl-radius);
 }
 
-.facts {
+.cells {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.75rem;
+  gap: 2px;
   margin: 0;
-  padding: 0.65rem 0;
+}
+
+.rows {
+  display: grid;
+  gap: 2px;
+  margin: 0;
 }
 
 .fact {
-  display: flex;
-  gap: 0.5rem;
+  padding: 0.85rem 1.1rem 0.9rem;
+  background: var(--scl-panel);
+}
+
+.cells .fact {
+  flex: 1 1 8rem;
+}
+
+.rows .fact {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  gap: 1rem;
   align-items: baseline;
 }
 
 .fact dt {
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--scl-muted);
+  font-size: 0.92rem;
+  font-weight: 420;
+  line-height: 1.4;
 }
 
 .fact dd {
   margin: 0;
   color: var(--scl-ink);
-  font-size: 0.875rem;
-}
-
-.needs {
-  margin: 0;
-  padding: 0.55rem 0 0.65rem;
-  border-top: var(--scl-rule);
-  color: var(--scl-ink-2);
-  font-size: 0.875rem;
-}
-
-.needsLabel {
-  margin-right: 0.5rem;
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+@media (max-width: 520px) {
+  .rows .fact {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }

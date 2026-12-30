@@ -1,60 +1,416 @@
 /**
- * Named table wrappers used inside docs markdown. Generic prose tables are
- * styled in theme/chrome.css (.markdown table).
+ * Tables. Every Markdown table in the docs is rendered by
+ * src/theme/MDXComponents/Table.jsx, which wraps it in .scl-tw, labels each cell
+ * with its column's name (data-label) and picks one of three forms:
  *
- * - .fixed-width-table: dense numeric grids (the dice worksheet, hex tables).
- *   Scrolls sideways on a phone rather than wrapping, because a wrapped bit
- *   grid is unreadable. Centred mono cells, so columns of bits line up.
- * - .comparison-table: wide feature comparisons, also scrolling on a phone.
+ * - .scl-table: the default. On a phone each row becomes a block, every cell
+ *   under the name of its column, so nothing hides behind a sideways scroll.
+ * - .scl-table--compact: short values (a hex table). Stays a grid at any width;
+ *   with --many columns, one for each bit, they are all the same width.
+ * - .scl-plate: a grid of bits (the dice guide), drawn as punched steel.
+ *
+ * Everything inside a table is selected through :where(), so it weighs one class
+ * and a component's own stylesheet can always override it.
+ *
+ * The same look is on the tables React draws itself (GuideTable, WalletMatrix,
+ * NotesTable), through the .scl-table class.
+ *
+ * .fixed-width-table and .comparison-table are wrappers the docs' Markdown
+ * still carries from the previous designs. They add nothing now.
  */
 
-.fixed-width-table,
-.comparison-table {
-  margin: 1.5rem 0;
-  overflow-x: auto;
-  border-top: 1px solid var(--scl-dim2);
-  border-bottom: var(--scl-rule);
+.scl-tw {
+  margin: 1.6rem 0;
 }
 
-.fixed-width-table table,
-.comparison-table table {
+.scl-table {
+  display: table;
+  width: 100%;
   margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.42;
 }
 
-.comparison-table table {
-  min-width: 600px;
+.scl-table :where(thead, tr, tbody tr:nth-child(2n)) {
+  border: 0;
+  background: none;
 }
 
-/* (0,2,1) beats the generic `.markdown table td` rule without !important. */
-.markdown .fixed-width-table th,
-.markdown .fixed-width-table td {
-  padding: 0.35rem 0.3rem;
+.scl-table :where(thead th) {
+  padding: 0.72rem 1rem;
+  border: 0;
+  background: var(--scl-line);
+  color: var(--scl-ink);
+  font-size: 0.94rem;
+  font-weight: 620;
+  font-stretch: var(--scl-narrow);
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.scl-table :where(thead th:first-child) {
+  border-radius: var(--scl-radius) 0 0 0;
+}
+
+.scl-table :where(thead th:last-child) {
+  border-radius: 0 var(--scl-radius) 0 0;
+}
+
+.scl-table :where(tbody th, td) {
+  padding: 0.78rem 1rem;
+  border: 0;
+  border-bottom: 2px solid var(--scl-bg);
+  background: var(--scl-panel);
+  color: var(--scl-ink-2);
+  font-weight: inherit;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* The first column names the row. */
+.scl-table :where(tbody tr > :first-child) {
+  color: var(--scl-ink);
+  font-weight: 620;
+  font-stretch: 102%;
+}
+
+.scl-table :where(tbody tr:last-child > :first-child) {
+  border-bottom-left-radius: var(--scl-radius);
+}
+
+.scl-table :where(tbody tr:last-child > :last-child) {
+  border-bottom-right-radius: var(--scl-radius);
+}
+
+.scl-table :where(tbody tr:hover > *) {
+  background: var(--scl-panel-hover);
+}
+
+/* Two columns: a name and what it means. */
+.scl-table--pairs :where(tbody tr > :first-child) {
+  width: 32%;
+}
+
+.scl-table--compact :where(tbody th, td) {
+  padding-block: 0.42rem;
+}
+
+.scl-table--many {
+  table-layout: fixed;
+}
+
+.scl-table--many :where(th, td) {
+  padding-inline: 0;
+  text-align: center;
+}
+
+.scl-table--many :where(th, td):is(:first-child, :last-child) {
+  width: 10%;
+}
+
+/* Bits are in the code font wherever they are. One to a column, a 0 steps back
+   so the 1s that add up stand out. */
+.scl-table :where(td[data-bits]) {
+  font-family: var(--scl-font-mono);
+  font-size: 0.9em;
+}
+
+.scl-table--many :where(td[data-bits="1"]) {
+  color: var(--scl-ink);
+  font-weight: 700;
+}
+
+.scl-table--many :where(td[data-bits="0"]) {
+  color: var(--scl-muted);
+}
+
+/* A heading you can sort by. */
+.scl-sort {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-stretch: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.scl-sort::after {
+  content: "";
+  flex: none;
+  border: 4.5px solid transparent;
+  border-top-color: currentcolor;
+  opacity: 0.5;
+  transform: translateY(3px);
+}
+
+[aria-sort] > .scl-sort::after {
+  border-top-color: var(--scl-hot);
+  opacity: 1;
+}
+
+[aria-sort="descending"] > .scl-sort::after {
+  transform: translateY(-2px) rotate(180deg);
+}
+
+/* Buttons that narrow a table down, and the count of what is left. */
+.scl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 1.6rem 0;
+}
+
+.scl-filters + .scl-tw {
+  margin-top: 0;
+}
+
+.scl-filters button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: var(--scl-rule);
+  border-radius: var(--scl-radius-s);
+  background: none;
+  color: var(--scl-ink-2);
+  font: 540 0.97rem var(--scl-font-sans);
+  cursor: pointer;
+}
+
+.scl-filters button:hover {
+  border-color: var(--scl-muted);
+  color: var(--scl-ink);
+}
+
+.scl-filters button[aria-pressed="true"] {
+  border-color: var(--scl-ink);
+  background: var(--scl-ink);
+  color: var(--scl-deep);
+}
+
+.scl-filters output {
+  margin-left: auto;
+  color: var(--scl-muted);
+  font-size: 0.94rem;
+}
+
+/* ---------- bits, punched ---------- */
+
+.scl-tw--plate {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.scl-plate {
+  display: table;
+  width: 100%;
+  min-width: 35rem;
+  margin: 0;
+  padding: 0.9rem 1.1rem 1rem;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  background: var(--scl-steel);
+  box-shadow: var(--scl-steel-edge);
+  color: var(--scl-on-steel);
+}
+
+.scl-plate :where(thead, tr, tbody tr:nth-child(2n)) {
+  border: 0;
+  background: none;
+}
+
+.scl-plate :where(th, td) {
+  padding: 3px;
+  border: 0;
+  border-bottom: 1px solid #6f767a4d;
+  background: none;
+  color: inherit;
   text-align: center;
   vertical-align: middle;
 }
 
-.markdown .fixed-width-table td {
-  font-family: var(--scl-font-mono);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
+.scl-plate :where(thead th) {
+  border-bottom: 2px solid #4c5357;
+  font-size: 0.875rem;
+  font-weight: 620;
+  font-stretch: var(--scl-narrow);
 }
 
-.markdown .fixed-width-table tr:last-child td,
-.markdown .comparison-table tr:last-child td {
+.scl-plate :where(tbody tr:last-child td) {
   border-bottom: 0;
 }
 
-.markdown .comparison-table th {
-  white-space: nowrap;
+.scl-plate :where(tbody tr:hover td) {
+  background: #ffffff59;
 }
 
-/* Yes / no marks in comparison tables */
+.markdown .scl-plate strong {
+  color: inherit;
+}
+
+.scl-plate :where(td:first-child) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* Groups of 4, 4 and 3, as the guide tells you to write them. */
+.scl-plate :where(:is(th, td):is(:nth-child(5), :nth-child(9))) {
+  border-right: 12px solid transparent;
+  background-clip: padding-box;
+}
+
+.scl-plate :where(i) {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #7e868a;
+  color: #33393d;
+  font: 600 13px var(--scl-font-mono);
+  place-items: center;
+}
+
+.scl-plate :where(i[data-bit="1"]) {
+  background: var(--scl-deep);
+  box-shadow:
+    inset 0 2px 3px #000,
+    0 1px 0 #fff;
+  color: #fff;
+}
+
+/* Bits the guide sets in bold: the ones that were worked out, not rolled. */
+.scl-plate :where(i[data-worked]) {
+  box-shadow: inset 0 0 0 2px var(--scl-hot-edge);
+  color: var(--scl-on-steel);
+}
+
+.scl-plate :where(i[data-worked][data-bit="1"]) {
+  background: var(--scl-hot);
+  color: var(--scl-on-hot);
+}
+
+/* A place that stays blank until a later step. */
+.scl-plate :where(i[data-bit=""]) {
+  box-shadow: inset 0 0 0 1.5px #878e9266;
+}
+
+/* All eleven bits fit a phone's width, so a row never has to be scrolled. */
+@media (max-width: 620px) {
+  .scl-table--many,
+  .scl-table--many :where(th, td[data-bits]) {
+    font-size: 0.8125rem;
+  }
+
+  .scl-table--many :where(th, td):first-child {
+    width: 8.5%;
+  }
+
+  /* Room for "1024" and for the totals. */
+  .scl-table--many :where(th, td):nth-child(2) {
+    width: 9%;
+  }
+
+  .scl-table--many :where(th, td):last-child {
+    width: 13%;
+  }
+
+  .scl-plate {
+    min-width: 0;
+    padding: 0.6rem 0.5rem 0.7rem;
+  }
+
+  .scl-plate :where(th, td) {
+    padding: 3px 0;
+  }
+
+  .scl-plate :where(:is(th, td):is(:nth-child(5), :nth-child(9))) {
+    border-right-width: 7px;
+  }
+
+  .scl-plate :where(i) {
+    width: 21px;
+    height: 21px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- phones: a row becomes a block ---------- */
+
+@media (max-width: 680px) {
+  .scl-table:where(:not(.scl-table--compact)),
+  .scl-table:where(:not(.scl-table--compact)) :where(tbody) {
+    display: block;
+  }
+
+  .scl-table:where(:not(.scl-table--compact)) :where(thead) {
+    display: none;
+  }
+
+  .scl-table:where(:not(.scl-table--compact)) :where(tbody tr) {
+    display: grid;
+    gap: 0.55rem;
+    margin-bottom: 0.5rem;
+    padding: 0.9rem 1rem 1rem;
+    border-radius: var(--scl-radius);
+    background: var(--scl-panel);
+  }
+
+  .scl-table:where(:not(.scl-table--compact)) :where(tbody tr > *) {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .scl-table:where(:not(.scl-table--compact)) :where(tbody tr > :first-child) {
+    font-size: 1.0625rem;
+  }
+
+  .scl-table:where(:not(.scl-table--compact, .scl-table--pairs)) :where(tbody tr > [data-label]:not(:first-child))::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--scl-muted);
+    font-size: 0.875rem;
+    font-weight: 420;
+  }
+
+  .scl-table--pairs :where(tbody tr) {
+    gap: 0.15rem;
+  }
+
+  .scl-filters output {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ---------- old wrappers in the docs' Markdown ---------- */
+
+.fixed-width-table,
+.comparison-table {
+  margin: 0;
+}
+
+/* Yes / no marks written by hand in comparison tables */
 .check {
-  color: var(--scl-ok);
+  color: var(--scl-hot);
   font-weight: 700;
 }
 
 .cross {
-  color: var(--scl-danger);
+  color: var(--scl-muted);
   font-weight: 700;
 }

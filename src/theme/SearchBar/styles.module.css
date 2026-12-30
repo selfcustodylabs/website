@@ -1,24 +1,20 @@
 .trigger {
   display: inline-flex;
+  gap: 0.6rem;
   align-items: center;
-  gap: 0.5rem;
-  height: 2rem;
-  padding: 0 0.6rem;
-  border: var(--scl-rule-strong);
-  border-radius: var(--scl-radius);
-  background: transparent;
+  min-height: 42px;
+  padding: 0 0.6rem 0 0.8rem;
+  border: 1px solid var(--scl-line);
+  border-radius: var(--scl-radius-s);
+  background: var(--scl-deep);
   color: var(--scl-muted);
-  font-family: var(--scl-font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 460 0.94rem var(--scl-font-sans);
   cursor: pointer;
 }
 
-.trigger:hover,
-.trigger:focus-visible {
+.trigger:hover {
+  border-color: var(--scl-muted);
   color: var(--scl-ink);
-  border-color: var(--scl-faint);
 }
 
 .icon {
@@ -26,18 +22,24 @@
 }
 
 .kbd {
-  padding: 0 0.3rem;
-  border: var(--scl-rule-strong);
-  border-radius: 3px;
-  background: none;
+  margin-left: 0.5rem;
+  padding: 0.12rem 0.45rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--scl-panel);
   box-shadow: none;
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.7rem;
-  line-height: 1.3;
+  color: var(--scl-ink);
+  font: 500 13px var(--scl-font-mono);
 }
 
 @media (max-width: 996px) {
+  .trigger {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
   .triggerLabel,
   .kbd {
     display: none;
@@ -46,17 +48,18 @@
 
 .dialog {
   width: min(42rem, calc(100vw - 2rem));
-  max-height: min(36rem, calc(100dvh - 4rem));
-  margin: 4rem auto auto;
+  max-height: min(38rem, calc(100dvh - 4rem));
+  margin: 10vh auto auto;
   padding: 0;
-  border: var(--scl-rule-strong);
-  border-radius: var(--scl-radius);
-  background: var(--scl-bg);
+  border: 1px solid var(--scl-line);
+  border-radius: 12px;
+  background: var(--scl-panel);
+  box-shadow: 0 40px 90px #000c;
   color: var(--scl-ink-2);
 }
 
 .dialog::backdrop {
-  background: rgba(4, 5, 7, 0.78);
+  background: #0d0f10cc;
 }
 
 .panel {
@@ -67,26 +70,33 @@
 
 .field {
   display: flex;
-  align-items: center;
   gap: 0.75rem;
-  padding: 0 1rem;
-  border-bottom: var(--scl-rule-strong);
+  align-items: center;
+  margin: 1rem 1rem 0.25rem;
+  padding: 0 0.6rem 0 1rem;
+  border: 2px solid var(--scl-hot);
+  border-radius: var(--scl-radius-s);
+  background: var(--scl-deep);
   color: var(--scl-muted);
 }
 
 .input {
   flex: 1;
   min-width: 0;
-  height: 3.25rem;
+  height: 52px;
   border: 0;
   background: transparent;
   color: var(--scl-ink);
-  font: inherit;
-  font-size: 1.05rem;
+  font: 500 1.125rem var(--scl-font-sans);
 }
 
-.input:focus {
+.input:focus,
+.input:focus-visible {
   outline: none;
+}
+
+.input::placeholder {
+  color: var(--scl-muted);
 }
 
 .input::-webkit-search-cancel-button {
@@ -94,13 +104,13 @@
 }
 
 .close {
-  padding: 0.15rem 0.4rem;
-  border: var(--scl-rule-strong);
-  border-radius: 3px;
-  background: none;
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.7rem;
+  min-width: 44px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--scl-panel);
+  color: var(--scl-ink-2);
+  font: 500 13px var(--scl-font-mono);
   cursor: pointer;
 }
 
@@ -111,29 +121,30 @@
 .body {
   flex: 1;
   overflow-y: auto;
+  padding: 0.35rem 0.5rem;
   overscroll-behavior: contain;
 }
 
 .status {
   margin: 0;
-  padding: 1rem;
-  color: var(--scl-muted);
-  font-size: 0.9rem;
+  padding: 0.75rem;
 }
 
 .foot {
   display: flex;
-  justify-content: space-between;
   gap: 1rem;
-  padding: 0.6rem 1rem;
-  border-top: var(--scl-rule);
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  justify-content: space-between;
+  padding: 0.7rem 1.1rem 0.8rem;
+  border-top: 1px solid var(--scl-line);
+  color: var(--scl-muted);
+  font-size: 0.875rem;
 }
 
 .foot a {
-  color: var(--scl-amber);
+  color: var(--scl-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--scl-hot);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
   white-space: nowrap;
 }

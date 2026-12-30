@@ -1,7 +1,6 @@
 /**
- * What the landing pages say about a guide beyond its siteIndex entry: how many
- * pages it runs over, its steps and what it needs, all read from data the
- * guide's own pages keep (progressData, the `## Step N:` headings, `guide.needs`).
+ * What the guide tables say about a guide beyond its siteIndex entry, read from
+ * data the guide's own pages keep (progressData and the `guide:` frontmatter).
  */
 import { getProgressData } from "@site/src/data/progressData";
 
@@ -11,33 +10,28 @@ export function pageCount(permalink) {
   return progress?.current === 1 ? progress.total : null;
 }
 
-/**
- * A guide's steps: its pages when it runs over several (progressData, without
- * the opening "Overview" page), else the page's own `## Step N:` headings.
- *
- * @param {object} page - a siteIndex entry
- * @returns {string[]}
- */
-export function guideSteps(page) {
-  const progress = getProgressData(page.permalink);
-  if (progress?.current === 1)
-    return progress.steps.map((s) => s.title).filter((t) => t !== "Overview");
-  return page.steps ?? [];
-}
+const LEVELS = {
+  beginner: 1,
+  "beginner to intermediate": 2,
+  intermediate: 2,
+  "intermediate to advanced": 3,
+  advanced: 3,
+};
 
 /**
- * `guide.needs` as a list: "Casino dice, an offline computer, and a metal
- * plate" becomes three items, each starting with a capital.
- *
- * @param {object} [guide] - the `guide` frontmatter block
- * @returns {string[]}
+ * The hardest skill a guide names, 1 to 3. Throws on a level it does not know,
+ * so a typo in the frontmatter fails the build instead of showing no marks.
  */
-export function needsOf(guide) {
-  if (!guide?.needs) return [];
-  return String(guide.needs)
-    .replace(/\.$/, "")
-    .split(/,\s*(?:and\s+)?/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .map((s) => s[0].toUpperCase() + s.slice(1));
+export function skillOf(level) {
+  const skill = LEVELS[String(level).toLowerCase()];
+  if (!skill) throw new Error(`[guides] unknown guide level "${level}"`);
+  return skill;
+}
+
+/** The middle of a guide's `time` fact in minutes, to sort by: "2-4 hours" is 180. */
+export function minutesOf(time) {
+  const m = String(time).match(/(\d+)(?:-(\d+))?\s*(hour|minute)/);
+  if (!m) throw new Error(`[guides] no hours or minutes in the time "${time}"`);
+  const middle = (Number(m[1]) + Number(m[2] ?? m[1])) / 2;
+  return m[3] === "hour" ? middle * 60 : middle;
 }

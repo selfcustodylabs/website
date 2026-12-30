@@ -49,7 +49,7 @@ const DROP_COMPONENTS = [
 ];
 
 /** Layout wrappers around real content. Tags go, the content inside stays. */
-const UNWRAP_COMPONENTS = ["Grid", "Tabs", "TabItem"];
+const UNWRAP_COMPONENTS = ["Grid", "Tabs", "TabItem", "WalletMatrix"];
 
 /**
  * Sidebar id to display heading for llms.txt sections. Keys must match the

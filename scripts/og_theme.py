@@ -24,38 +24,45 @@ from PIL import Image, ImageDraw, ImageFont
 SCALE = 2
 WIDTH, HEIGHT = 1200, 630
 
-# Palette. Dark-mode only, matching the site's amber brand tokens.
-BG = (8, 9, 11)
-BAND_BG = (12, 14, 18)
-HAIRLINE = (28, 32, 40)
-DIE_EDGE = (19, 22, 28)
-DIE_WARM = (74, 56, 24)
-AMBER = (245, 158, 11)
-AMBER_LIT = (252, 211, 77)
-EMBER = (198, 106, 32)
-WHITE = (255, 255, 255)
-MUTED = (118, 124, 138)
-MUTED_BRIGHT = (168, 174, 187)
+# Palette: the steel-plate tokens of src/css/tokens.css.
+BG = (30, 33, 36)
+BAND_BG = (22, 24, 26)
+DIE_EDGE = (40, 44, 48)
+DIE_WARM = (74, 48, 28)
+AMBER = (255, 129, 36)
+AMBER_LIT = (255, 160, 85)
+EMBER = (167, 68, 10)
+WHITE = (243, 242, 237)
+MUTED = (169, 175, 178)
+MUTED_BRIGHT = (210, 212, 211)
 
 # Motif strata: quiet structure, mid-tone, then the one lit element.
-DIM = (32, 38, 48)
-DIM2 = (46, 54, 67)
-MID = (96, 76, 42)
+DIM = (46, 51, 56)
+DIM2 = (68, 75, 80)
+MID = (125, 134, 139)
 
-# The exact faces live in the repo (scripts/assets/fonts/, OFL, Inter 4.1 and
-# JetBrains Mono 2.304), so cards render identically on any machine and in CI.
-# The system paths remain as fallbacks; Noto last, which changes every card.
+# Steel: the plate, what is stamped in it, and a place not punched yet.
+STEEL_STOPS = ((0.0, (223, 227, 228)), (0.46, (183, 189, 192)),
+               (0.62, (201, 206, 208)), (1.0, (157, 164, 168)))
+ON_STEEL = (36, 40, 43)
+STEEL_RULE = (150, 157, 161)
+STEEL_SHADE = (109, 116, 120)
+HOLE = (18, 20, 21)
+DIMPLE = (164, 171, 175)
+
+# The exact faces live in the repo (scripts/assets/fonts/, OFL), so cards render
+# identically on any machine and in CI. They are static cuts of the site's own
+# fonts: Archivo at width 112 and 100, Martian Mono at width 75. The system
+# paths remain as fallbacks; Noto changes every card.
 FONT_DIRS = [
     str(Path(__file__).resolve().parent / "assets" / "fonts"),
-    "/usr/share/fonts/opentype/inter",
-    "/usr/share/fonts/truetype/jetbrains-mono",
     "/usr/share/fonts/truetype/noto",
 ]
 
 # (preferred, fallback) basenames searched across FONT_DIRS.
-DISPLAY_BOLD = ("InterDisplay-Bold.otf", "NotoSans-Bold.ttf")
-MONO_BOLD = ("JetBrainsMono-Bold.ttf", "NotoMono-Regular.ttf")
-MONO_MED = ("JetBrainsMono-Medium.ttf", "NotoMono-Regular.ttf")
+DISPLAY_BOLD = ("ArchivoWide-Bold.ttf", "NotoSans-Bold.ttf")
+TEXT_SEMI = ("Archivo-SemiBold.ttf", "NotoSans-Bold.ttf")
+MONO_BOLD = MONO_MED = ("MartianMonoNarrow-SemiBold.ttf", "NotoMono-Regular.ttf")
 
 # Card geometry, in 1x logical pixels.
 PAD = 68
@@ -63,12 +70,17 @@ BAND_W = 452
 BAND_X = WIDTH - BAND_W
 TEXT_MAX_W = BAND_X - PAD - 56
 
+# The strip of steel between the words and the band, as on the site's contents
+# lists: eleven places, punched where the page address's hash has a 1.
+STRIP_W = 30
+STRIP_HOLES = 11
+
 # Mean luminance every band photo is normalised to before tinting.
 PHOTO_TARGET_LUMA = 96.0
 
 # Drawing box inside the band that motifs lay out against.
-IX = BAND_X + 62
-IW = BAND_W - 124
+IX = BAND_X + 80
+IW = BAND_W - 142
 IY = 104
 IH = 422
 CX = IX + IW // 2
@@ -98,6 +110,33 @@ def entropy_bytes(seed: str, n: int) -> bytes:
         block = hashlib.sha256(block).digest()
         out += block
     return out[:n]
+
+
+def steel(w, h):
+    """A w x h piece of brushed steel (device pixels), lit from the top left."""
+    img = Image.new("RGB", (w, h))
+    px = ImageDraw.Draw(img)
+    for y in range(h):
+        t = y / max(1, h - 1)
+        for (t0, c0), (t1, c1) in zip(STEEL_STOPS, STEEL_STOPS[1:]):
+            if t <= t1:
+                k = (t - t0) / (t1 - t0)
+                px.line([(0, y), (w, y)],
+                        fill=tuple(round(a + (b - a) * k) for a, b in zip(c0, c1)))
+                break
+    grain = Image.new("L", (w, h), 0)
+    gd = ImageDraw.Draw(grain)
+    for x in range(0, w, 5 * SCALE):
+        gd.line([(x, 0), (x, h)], fill=22, width=SCALE)
+    return Image.composite(Image.new("RGB", (w, h), (255, 255, 255)), img, grain)
+
+
+def punch(draw, cx, cy, r, on, lit=False):
+    """One place on the steel, in logical pixels: a hole, or a dimple."""
+    box = [(cx - r) * SCALE, (cy - r) * SCALE, (cx + r) * SCALE, (cy + r) * SCALE]
+    low = [box[0], box[1] + SCALE, box[2], box[3] + SCALE]
+    draw.ellipse(low, fill=(245, 247, 247))
+    draw.ellipse(box, fill=AMBER if lit else HOLE if on else DIMPLE)
 
 
 class Rnd:
@@ -279,8 +318,8 @@ def m_fees(pen, rnd):
     pen.line([(IX, base), (IX + IW, base)], DIM2, 2)
     cut = base - heights[band] - 16
     pen.dashed((IX, cut), (IX + IW, cut), MID, 2)
-    f = font(MONO_BOLD, 13)
-    pen.text(IX + IW, cut - 20, "sat/vB", f, AMBER, tracking=1.6, anchor="ra")
+    f = font(TEXT_SEMI, 17)
+    pen.text(IX + IW, cut - 20, "sat/vB", f, AMBER, anchor="ra")
 
 
 def m_sign(pen, rnd):
@@ -303,8 +342,8 @@ def m_sign(pen, rnd):
             pen.rrect((gx + c * cell + 2, dy + r * cell + 2,
                        gx + c * cell + cell - 4, dy + r * cell + cell - 4),
                       r=3, fill=MID if v > 168 else DIM)
-    f = font(MONO_BOLD, 12)
-    pen.text(CX, dy + rows * cell + 12, "SIGHASH", f, MUTED, tracking=2.4, anchor="ma")
+    f = font(TEXT_SEMI, 17)
+    pen.text(CX, dy + rows * cell + 12, "Sighash", f, MUTED, anchor="ma")
 
     sy = dy + rows * cell + 62
     pen.arrow((CX, sy - 14), (CX, sy + 14), DIM2, 2)
@@ -331,8 +370,8 @@ def m_broadcast(pen, rnd):
         pen.circle(px, py, 7, fill=MID)
     pen.circle(CX, oy, 12, fill=AMBER)
     pen.circle(CX, oy, 22, outline=AMBER_LIT, w=3)
-    f = font(MONO_BOLD, 13)
-    pen.text(CX, IY + IH - 22, "RELAYED", f, AMBER, tracking=3.0, anchor="ma")
+    f = font(TEXT_SEMI, 17)
+    pen.text(CX, IY + IH - 22, "Relayed", f, AMBER, anchor="ma")
 
 
 def m_network(pen, rnd):
@@ -359,9 +398,9 @@ def m_network(pen, rnd):
     mx, my = pts[mine]
     pen.circle(mx, my, 28, outline=AMBER, w=3)
     pen.circle(mx, my, 13, fill=AMBER_LIT)
-    f = font(MONO_BOLD, 13)
+    f = font(TEXT_SEMI, 17)
     ly = my - 48 if my > CY else my + 40
-    pen.text(mx, ly, "YOURS", f, AMBER, tracking=2.6, anchor="ma")
+    pen.text(mx, ly, "Yours", f, AMBER, anchor="ma")
 
 
 def m_onion(pen, rnd):
@@ -411,7 +450,7 @@ def m_derivation(pen, rnd):
         if on:
             pen.circle(x, l2y, 5, fill=AMBER_LIT)
     f = font(MONO_BOLD, 14)
-    pen.text(CX, l2y + 62, "m / 84' / 0' / 0'", f, MUTED, tracking=1.4, anchor="ma")
+    pen.text(CX, l2y + 62, "m / 84' / 0' / 0'", f, MUTED, anchor="ma")
 
 
 def m_quorum(pen, rnd):
@@ -431,8 +470,8 @@ def m_quorum(pen, rnd):
         pen.line([(x + 1, y + 59), (x + 13, y + 59)], c, w)
         pen.line([(x, y + th + 10), (x, oy - 52)], AMBER if on else DIM, 3 if on else 2)
     pen.rrect((CX - 108, oy - 46, CX + 108, oy + 46), r=12, outline=AMBER_LIT, w=3)
-    f = font(MONO_BOLD, 30)
-    pen.text(CX, oy - 16, f"{need} OF {total}", f, AMBER_LIT, tracking=3.0, anchor="ma")
+    f = font(DISPLAY_BOLD, 30)
+    pen.text(CX, oy - 16, f"{need} of {total}", f, AMBER_LIT, anchor="ma")
 
 
 def m_airgap(pen, rnd):
@@ -442,7 +481,7 @@ def m_airgap(pen, rnd):
     for y, lit in ((ty, False), (by, False)):
         pen.rrect((CX - dw // 2, y, CX + dw // 2, y + dh), r=10, outline=DIM2, w=2)
         pen.rrect((CX - dw // 2 + 18, y + 16, CX + dw // 2 - 18, y + dh - 30), r=4,
-                  outline=DIM, fill=(14, 17, 22), w=2)
+                  outline=DIM, fill=DIE_EDGE, w=2)
         pen.circle(CX, y + dh - 15, 6, outline=DIM2, w=2)
 
     gy = (ty + dh + by) // 2
@@ -461,8 +500,8 @@ def m_airgap(pen, rnd):
                 pen.rrect((gx + c * cell, gy0 + r * cell,
                            gx + c * cell + cell - 3, gy0 + r * cell + cell - 3),
                           r=1, fill=AMBER_LIT)
-    f = font(MONO_BOLD, 12)
-    pen.text(IX, gy - 66 - 20, "AIR GAP", f, MUTED, tracking=2.6)
+    f = font(TEXT_SEMI, 17)
+    pen.text(IX, gy - 66 - 20, "Air gap", f, MUTED)
 
 
 def m_mix(pen, rnd):
@@ -484,8 +523,8 @@ def m_mix(pen, rnd):
         on = perm.index(i) in lit if i in perm else False
         c, lw = _tone(on)
         pen.rrect((x - 15, bot - 14, x + 15, bot + 12), r=4, outline=c, w=lw)
-    f = font(MONO_BOLD, 12)
-    pen.text(IX, bot + 30, "EQUAL OUTPUTS", f, MUTED, tracking=2.4)
+    f = font(TEXT_SEMI, 17)
+    pen.text(IX, bot + 30, "Equal outputs", f, MUTED)
 
 
 def m_trace(pen, rnd):
@@ -506,8 +545,8 @@ def m_trace(pen, rnd):
         pen.arrow(a, b, AMBER, 3, head=10)
     for x, y in trail:
         pen.circle(x, y, 10, outline=AMBER_LIT, fill=BAND_BG, w=3)
-    f = font(MONO_BOLD, 12)
-    pen.text(IX, IY + IH + 4, "LINKED", f, AMBER, tracking=2.6)
+    f = font(TEXT_SEMI, 17)
+    pen.text(IX, IY + IH + 4, "Linked", f, AMBER)
 
 
 def m_shield(pen, rnd):
@@ -530,8 +569,8 @@ def m_shield(pen, rnd):
         a = ang + math.pi + math.radians(-40 + k * 27)
         pen.line([(hit[0] + 18 * math.cos(a), hit[1] + 18 * math.sin(a)),
                   (hit[0] + 32 * math.cos(a), hit[1] + 32 * math.sin(a))], AMBER, 2)
-    f = font(MONO_BOLD, 13)
-    pen.text(CX, CY + radii[0] + 20, "DEFENCE IN DEPTH", f, MUTED, tracking=2.6, anchor="ma")
+    f = font(TEXT_SEMI, 17)
+    pen.text(CX, CY + radii[0] + 20, "Defence in depth", f, MUTED, anchor="ma")
 
 
 def m_device(pen, rnd):
@@ -545,7 +584,7 @@ def m_device(pen, rnd):
         c, w = (AMBER, 3) if on else (DIM2, 2)
         pen.rrect((x - dw // 2, y, x + dw // 2, y + dh), r=12, outline=c, w=w)
         pen.rrect((x - dw // 2 + 14, y + 16, x + dw // 2 - 14, y + 96), r=5,
-                  outline=DIM, fill=(14, 17, 22), w=2)
+                  outline=DIM, fill=DIE_EDGE, w=2)
         for r in range(3):
             pen.line([(x - dw // 2 + 26, y + 34 + r * 18),
                       (x - dw // 2 + 26 + rnd.rng(26, 58), y + 34 + r * 18)],
@@ -561,7 +600,7 @@ def m_bits(pen, rnd):
     cols = ("BIN", "DEC", "HEX")
     xs = (IX + 6, IX + 178, IX + 274)
     for x, label in zip(xs, cols):
-        pen.text(x, IY, label, head, AMBER, tracking=2.4)
+        pen.text(x, IY, label, head, AMBER)
     pen.line([(IX, IY + 28), (IX + IW, IY + 28)], DIM2, 2)
     lit = rnd.rng(0, 7)
     for r in range(8):
@@ -586,7 +625,7 @@ def m_address(pen, rnd):
         y = IY + 22 + i * 104
         on = i == lit
         c = AMBER if on else DIM2
-        pen.text(IX, y, name, lab, AMBER if on else MUTED, tracking=2.2)
+        pen.text(IX, y, name, lab, AMBER if on else MUTED)
         cw = pen.textw(prefix, chip) + 22
         pen.rrect((IX, y + 24, IX + cw, y + 58), r=6, outline=c, w=3 if on else 2)
         pen.text(IX + 11, y + 32, prefix, chip, AMBER_LIT if on else MUTED_BRIGHT)
@@ -634,8 +673,8 @@ def m_fork(pen, rnd):
         if i < len(ys) - 1:
             seg = (AMBER, 3) if i < taken else (DIM2, 2)
             pen.line([(spine, y), (spine, ys[i + 1])], seg[0], seg[1])
-    f = font(MONO_BOLD, 13)
-    pen.text(spine - 4, ys[-1] + 52, "ONE PATH", f, AMBER, tracking=2.6)
+    f = font(TEXT_SEMI, 17)
+    pen.text(spine - 4, ys[-1] + 52, "One path", f, AMBER)
 
 
 def m_legacy(pen, rnd):
@@ -651,10 +690,10 @@ def m_legacy(pen, rnd):
     pen.rrect((CX - 29, mid - 10, CX + 29, mid + 36), r=6, fill=AMBER_LIT)
     pen.circle(CX, bot, 26, outline=DIM2, fill=BAND_BG, w=3)
     pen.circle(CX, bot, 10, fill=DIM2)
-    f = font(MONO_BOLD, 13)
-    pen.text(CX + 40, top - 8, "HOLDER", f, AMBER, tracking=2.2)
-    pen.text(CX + 84, mid - 8, "SEALED", f, MUTED, tracking=2.2)
-    pen.text(CX + 40, bot - 8, "HEIR", f, MUTED, tracking=2.2)
+    f = font(TEXT_SEMI, 17)
+    pen.text(CX + 40, top - 8, "Holder", f, AMBER)
+    pen.text(CX + 84, mid - 8, "Sealed", f, MUTED)
+    pen.text(CX + 40, bot - 8, "Heir", f, MUTED)
 
 
 def m_index(pen, rnd):
@@ -671,7 +710,7 @@ def m_index(pen, rnd):
             break
         x, y = IX + c * (IW // 3), IY + 8 + r * 58
         on = i in lit
-        pen.text(x, y, t, f, AMBER_LIT if on else DIM2, tracking=1.2)
+        pen.text(x, y, t, f, AMBER_LIT if on else DIM2)
         pen.line([(x, y + 26), (x + IW // 3 - 22, y + 26)], MID if on else DIM, 2)
 
 
@@ -696,7 +735,7 @@ def m_custody(pen, rnd):
     """Your key inside your boundary, or someone else's."""
     pw, ph = IW, 150
     ty, by = IY + 22, IY + IH - ph - 22
-    f = font(MONO_BOLD, 13)
+    f = font(TEXT_SEMI, 17)
 
     pen.rrect((IX, ty, IX + pw, ty + ph), r=12, outline=AMBER, w=3)
     pen.circle(IX + 66, ty + ph // 2, 20, outline=AMBER, w=3)
@@ -704,7 +743,7 @@ def m_custody(pen, rnd):
     pen.line([(IX + 90, ty + ph // 2), (IX + pw - 74, ty + ph // 2)], AMBER, 3)
     pen.rrect((IX + pw - 74, ty + ph // 2 - 20, IX + pw - 26, ty + ph // 2 + 20), r=6,
               outline=AMBER_LIT, w=3)
-    pen.text(IX + 14, ty + 12, "YOU HOLD IT", f, AMBER, tracking=2.2)
+    pen.text(IX + 14, ty + 12, "You hold it", f, AMBER)
 
     pen.rrect((IX, by, IX + pw, by + ph), r=12, outline=DIM2, w=2)
     pen.circle(IX + 66, by + ph // 2, 20, outline=DIM2, w=2)
@@ -715,7 +754,7 @@ def m_custody(pen, rnd):
     pen.line([(IX + 208, by + ph // 2), (IX + pw - 74, by + ph // 2)], DIM, 2)
     pen.rrect((IX + pw - 74, by + ph // 2 - 20, IX + pw - 26, by + ph // 2 + 20), r=6,
               outline=DIM2, w=2)
-    pen.text(IX + 14, by + 12, "THEY HOLD IT", f, MUTED, tracking=2.2)
+    pen.text(IX + 14, by + 12, "They hold it", f, MUTED)
 
 
 def m_vault(pen, rnd):
@@ -736,8 +775,8 @@ def m_vault(pen, rnd):
         for sy in (-1, 1):
             pen.rrect((CX + sx * 150 - 9, dy + sy * 150 - 9,
                        CX + sx * 150 + 9, dy + sy * 150 + 9), r=3, fill=DIM2)
-    f = font(MONO_BOLD, 13)
-    pen.text(CX, IY + IH - 34, "LAYERED", f, MUTED, tracking=2.8, anchor="ma")
+    f = font(TEXT_SEMI, 17)
+    pen.text(CX, IY + IH - 34, "Layered", f, MUTED, anchor="ma")
 
 
 def m_redact(pen, rnd):
@@ -757,8 +796,8 @@ def m_redact(pen, rnd):
                 pen.line([(x, y + 10), (x + w, y + 10)], DIM2, 4)
             x += w + 16
         y += 46
-    f = font(MONO_BOLD, 13)
-    pen.text(IX, y + 8, "WHAT YOU REVEAL", f, AMBER, tracking=2.6)
+    f = font(TEXT_SEMI, 17)
+    pen.text(IX, y + 8, "What you reveal", f, AMBER)
 
 
 def draw_die(pen, x, y, size, value, tone):
@@ -789,7 +828,7 @@ def dice_field(pen, seed, stuck=False):
     rnd = Rnd(seed, 256)
     die, gap, cols, rows = 60, 24, 5, 9
     grid_w = cols * die + (cols - 1) * gap
-    x0 = BAND_X + (BAND_W - grid_w) // 2
+    x0 = BAND_X + STRIP_W + (BAND_W - STRIP_W - grid_w) // 2
     y0 = -26
     fixed = rnd.rng(1, 6)
     for i in range(cols * rows):

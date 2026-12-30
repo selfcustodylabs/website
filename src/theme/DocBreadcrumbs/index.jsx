@@ -22,8 +22,8 @@ const SECTIONS = {
 };
 
 /**
- * Breadcrumbs as the mono eyebrow above each doc's H1, the same trail the OG
- * cards print ("HOME / LEARN / KEYS & SEEDS").
+ * Breadcrumbs above each doc's H1, the same trail the OG
+ * cards print ("Home / Learn / Keys & Seeds").
  *
  * Replaces the stock component for two reasons:
  * - The stock one also emitted its own BreadcrumbList JSON-LD (no Home crumb,

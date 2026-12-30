@@ -12,10 +12,27 @@
     margin: 16mm 14mm;
   }
 
+  /* Every page, whatever its layout, prints dark text on white: the browser
+     drops the dark backgrounds, so light text would come out pale grey. */
+  :root,
+  html[data-theme="dark"] {
+    --scl-bg: #fff;
+    --scl-deep: #fff;
+    --scl-panel: #fff;
+    --scl-panel-hover: #fff;
+    --scl-line: #999;
+    --scl-ink: #000;
+    --scl-ink-2: #000;
+    --scl-muted: #333;
+    --scl-link-on: #000;
+  }
+
   html,
   body {
     background: #fff !important;
     color: #000 !important;
+    /* Otherwise the browser paints the page margins in its dark-mode colour. */
+    color-scheme: light !important;
     font-size: 10.5pt;
     line-height: 1.5;
   }
@@ -54,7 +71,9 @@
   }
 
   .markdown,
-  .markdown * {
+  .markdown *,
+  .mdx-page main,
+  .mdx-page main * {
     color: #000 !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -97,10 +116,23 @@
   }
 
   .markdown table,
-  .fixed-width-table,
-  .comparison-table {
+  .scl-tw {
     break-inside: avoid;
     overflow: visible !important;
+  }
+
+  .scl-tw--plate {
+    overflow: visible;
+  }
+
+  /* A punched 1 is told from a 0 by its ring; the digit itself always prints. */
+  .scl-plate i[data-bit="1"] {
+    outline: 1.2pt solid #000;
+    font-weight: 700;
+  }
+
+  .scl-mark {
+    display: none;
   }
 
   .markdown table thead {
@@ -117,14 +149,24 @@
   }
 
   .theme-admonition {
+    padding-left: 4mm !important;
     border-left: 2pt solid #000 !important;
     break-inside: avoid;
   }
 
-  /* The diagrams are drawn light-on-dark; invert them for paper and turn the
-     hue back so the amber subject stays warm. */
+  /* The round mark is a background, which paper drops: close up its space. */
+  .theme-admonition [class*="admonitionHeading"] {
+    padding-left: 0 !important;
+  }
+
+  .theme-admonition [class*="admonitionHeading"]::before {
+    display: none;
+  }
+
+  /* The diagrams are drawn light-on-dark; invert them for paper, turn the
+     hue back so the orange subject stays warm, and lift the card to white. */
   .doc-diagram img {
-    filter: invert(1) hue-rotate(180deg);
+    filter: invert(1) hue-rotate(180deg) brightness(1.22);
   }
 
   img,

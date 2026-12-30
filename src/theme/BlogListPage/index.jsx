@@ -6,6 +6,7 @@ import { HtmlClassNameProvider, PageMetadata, ThemeClassNames } from "@docusauru
 import Layout from "@theme/Layout";
 
 import NotesTable from "@site/src/components/landing/NotesTable";
+import PageHead from "@site/src/components/landing/PageHead";
 import { DEFAULT_PUBLISHER, SITE_URL } from "@site/src/data/schema/constants";
 import styles from "@site/src/components/landing/landing.module.css";
 
@@ -57,20 +58,30 @@ export default function BlogListPage({ metadata, items }) {
       </Head>
       <Layout>
         <main className={styles.page}>
-          <p className={`scl-label ${styles.eyebrow}`}>Self Custody Labs</p>
-          <h1 className={styles.title}>{blogTitle}</h1>
-          <p className={styles.lede}>
-            Dated notes on what changed on this site and why: recommendations we dropped, guides we
-            rewrote, and how the site is built. Each one links to the pages it changed. Follow them
-            by <a href="/notes/rss.xml">RSS</a> or <a href="/notes/atom.xml">Atom</a>.
-          </p>
-          <div className={styles.section}>
+          <PageHead title={blogTitle}>
+            <p>
+              Dated notes on what changed on this site and why: recommendations we dropped, guides we
+              rewrote, and how the site is built. Each one links to the pages it changed. Follow them by{" "}
+              <a href="/notes/rss.xml" className="scl-link">
+                RSS
+              </a>{" "}
+              or{" "}
+              <a href="/notes/atom.xml" className="scl-link">
+                Atom
+              </a>
+              .
+            </p>
+          </PageHead>
+          <div className="scl-wide">
             <NotesTable notes={notes} />
+            <p className={styles.closing}>
+              Something wrong in a note?{" "}
+              <Link to="/about/" className="scl-link">
+                Tell us
+              </Link>{" "}
+              and we will correct it in public.
+            </p>
           </div>
-          <p className={styles.closing}>
-            Something wrong in a note? <Link to="/about/">Tell us</Link> and we will correct it in
-            public.
-          </p>
         </main>
       </Layout>
     </HtmlClassNameProvider>

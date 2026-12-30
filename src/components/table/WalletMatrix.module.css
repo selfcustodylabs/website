@@ -1,0 +1,234 @@
+/*
+ * The comparison matrix. Laid out by the width it is given, not the screen's:
+ * beside a sidebar and a table of contents a laptop has less room than a tablet
+ * held sideways. Below 49rem every wallet becomes a card.
+ */
+
+.matrix {
+  container-type: inline-size;
+  margin: 1.6rem 0;
+}
+
+.table {
+  table-layout: fixed;
+}
+
+/* Name, price, four features, best for. Each column has room for its longest
+   word, beside the mark where there is one, so none is cut in two. */
+.table thead th {
+  width: 14.5%;
+}
+
+.table thead th:nth-child(2) {
+  width: 10.5%;
+}
+
+.table thead th:is(:nth-child(1), :nth-child(7)) {
+  width: 15%;
+}
+
+.table thead th:is(:nth-child(4), :nth-child(5)) {
+  width: 15.5%;
+}
+
+.table thead th:nth-child(3) {
+  width: 14%;
+}
+
+.table :is(tbody th, td) {
+  padding: 0.8rem 0.6rem;
+  vertical-align: middle;
+}
+
+.table thead th {
+  padding-inline: 0.6rem;
+}
+
+.table :is(th, td):first-child {
+  padding-left: 1rem;
+}
+
+.price {
+  color: var(--scl-ink);
+  font-size: 1.0625rem;
+  font-weight: 640;
+  line-height: 1.2;
+}
+
+.feature {
+  font-size: 0.94rem;
+  font-stretch: var(--scl-narrow);
+  line-height: 1.25;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.answer :global(.scl-mark) {
+  width: 20px;
+  height: 20px;
+}
+
+/* The feature's name, for the card form. */
+.label {
+  display: none;
+}
+
+.best {
+  font-size: 0.94rem;
+  line-height: 1.3;
+}
+
+/* Where the pointer is: an orange edge on the row. */
+.table tbody tr:hover > .name {
+  box-shadow: inset 4px 0 0 var(--scl-hot);
+}
+
+/* Devices we advise against: recessed, and their marks lose the orange. */
+.table .no > * {
+  background: var(--scl-deep);
+  color: var(--scl-muted);
+}
+
+.table .no > .name {
+  color: var(--scl-ink-2);
+}
+
+.no :global(.scl-mark) {
+  --scl-mark-on: #8c9499;
+}
+
+.table tbody .divider > * {
+  padding: 1.35rem 0 0.6rem;
+  background: none;
+  color: var(--scl-ink);
+  font-size: 1.0625rem;
+  font-weight: 640;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  color: var(--scl-muted);
+  font-size: 0.94rem;
+  list-style: none;
+}
+
+.key li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0;
+}
+
+/* The head stays in view while the page scrolls past the rows. */
+@container (min-width: 49rem) {
+  .table thead th {
+    position: sticky;
+    top: var(--ifm-navbar-height);
+    z-index: 1;
+  }
+}
+
+@container (max-width: 48.99rem) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem 1rem;
+    margin-bottom: 0.6rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--scl-radius);
+    background: var(--scl-panel);
+  }
+
+  .table tbody tr.no {
+    background: var(--scl-deep);
+  }
+
+  .table tbody tr > *,
+  .table tbody tr:hover > .name {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .table th.name {
+    grid-column: 1 / 4;
+    padding: 0;
+    align-self: baseline;
+    font-size: 1.19rem;
+  }
+
+  .table .price {
+    align-self: baseline;
+    text-align: right;
+  }
+
+  .table .feature {
+    font-stretch: 94%;
+  }
+
+  .label {
+    display: block;
+    color: var(--scl-muted);
+    font-size: 0.85rem;
+  }
+
+  .table .best {
+    grid-column: 1 / -1;
+    padding-top: 0.7rem;
+    border-top: var(--scl-rule);
+  }
+
+  .table tbody tr.divider {
+    display: block;
+    margin: 0;
+    padding: 0.9rem 0 0.5rem;
+    background: none;
+  }
+}
+
+@container (max-width: 36rem) {
+  .table tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table th.name {
+    grid-column: auto;
+  }
+}
+
+/* On paper the words say it and the marks are not printed. */
+@media print {
+  .answer {
+    display: block;
+  }
+
+  .table thead th {
+    position: static;
+  }
+
+  .table :is(th, td),
+  .table :is(th, td):first-child {
+    padding: 4pt 5pt;
+  }
+}

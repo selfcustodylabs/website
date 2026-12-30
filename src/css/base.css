@@ -6,43 +6,54 @@
 
 :root,
 html[data-theme="dark"] {
-  --ifm-color-primary: #f59e0b;
-  --ifm-color-primary-dark: #ea9106;
-  --ifm-color-primary-darker: #dd8906;
-  --ifm-color-primary-darkest: #b57006;
-  --ifm-color-primary-light: #fbbf24;
-  --ifm-color-primary-lighter: #fcd34d;
-  --ifm-color-primary-lightest: #fde68a;
+  --ifm-color-primary: #ff8124;
+  --ifm-color-primary-dark: #f56d08;
+  --ifm-color-primary-darker: #e06306;
+  --ifm-color-primary-darkest: #a7440a;
+  --ifm-color-primary-light: #ff914a;
+  --ifm-color-primary-lighter: #ffa055;
+  --ifm-color-primary-lightest: #ffc391;
 
-  --ifm-code-font-size: 95%;
+  --ifm-code-font-size: 84%;
   --ifm-link-color: var(--scl-ink);
-  --ifm-link-hover-color: var(--scl-amber-lit);
+  --ifm-link-hover-color: var(--scl-ink);
   /* The real navbar height: Docusaurus offsets anchors, the sticky sidebar
-     and the TOC by it, and Infima's 3.75rem default left them 4px off. */
-  --ifm-navbar-height: 3.5rem;
+     and the TOC by it. */
+  --ifm-navbar-height: 4.125rem;
   --ifm-navbar-background-color: var(--scl-bg);
   --ifm-navbar-link-color: var(--scl-muted);
   --ifm-navbar-link-hover-color: var(--scl-ink);
-  --ifm-dropdown-background-color: var(--scl-bg);
+  --ifm-dropdown-background-color: var(--scl-panel);
   --ifm-menu-color: var(--scl-muted);
   --ifm-menu-color-active: var(--scl-ink);
   --ifm-menu-color-background-active: transparent;
   --ifm-menu-color-background-hover: transparent;
-  --ifm-toc-border-color: var(--scl-hairline);
-  --ifm-toc-link-color: var(--scl-faint);
-  --ifm-footer-background-color: var(--scl-bg);
-  --ifm-hr-background-color: var(--scl-hairline);
-  --ifm-table-border-color: var(--scl-hairline);
-  --docusaurus-highlighted-code-line-bg: rgba(245, 158, 11, 0.1);
+  --ifm-toc-border-color: transparent;
+  --ifm-toc-link-color: var(--scl-muted);
+  --ifm-footer-background-color: var(--scl-deep);
+  --ifm-hr-background-color: var(--scl-line);
+  --ifm-table-border-color: var(--scl-line);
+  --doc-sidebar-width: 17.5rem;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 129, 36, 0.16);
 }
 
 /* ===========================================
-   FOCUS: one visible ring everywhere, keyboard only
+   ANCHORS: whatever a link jumps to stops below the sticky navbar, with air
+   above it. On every id, so a new section needs no rule of its own.
+   =========================================== */
+
+[id] {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1.25rem);
+}
+
+/* ===========================================
+   FOCUS: one visible ring everywhere, keyboard only. Blue, so it is never
+   mistaken for an orange "on" mark.
    =========================================== */
 
 :focus-visible {
-  outline: 2px solid var(--scl-amber-lit);
-  outline-offset: 2px;
+  outline: 3px solid var(--scl-focus);
+  outline-offset: 3px;
 }
 
 :focus:not(:focus-visible) {
@@ -50,7 +61,7 @@ html[data-theme="dark"] {
 }
 
 .menu__link:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 /* ===========================================
@@ -58,12 +69,9 @@ html[data-theme="dark"] {
    =========================================== */
 
 [class*="skipToContent_"]:focus {
-  padding: 0.6rem 1rem;
-  background: var(--scl-amber);
-  color: var(--scl-bg);
-  font-family: var(--scl-font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0 0 var(--scl-radius) 0;
+  background: var(--scl-hot);
+  color: var(--scl-on-hot);
+  font-weight: 640;
 }

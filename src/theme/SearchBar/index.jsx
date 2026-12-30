@@ -66,7 +66,11 @@ export default function SearchBar() {
   useEffect(() => setActive(results.length > 0 ? 0 : -1), [results]);
 
   const onInputKey = (e) => {
-    if (e.key === "ArrowDown" && results.length > 0) {
+    if (e.key === "Escape") {
+      // Browsers spend the first Escape on emptying a search field.
+      e.preventDefault();
+      hide();
+    } else if (e.key === "ArrowDown" && results.length > 0) {
       e.preventDefault();
       setActive((i) => (i + 1) % results.length);
     } else if (e.key === "ArrowUp" && results.length > 0) {

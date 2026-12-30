@@ -1,10 +1,11 @@
 import React from "react";
+import clsx from "clsx";
 import Link from "@docusaurus/Link";
 
 import styles from "./SearchResults.module.css";
 
 /**
- * A list of Pagefind results in the lab-manual style: mono section label,
+ * A list of Pagefind results: the section it is in,
  * title (plus the matching heading), and an excerpt with the match marked.
  *
  * Rendered as a listbox so the search dialog's input can drive it as a
@@ -15,10 +16,11 @@ import styles from "./SearchResults.module.css";
  * @param {Array<object>} props.results - from usePagefind
  * @param {number} [props.active] - index of the highlighted option, -1 for none
  * @param {() => void} [props.onNavigate] - called when a result is followed
+ * @param {boolean} [props.wide] - the section in a column of its own, where there is room
  */
-export default function SearchResults({ id, results, active = -1, onNavigate }) {
+export default function SearchResults({ id, results, active = -1, onNavigate, wide = false }) {
   return (
-    <ol id={id} role="listbox" className={styles.results}>
+    <ol id={id} role="listbox" className={clsx(styles.results, wide && styles.wide)}>
       {results.map((r, i) => (
         <li
           key={r.target}

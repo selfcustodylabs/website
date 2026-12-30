@@ -22,7 +22,7 @@ selfcustodylabs.com is dedicated to empowering individuals with the knowledge to
 ## Tech Stack
 
 - **Framework**: [Docusaurus 3.x](https://docusaurus.io/) with Docusaurus Faster (Rspack, SWC)
-- **Frontend**: React 19, CSS Modules, self-hosted Inter and JetBrains Mono
+- **Frontend**: React 19, CSS Modules, self-hosted Archivo and Martian Mono
 - **Search**: [Pagefind](https://pagefind.app/), built with the site; queries never leave the browser
 - **Deployment**: Cloudflare Pages, from GitHub Actions on every push to `main`
 

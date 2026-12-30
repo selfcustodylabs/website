@@ -7,7 +7,7 @@ import { execSync } from "node:child_process";
 
 import { redirects, createRedirects } from "./src/data/redirects.js";
 import { contentSecurityPolicy } from "./src/data/securityHeaders.js";
-import { prismLab } from "./src/data/prismTheme.js";
+import { prismPlate } from "./src/data/prismTheme.js";
 import { currentAdvisory } from "./src/data/advisories.js";
 
 /** Short hash of the commit being built, printed in the footer as the build mark. */
@@ -75,8 +75,8 @@ const config = {
     { tagName: "meta", attributes: { name: "publisher", content: "Self Custody Labs" } },
     
     // Theme color for mobile browsers
-    { tagName: "meta", attributes: { name: "theme-color", content: "#f59e0b" } },
-    { tagName: "meta", attributes: { name: "msapplication-TileColor", content: "#f59e0b" } },
+    { tagName: "meta", attributes: { name: "theme-color", content: "#1e2124" } },
+    { tagName: "meta", attributes: { name: "msapplication-TileColor", content: "#1e2124" } },
 
     // ===========================================
     // Content Security Policy
@@ -513,8 +513,8 @@ const config = {
       // Code Highlighting
       // ===========================================
       prism: {
-        theme: prismLab,
-        darkTheme: prismLab,
+        theme: prismPlate,
+        darkTheme: prismPlate,
         additionalLanguages: ['bash', 'json'],
       },
     }),

@@ -1,0 +1,148 @@
+/*
+ * The dice tray and the plate under it. Everything is sized in container units,
+ * so the dice stay over their holes at any width.
+ */
+
+.rig {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns:
+    4.4cqw repeat(4, minmax(0, 1fr)) 1.8cqw repeat(4, minmax(0, 1fr)) 1.8cqw repeat(3, minmax(0, 1fr))
+    27cqw;
+  column-gap: 0.9cqw;
+  align-items: center;
+}
+
+.tray {
+  padding: 2.2cqw 3.4cqw 2cqw;
+  border-radius: 10px 10px 0 0;
+  background: var(--scl-deep);
+  box-shadow: inset 0 6px 14px #0009;
+}
+
+.tray svg {
+  display: block;
+  width: 100%;
+}
+
+.say {
+  padding-left: 2.4cqw;
+  color: var(--scl-muted);
+  font-size: max(13px, 2cqw);
+  line-height: 1.25;
+}
+
+.steel {
+  padding: 3cqw 3.4cqw 3.4cqw;
+  border-radius: 0 0 10px 10px;
+  background: var(--scl-steel);
+  box-shadow:
+    var(--scl-steel-edge),
+    0 26px 40px -18px #000c;
+  color: var(--scl-on-steel);
+}
+
+.steel .row {
+  height: 7.1cqw;
+  border-bottom: 1px solid #6f767a59;
+}
+
+.steel .row:last-child {
+  border-bottom: 0;
+}
+
+.number {
+  font-size: max(13px, 2.4cqw);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-shadow: 0 1px 0 #fff9;
+}
+
+/* A dimple is a 0. */
+.hole {
+  justify-self: center;
+  width: 4cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--scl-dimple);
+  box-shadow:
+    inset 0 1px 2px #0005,
+    0 1px 0 #fffb;
+}
+
+/* A hole is a 1. */
+.on {
+  background: var(--scl-hole);
+  box-shadow:
+    inset 0 0.5cqw 0.7cqw #000,
+    0 1px 0 #fff,
+    0 0 0 1.5px #767d81;
+}
+
+.word {
+  padding-left: 2.4cqw;
+  color: #2b3033;
+  font-size: 4cqw;
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 1px 0 #fffc,
+    0 -1px 0 #0003;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.now .on {
+  animation: punch 0.22s both;
+}
+
+.now .word {
+  animation: stamp 0.26s 0.1s both;
+}
+
+@keyframes punch {
+  from {
+    background: var(--scl-hot);
+    transform: scale(1.7);
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding-top: 1.15rem;
+}
+
+.under p {
+  flex: 1 1 15rem;
+  margin: 0;
+  color: var(--scl-muted);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.under output {
+  display: block;
+  color: var(--scl-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .steel .row {
+    height: 8cqw;
+  }
+}

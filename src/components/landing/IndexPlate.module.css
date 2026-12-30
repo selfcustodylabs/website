@@ -1,0 +1,85 @@
+.plate {
+  min-width: 0;
+  padding: 0.65rem 1.35rem 0.9rem;
+  border-radius: 10px;
+  background: var(--scl-steel);
+  box-shadow:
+    var(--scl-steel-edge),
+    0 26px 40px -18px #000c;
+  color: var(--scl-on-steel);
+}
+
+.plate ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plate li {
+  margin: 0;
+  border-bottom: 1px solid #6f767a59;
+}
+
+.row,
+.row:hover {
+  display: flex;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.15rem;
+  margin-inline: -0.6rem;
+  padding-inline: 0.6rem;
+  border-radius: 5px;
+  color: #2b3033;
+  text-decoration: none;
+}
+
+.row:hover {
+  background: #ffffff73;
+}
+
+.name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-stretch: 108%;
+  line-height: 1.15;
+  text-shadow: 0 1px 0 #fffc;
+}
+
+.holes {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+
+.holes i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--scl-hole);
+  box-shadow:
+    inset 0 2px 3px #000,
+    0 1px 0 #fff;
+}
+
+.row:hover .holes i {
+  background: var(--scl-hot);
+  box-shadow: inset 0 0 0 1px #a7440a;
+}
+
+.key {
+  margin: 0.7rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 520;
+}
+
+@media (max-width: 420px) {
+  .holes {
+    gap: 3px;
+  }
+
+  .holes i {
+    width: 11px;
+    height: 11px;
+  }
+}

@@ -1,15 +1,10 @@
 /**
  * Chrome: the Docusaurus/Infima regions (navbar, sidebar, breadcrumbs, table
- * of contents, pagination, prose, admonitions, footer) in the lab-manual
- * grammar defined in ../tokens.css.
+ * of contents, pagination, prose, admonitions, footer) as steel-plate pages.
+ * The design rules are in ../tokens.css.
  *
  * Infima sits in a cascade layer (future.v4.useCssCascadeLayers), so these
  * unlayered rules win without !important or specificity games.
- *
- * Grammar, in short: hairlines instead of shadows; mono caps labels for
- * structure; amber only for the subject (the current page, the one action);
- * hover changes colour or underline, never position; no gradients, glows or
- * blur.
  */
 
 /* ===========================================
@@ -18,25 +13,33 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "cv11", "ss01";
+  text-size-adjust: 100%;
+  background: var(--scl-bg);
 }
 
 body {
   background: var(--scl-bg);
   color: var(--scl-ink-2);
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.62;
+  /* Both fonts carry their real weights and widths; a missing italic is
+     slanted by the browser, but bold is never faked. */
+  font-synthesis: style;
 }
 
 ::selection {
-  background: rgba(245, 158, 11, 0.32);
-  color: var(--scl-ink);
+  background: var(--scl-hot);
+  color: var(--scl-on-hot);
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
+  color: var(--scl-ink);
+  font-weight: 760;
+  font-stretch: var(--scl-wide);
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 
@@ -45,16 +48,93 @@ li {
   text-wrap: pretty;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===========================================
+   LINKS: a groove under the words that fills with orange when you reach it.
+   For links inside running text and tables. Lists of links (sidebar, contents,
+   navbar) are plain: there the position already says they are links.
+   =========================================== */
+
+.scl-link,
+.markdown a:not(.hash-link, .pagination-nav__link, [class*="_"]),
+.mdx-page article a:not(.hash-link, [class*="_"]),
+.theme-announcement-bar a {
+  margin-inline: -0.1em;
+  padding: 0.06em 0.1em 0.1em;
+  border-radius: 2px;
+  background: linear-gradient(var(--scl-link-rule), var(--scl-link-rule)) 0 100% / 100% 2px no-repeat;
+  color: var(--scl-ink);
+  font-weight: 560;
+  text-decoration: none;
+  transition:
+    background-size 0.18s,
+    color 0.12s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.scl-link:hover,
+.markdown a:not(.hash-link, .pagination-nav__link, [class*="_"]):hover,
+.mdx-page article a:not(.hash-link, [class*="_"]):hover,
+.theme-announcement-bar a:hover {
+  background-size: 100% 100%;
+  color: var(--scl-link-on);
+  text-decoration: none;
+}
+
+/* A link that leaves the site gets a corner arrow. It is an inline box with no
+   break before it, so it never wraps onto a line of its own. */
+.scl-link[href^="http"]::after,
+.markdown a[href^="http"]:not([class*="_"])::after,
+.mdx-page article a[href^="http"]:not([class*="_"])::after {
+  content: "\2060";
+  margin-left: 0.16em;
+  padding-left: 0.68em;
+  background: currentcolor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.4 1.6h6v6M8 2 1.6 8.4' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E") 100% 42% / 0.62em 0.62em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.4 1.6h6v6M8 2 1.6 8.4' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E") 100% 42% / 0.62em 0.62em no-repeat;
+}
+
+.markdown a code,
+.mdx-page article a code {
+  border-color: transparent;
+  background: none;
+  color: inherit;
+}
+
+/* Windows high contrast drops backgrounds, and with them the groove. */
+@media (forced-colors: active) {
+  .scl-link,
+  .markdown a,
+  .mdx-page article a {
+    text-decoration: underline;
+  }
+}
+
 /* ===========================================
    NAVBAR
    =========================================== */
 
 .navbar {
   height: var(--ifm-navbar-height);
-  padding: 0 1.25rem;
+  padding: 0 var(--scl-gutter);
   background: var(--scl-bg);
   border-bottom: var(--scl-rule);
   box-shadow: none;
+}
+
+.navbar__inner {
+  width: 100%;
+  max-width: calc(var(--scl-wrap) - 2 * var(--scl-gutter));
+  margin: 0 auto;
 }
 
 .navbar a,
@@ -63,76 +143,95 @@ li {
 }
 
 .navbar__brand {
-  gap: 0.6rem;
-  margin-right: 1.5rem;
+  gap: 0.7rem;
+  margin-right: 1.15rem;
 }
 
 .navbar__logo {
-  height: 2rem;
+  height: 2.125rem;
   margin-right: 0;
 }
 
 .navbar__logo img {
-  height: 2rem;
   width: auto;
+  height: 2.125rem;
 }
 
-/* The wordmark set like the brand rule on the OG cards. */
 .navbar__title {
-  font-family: var(--scl-font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--scl-ink);
+  font-size: 1.0625rem;
+  font-weight: 740;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
 }
 
 .navbar__link {
   color: var(--scl-muted);
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.97rem;
+  font-weight: 520;
 }
 
-.navbar__link:hover {
+.navbar__items > .navbar__item,
+.navbar__items > .navbar__item > .navbar__link {
+  padding: 0.6rem 0.75rem;
+  border-radius: 5px;
+}
+
+.navbar__items > .dropdown {
+  padding: 0;
+}
+
+.navbar__items > .navbar__link:hover,
+.navbar__items > .dropdown > .navbar__link:hover {
+  background: var(--scl-panel);
   color: var(--scl-ink);
 }
 
 .navbar__link--active {
   color: var(--scl-ink);
-  box-shadow: inset 0 -2px 0 var(--scl-amber);
+}
+
+/* Where you are: a solid mark in front of the section's name. */
+.navbar__items > .navbar__link--active::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--scl-hot);
 }
 
 .dropdown__menu {
-  min-width: 13rem;
-  padding: 0.35rem;
-  background: var(--scl-bg);
-  border: var(--scl-rule-strong);
+  min-width: 14rem;
+  padding: 0.4rem;
+  border: var(--scl-rule);
   border-radius: var(--scl-radius);
-  box-shadow: none;
+  background: var(--scl-panel);
+  box-shadow: 0 24px 48px -12px #000a;
 }
 
 .dropdown__link {
-  padding: 0.4rem 0.6rem;
-  border-radius: 4px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 5px;
   color: var(--scl-ink-2);
-  font-size: 0.9rem;
+  font-size: 0.97rem;
 }
 
 .dropdown__menu .scl-menu-sep {
-  margin: 0.35rem 0.4rem;
+  margin: 0.4rem 0.7rem;
   border: 0;
   border-top: var(--scl-rule);
 }
 
 .dropdown__link:hover,
 .dropdown__link--active {
-  background: var(--scl-band);
-  color: var(--scl-ink);
+  background: var(--scl-hot);
+  color: var(--scl-on-hot);
 }
 
 .navbar-sidebar {
   background: var(--scl-bg);
-  border-right: var(--scl-rule);
   /* Safari iOS and some Android browsers do not compute the height of a
      position:fixed element from top:0 + bottom:0 alone. */
   height: 100vh;
@@ -140,21 +239,25 @@ li {
 }
 
 .navbar-sidebar__brand {
-  box-shadow: none;
+  height: var(--ifm-navbar-height);
   border-bottom: var(--scl-rule);
+  box-shadow: none;
 }
 
 .navbar-sidebar__back {
-  background: var(--scl-band);
+  background: var(--scl-panel);
   color: var(--scl-ink);
-  font-family: var(--scl-font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.97rem;
+  font-weight: 560;
 }
 
 .navbar-sidebar__close {
   color: var(--scl-muted);
+}
+
+.navbar-sidebar .menu__link {
+  padding-block: 0.55rem;
+  font-size: 1.0625rem;
 }
 
 /* ===========================================
@@ -171,67 +274,99 @@ li {
 
 /* .theme-announcement-bar is the stable class; inner class names are hashed. */
 .theme-announcement-bar {
-  border-bottom: var(--scl-rule);
-  border-top: 2px solid var(--scl-amber);
-  background: var(--scl-band) !important;
-  color: var(--scl-ink-2) !important;
+  --scl-link-rule: var(--scl-on-hot);
+  --scl-link-on: #fff;
+  border: 0;
+  background: var(--scl-hot) !important;
+  color: var(--scl-on-hot) !important;
 }
 
 .theme-announcement-bar [class*="announcementBarContent_"] {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.97rem;
+  line-height: 1.45;
 }
 
 .theme-announcement-bar .scl-advisory {
   margin-right: 0.6rem;
-  color: var(--scl-amber);
-  font-family: var(--scl-font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 760;
 }
 
-.theme-announcement-bar a {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 3px;
-}
-
-.theme-announcement-bar a:hover {
-  color: var(--scl-amber-lit);
-}
-
+.theme-announcement-bar a,
 .theme-announcement-bar button {
-  color: var(--scl-muted);
+  color: var(--scl-on-hot);
 }
 
 /* ===========================================
-   DOCS SIDEBAR
+   DOCS LAYOUT
+   =========================================== */
+
+/* The docs share the navbar's edges instead of running to the screen's. */
+[class*="docRoot_"] {
+  max-width: var(--scl-wrap);
+  margin: 0 auto;
+}
+
+[class*="docMainContainer_"] > .container {
+  padding-inline: var(--scl-gutter);
+}
+
+/* Level with the sidebar's first line. */
+@media (min-width: 997px) {
+  .theme-doc-breadcrumbs {
+    margin-top: 1.1rem;
+  }
+}
+
+/* Sidebar labels are the pages' search titles, and some are long: three lines
+   before Docusaurus cuts them, not two. */
+.theme-doc-sidebar-menu .menu__link > span {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* Running text keeps a readable line. Everything with a box of its own (tables,
+   plates, code, notices, facts) fills the column, so their edges line up. */
+.markdown > :is(p, ul, ol, blockquote, h1, h2, h3, h4, header),
+.theme-admonition :is(p, ul, ol),
+.markdown details :is(p, ul, ol) {
+  max-width: var(--scl-measure);
+}
+
+/* ===========================================
+   DOCS SIDEBAR: a ring in front of every page, solid where you are
    =========================================== */
 
 .theme-doc-sidebar-container {
-  border-right: var(--scl-rule) !important;
+  border-right: 0 !important;
 }
 
 .theme-doc-sidebar-menu {
-  padding-top: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 0.97rem;
 }
 
 .menu {
-  padding: 0.75rem 0.75rem 2rem;
+  padding: 1.75rem 1rem 3rem calc(var(--scl-gutter) - 0.6rem);
+  font-weight: 420;
+}
+
+@media (max-width: 996px) {
+  .menu {
+    padding: 0.75rem;
+  }
+}
+
+.menu__list-item:not(:first-child) {
+  margin-top: 0;
 }
 
 .menu__link {
-  padding: 0.3rem 0.6rem;
-  border-radius: 0;
-  border-left: 2px solid transparent;
+  gap: 0.7rem;
+  align-items: baseline;
+  padding: 0.42rem 0.6rem;
+  border-radius: 5px;
   color: var(--scl-muted);
-  font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .menu__link:hover {
@@ -239,54 +374,73 @@ li {
   color: var(--scl-ink);
 }
 
-.menu__link--active:not(.menu__link--sublist) {
-  background: transparent;
-  border-left-color: var(--scl-amber);
+.theme-doc-sidebar-menu .menu__link:where(:not(.menu__link--sublist, .menu__list-item-collapsible > .menu__link))::before,
+.theme-doc-sidebar-menu .menu__link:where([aria-current="page"])::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--scl-ring);
+}
+
+.theme-doc-sidebar-menu .menu__link[aria-current="page"] {
   color: var(--scl-ink);
-  font-weight: 500;
+  font-weight: 620;
 }
 
-/* Category headings: the mono caps label, quiet until hovered. */
-.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link,
-.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > a.menu__link {
-  font-family: var(--scl-font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--scl-muted);
+.theme-doc-sidebar-menu .menu__link[aria-current="page"]::before {
+  background: var(--scl-hot);
+  box-shadow: none;
 }
 
-.menu__list-item-collapsible {
-  border-radius: 0;
+/* Category headings */
+.theme-doc-sidebar-menu .menu__list-item-collapsible > .menu__link,
+.theme-doc-sidebar-menu .menu__link--sublist {
+  color: var(--scl-ink-2);
+  font-weight: 560;
 }
 
-.menu__list-item-collapsible:hover {
-  background: transparent;
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  color: var(--scl-ink);
+  font-weight: 640;
+  font-stretch: 106%;
 }
 
+.theme-doc-sidebar-item-category-level-1:not(:first-child) {
+  margin-top: 0.35rem;
+}
+
+.menu__list-item-collapsible,
+.menu__list-item-collapsible:hover,
 .menu__list-item-collapsible--active {
+  border-radius: 5px;
   background: transparent;
 }
 
-.menu__link--sublist.menu__link--active,
-.menu__list-item-collapsible--active > .menu__link {
+.menu__list-item-collapsible:hover > .menu__link {
   color: var(--scl-ink);
 }
 
-.menu__caret:before,
-.menu__link--sublist-caret:after {
+.menu__caret {
+  border-radius: 5px;
+}
+
+.menu__caret:hover {
+  background: var(--scl-panel);
+}
+
+.menu__caret::before,
+.menu__link--sublist-caret::after {
+  background-size: 1.15rem;
   filter: invert(70%);
-  background-size: 1.1rem;
 }
 
 .menu__list .menu__list {
-  margin-top: 0.15rem;
-  padding-left: 0.6rem;
-  border-left: var(--scl-rule);
+  margin-top: 0;
+  padding-left: 0.5rem;
 }
 
-/* Separators that sidebars.js used to draw with an inline <hr>. */
 .theme-doc-sidebar-menu hr {
   margin: 0.9rem 0.6rem;
   border: 0;
@@ -298,22 +452,97 @@ li {
 }
 
 .theme-doc-sidebar-container ::-webkit-scrollbar-thumb {
-  background: var(--scl-dim);
+  border-radius: 3px;
+  background: var(--scl-line);
 }
 
 /* ===========================================
-   TABLE OF CONTENTS
+   TABLE OF CONTENTS: a strip of steel with one hole per heading. Behind you
+   the holes are punched, the one you are reading is orange, the rest are
+   dimples. Docusaurus sets the --active class as you scroll. The hashed class is
+   the one the docs, the notes and the standalone pages share.
    =========================================== */
 
-.table-of-contents {
-  padding-left: 0.9rem;
-  border-left: var(--scl-rule);
-  font-size: 0.8rem;
+[class*="tableOfContents_"]::before {
+  content: "On this page";
+  display: block;
+  margin-bottom: 0.7rem;
+  color: var(--scl-ink);
+  font-size: 0.97rem;
+  font-weight: 640;
+  font-stretch: 106%;
+}
+
+[class*="tableOfContents_"] .table-of-contents {
+  position: relative;
+  padding: 0.55rem 0;
+  border: 0;
+  font-size: 0.94rem;
+}
+
+[class*="tableOfContents_"] .table-of-contents::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 26px;
+  border-radius: 5px;
+  background: linear-gradient(100deg, #dfe3e4, #a3aaae);
+  box-shadow: inset 0 -2px 0 #6d7478;
+}
+
+[class*="tableOfContents_"] .table-of-contents ul {
+  padding: 0;
+}
+
+[class*="tableOfContents_"] .table-of-contents li {
+  margin: 0;
 }
 
 .table-of-contents__link {
-  color: var(--scl-faint);
-  line-height: 1.45;
+  color: var(--scl-muted);
+  line-height: 1.32;
+}
+
+[class*="tableOfContents_"] .table-of-contents__link {
+  position: relative;
+  display: flex;
+  gap: 0.95rem;
+  align-items: center;
+  min-height: 2.35rem;
+  padding: 0.3rem 0 0.3rem 6px;
+}
+
+[class*="tableOfContents_"] .table-of-contents__link::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--scl-dimple);
+  box-shadow:
+    inset 0 1px 2px #0006,
+    0 1px 0 #fff;
+}
+
+/* Sub-headings: a smaller hole on the same centre line, and the text inset. */
+[class*="tableOfContents_"] .table-of-contents ul .table-of-contents__link {
+  min-height: 1.95rem;
+  padding-left: 9px;
+  font-size: 0.9rem;
+}
+
+[class*="tableOfContents_"] .table-of-contents ul .table-of-contents__link::before {
+  width: 8px;
+  height: 8px;
+  margin-right: 0.85rem;
+}
+
+[class*="tableOfContents_"] li:has(~ li .table-of-contents__link--active) .table-of-contents__link::before,
+[class*="tableOfContents_"] li:has(> ul .table-of-contents__link--active) > .table-of-contents__link::before {
+  background: var(--scl-hole);
+  box-shadow:
+    inset 0 2px 3px #000,
+    0 1px 0 #fff;
 }
 
 .table-of-contents__link:hover {
@@ -321,24 +550,29 @@ li {
 }
 
 .table-of-contents__link--active {
-  position: relative;
   color: var(--scl-ink);
+  font-weight: 620;
 }
 
-.table-of-contents__link--active::before {
-  content: "";
-  position: absolute;
-  top: 0.15rem;
-  bottom: 0.15rem;
-  left: -0.95rem;
-  width: 2px;
-  background: var(--scl-amber);
+[class*="tableOfContents_"] .table-of-contents__link--active::before {
+  background: var(--scl-hot);
+  box-shadow: inset 0 0 0 1px #a7440a;
 }
 
 .theme-doc-toc-mobile {
-  border: var(--scl-rule);
   border-radius: var(--scl-radius);
-  background: var(--scl-band);
+  background: var(--scl-panel);
+}
+
+.theme-doc-toc-mobile .clean-btn {
+  color: var(--scl-ink);
+  font-weight: 600;
+}
+
+.theme-doc-toc-mobile .table-of-contents {
+  padding: 0.25rem 0.9rem 0.75rem;
+  border: 0;
+  font-size: 0.97rem;
 }
 
 /* ===========================================
@@ -346,41 +580,55 @@ li {
    =========================================== */
 
 .pagination-nav {
+  gap: 0.75rem;
   margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: var(--scl-rule);
 }
 
 .pagination-nav__link {
-  padding: 0.25rem 0;
+  height: 100%;
+  padding: 1.1rem 1.35rem;
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  border-radius: var(--scl-radius);
+  background: var(--scl-panel);
+  color: var(--scl-ink);
 }
 
 .pagination-nav__link:hover {
+  background: var(--scl-hot);
+  color: var(--scl-on-hot);
   text-decoration: none;
 }
 
+/* Side by side on a phone, a long word in a title would be cut in two. */
+@media (max-width: 480px) {
+  .pagination-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagination-nav__link--next {
+    grid-column: 1;
+  }
+}
+
 .pagination-nav__sublabel {
-  margin-bottom: 0.25rem;
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--scl-muted);
+  font-size: 0.9rem;
+  font-weight: 420;
+}
+
+.pagination-nav__link:hover .pagination-nav__sublabel {
+  color: inherit;
 }
 
 .pagination-nav__label {
-  color: var(--scl-ink);
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 620;
+  line-height: 1.3;
 }
 
-.pagination-nav__link:hover .pagination-nav__label {
-  text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 4px;
+.pagination-nav__link--next .pagination-nav__label::after,
+.pagination-nav__link--prev .pagination-nav__label::before {
+  content: "";
 }
 
 /* ===========================================
@@ -388,29 +636,21 @@ li {
    =========================================== */
 
 .theme-doc-footer {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   padding-top: 1rem;
   border-top: var(--scl-rule);
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  color: var(--scl-muted);
+  font-size: 0.94rem;
 }
 
 .theme-last-updated {
+  font-size: 0.94rem;
   font-style: normal;
 }
 
-.theme-doc-footer-tags-row b {
-  font-weight: 600;
-}
-
-.theme-doc-footer .tag,
-.theme-doc-footer a[class*="tag_"] {
-  border: var(--scl-rule-strong);
-  border-radius: 3px;
-  background: none;
-  color: var(--scl-muted);
+.theme-doc-footer-tags-row b,
+.theme-last-updated b {
+  font-weight: 560;
 }
 
 /* ===========================================
@@ -419,145 +659,172 @@ li {
 
 .markdown,
 .mdx-page article {
-  --ifm-h1-font-size: clamp(2rem, 3.4vw, 2.6rem);
-  --ifm-h2-font-size: 1.55rem;
-  --ifm-h3-font-size: 1.2rem;
-  --ifm-h4-font-size: 1.05rem;
-  --ifm-heading-line-height: 1.2;
+  --ifm-h1-font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  --ifm-h2-font-size: clamp(1.55rem, 2.2vw, 2rem);
+  --ifm-h3-font-size: 1.28rem;
+  --ifm-h4-font-size: 1.0625rem;
   --ifm-paragraph-margin-bottom: 1.1rem;
+  --ifm-leading: 1.1rem;
 }
 
-.markdown h1,
-.markdown h2,
-.markdown h3,
-.markdown h4,
-.markdown h5,
-.mdx-page article h1,
-.mdx-page article h2,
-.mdx-page article h3,
-.mdx-page article h4,
-.mdx-page article h5 {
-  color: var(--scl-ink);
-  font-weight: 700;
-}
-
-/* Tighter tracking at display sizes stands in for Inter Display's cut. */
 .markdown h1,
 .mdx-page article h1 {
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.028em;
-  line-height: 1.08;
+  margin-bottom: 1.35rem;
+  letter-spacing: -0.026em;
+  line-height: 1.04;
 }
 
 .markdown h2,
 .mdx-page article h2 {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: var(--scl-rule);
-  letter-spacing: -0.018em;
+  margin-top: 3.9rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.1;
 }
 
 .markdown h3,
 .mdx-page article h3 {
-  margin-top: 2.2rem;
-  letter-spacing: -0.01em;
+  margin-top: 2.3rem;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  font-stretch: 108%;
+  letter-spacing: -0.008em;
+  line-height: 1.2;
 }
 
 .markdown h4,
-.mdx-page article h4 {
-  margin-top: 1.6rem;
+.markdown h5,
+.mdx-page article h4,
+.mdx-page article h5 {
+  margin-top: 1.7rem;
+  margin-bottom: 0.4rem;
+  font-weight: 680;
+  font-stretch: 104%;
+  letter-spacing: 0;
+  line-height: 1.3;
 }
 
-.markdown p,
-.markdown li,
-.mdx-page article p,
-.mdx-page article li {
-  color: var(--scl-ink-2);
+/* The opening answer, straight after the H1, a size up. */
+.markdown > header + p,
+.markdown > h1 + p,
+.mdx-page article > header + p {
+  margin-bottom: 1.6rem;
+  color: var(--scl-ink);
+  font-size: 1.19rem;
+  line-height: 1.5;
 }
 
 .markdown li + li,
 .mdx-page article li + li {
-  margin-top: 0.3rem;
+  margin-top: 0.35rem;
 }
 
 .markdown strong,
 .mdx-page article strong {
   color: var(--scl-ink);
-  font-weight: 650;
-}
-
-/* Links: ink text, amber rule under it. Amber text is kept for the subject. */
-.markdown a,
-.mdx-page article a {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: rgba(245, 158, 11, 0.6);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.markdown a:hover,
-.mdx-page article a:hover {
-  color: var(--scl-amber-lit);
-  text-decoration-color: var(--scl-amber);
+  font-weight: 660;
 }
 
 .markdown .hash-link,
 .mdx-page article .hash-link {
-  color: var(--scl-faint);
+  color: var(--scl-ring);
+  font-weight: 500;
   text-decoration: none;
+}
+
+.markdown .hash-link:hover,
+.mdx-page article .hash-link:hover {
+  color: var(--scl-hot);
 }
 
 .markdown :not(pre) > code,
 .mdx-page article :not(pre) > code {
-  padding: 0.1rem 0.35rem;
-  border: var(--scl-rule-strong);
+  padding: 0.16em 0.42em;
+  border: var(--scl-rule);
   border-radius: 4px;
-  background: var(--scl-band);
+  background: var(--scl-deep);
   color: var(--scl-ink);
-  font-size: 0.86em;
+  font-size: max(0.82em, 13px);
   vertical-align: 0.04em;
+  overflow-wrap: anywhere;
 }
 
-.markdown a code,
-.mdx-page article a code {
-  color: inherit;
+/* Short code stays in one piece (src/theme/CodeInline): a row of bits split over
+   two lines cannot be read. */
+.scl-code-short {
+  white-space: nowrap;
 }
 
-/* Code blocks */
+/* Code blocks: recessed */
 .markdown div[class*="codeBlockContainer"],
 .mdx-page article div[class*="codeBlockContainer"] {
-  border: var(--scl-rule-strong);
+  margin-block: 1.35rem;
+  border: var(--scl-rule);
   border-radius: var(--scl-radius);
+  background: var(--scl-deep);
   box-shadow: none;
+}
+
+/* Inside the border, or its square corners cover the border's round ones. */
+.markdown div[class*="codeBlockContent"],
+.markdown div[class*="codeBlockContent"] > pre,
+.mdx-page article div[class*="codeBlockContent"],
+.mdx-page article div[class*="codeBlockContent"] > pre {
+  border-radius: calc(var(--scl-radius) - 1px);
+}
+
+.markdown div[class*="codeBlockTitle"] + div[class*="codeBlockContent"],
+.markdown div[class*="codeBlockTitle"] + div[class*="codeBlockContent"] > pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 .markdown div[class*="codeBlockTitle"],
 .mdx-page article div[class*="codeBlockTitle"] {
+  padding: 0.65rem 1.15rem;
   border-bottom: var(--scl-rule);
   color: var(--scl-muted);
-  font-family: var(--scl-font-mono);
-  font-size: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 460;
 }
 
 .markdown pre,
 .mdx-page article pre {
-  font-size: 0.85rem;
-  line-height: 1.6;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.markdown pre code,
+.mdx-page article pre code {
+  padding: 1.1rem 1.15rem;
+}
+
+.markdown [class*="buttonGroup"] button,
+.mdx-page article [class*="buttonGroup"] button {
+  border: var(--scl-rule);
+  border-radius: 5px;
+  background: var(--scl-panel);
+  color: var(--scl-ink);
+}
+
+.markdown [class*="buttonGroup"] button:hover,
+.mdx-page article [class*="buttonGroup"] button:hover {
+  background: var(--scl-hot);
+  color: var(--scl-on-hot);
 }
 
 .markdown blockquote,
 .mdx-page article blockquote {
-  margin: 1.5rem 0;
-  padding: 0.25rem 0 0.25rem 1.1rem;
-  border-left: 2px solid var(--scl-dim2);
+  margin: 1.6rem 0;
+  padding: 0.2rem 0 0.2rem 1.35rem;
+  border-left: 4px solid var(--scl-line);
   background: none;
-  color: var(--scl-muted);
+  color: var(--scl-ink);
+  font-size: inherit;
 }
 
 .markdown hr,
 .mdx-page article hr {
-  margin: 2.5rem 0;
+  margin: 2.75rem 0;
   border: 0;
   border-top: var(--scl-rule);
 }
@@ -569,127 +836,195 @@ li {
 
 .markdown details,
 .mdx-page article details {
-  margin: 1.25rem 0;
-  padding: 0.75rem 1rem;
-  border: var(--scl-rule-strong);
+  --ifm-alert-background-color: var(--scl-panel);
+  /* Its open and close arrow. */
+  --docusaurus-details-decoration-color: var(--scl-hot);
+  margin: 1.4rem 0;
+  padding: 0.95rem 1.35rem;
+  border: 0;
   border-radius: var(--scl-radius);
-  background: var(--scl-band);
+  background: var(--scl-panel);
   box-shadow: none;
-  --ifm-alert-background-color: var(--scl-band);
-  --ifm-alert-border-color: var(--scl-dim2);
 }
 
 .markdown details > summary,
 .mdx-page article details > summary {
   color: var(--scl-ink);
-  font-weight: 600;
+  font-weight: 620;
+}
+
+.markdown details > summary:hover,
+.mdx-page article details > summary:hover {
+  color: var(--scl-hot-lit);
+}
+
+.markdown details > div > [class*="collapsibleContent"],
+.mdx-page article details > div > [class*="collapsibleContent"] {
+  padding: 0 0 0.35rem;
+  border: 0;
+}
+
+.markdown details [class*="collapsibleContent"] > :first-child {
+  margin-top: 0;
+}
+
+.markdown details [class*="collapsibleContent"] > :last-child {
+  margin-bottom: 0;
 }
 
 .markdown kbd,
 .mdx-page article kbd {
-  padding: 0.05rem 0.35rem;
-  border: var(--scl-rule-strong);
-  border-radius: 3px;
-  background: var(--scl-band);
-  box-shadow: none;
+  padding: 0.12rem 0.42rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--scl-panel);
+  box-shadow: inset 0 -2px 0 #0006;
   color: var(--scl-ink);
   font-family: var(--scl-font-mono);
-  font-size: 0.8em;
-}
-
-/* Tables: hairline rows under a head set like the OG card's eyebrow: amber
-   mono caps on a faint amber wash, closed by an amber rule. The wash also
-   replaces Infima's grey stripe, which it paints on every thead. */
-.markdown table,
-.mdx-page article table {
-  display: table;
-  width: 100%;
-  margin: 1.5rem 0;
-  border-collapse: collapse;
-  border: 0;
-  font-size: 0.9rem;
-}
-
-.markdown table thead,
-.mdx-page article table thead {
-  background: var(--scl-amber-wash);
-}
-
-.markdown table thead tr,
-.mdx-page article table thead tr {
-  border-bottom: 1px solid var(--scl-amber);
-}
-
-.markdown table th,
-.mdx-page article table th {
-  padding: 0.55rem 0.75rem;
-  border: 0;
-  background: none;
-  color: var(--scl-amber);
-  font-family: var(--scl-font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-align: left;
-  text-transform: uppercase;
-  vertical-align: bottom;
-}
-
-.markdown table td,
-.mdx-page article table td {
-  padding: 0.6rem 0.75rem;
-  border: 0;
-  border-bottom: var(--scl-rule);
-  color: var(--scl-ink-2);
-  vertical-align: top;
-}
-
-.markdown table tr,
-.mdx-page article table tr {
-  background: none;
-}
-
-.markdown table tbody tr:nth-child(2n),
-.mdx-page article table tbody tr:nth-child(2n) {
-  background: none;
-}
-
-/* Standalone MDX pages (/about/, /privacy/, /books/, /podcasts/): the prose
-   rules above, in a centred column at the doc measure. */
-.mdx-page main.container {
-  padding-top: 1rem;
-  padding-bottom: 5rem;
-}
-
-.mdx-page article {
-  max-width: 46rem;
-  margin: 0 auto;
+  font-size: 0.82em;
 }
 
 /* ===========================================
-   ADMONITIONS (field notes in the margin, not coloured boxes)
+   STANDALONE PAGES AND NOTES (/about/, /donate/, /privacy/, /books/,
+   /podcasts/, a field note, the tag pages): the landing pages' edges and title,
+   the docs' text column, and the contents strip where the docs have it. On a
+   wide screen a section's heading stands in the left column, where the docs
+   have their sidebar, with its text beside it.
+   =========================================== */
+
+.mdx-page main.container,
+:is(.blog-post-page, .docs-tags-list-page, .docs-tags-doc-list-page) .main-wrapper > .container {
+  max-width: var(--scl-wrap);
+  padding: clamp(0.75rem, 2.8vw, 2.4rem) var(--scl-gutter) 5rem;
+}
+
+:is(.mdx-page, .blog-post-page, .docs-tags-list-page, .docs-tags-doc-list-page) .main-wrapper > .container > .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  margin: 0;
+}
+
+:is(.mdx-page, .blog-post-page, .docs-tags-list-page, .docs-tags-doc-list-page) .main-wrapper > .container > .row > .col {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+:is(.mdx-page, .blog-post-page) article > header h1,
+:is(.docs-tags-list-page, .docs-tags-doc-list-page) h1 {
+  max-width: none;
+  margin-bottom: 1.5rem;
+  font-size: clamp(min(2.25rem, 9vw), 4.4vw, 4rem);
+  letter-spacing: -0.028em;
+  line-height: 1;
+}
+
+:where(.mdx-page article > :is(p, ul, ol, blockquote, h2, h3, h4), .docs-tags-doc-list-page article p) {
+  max-width: var(--scl-measure);
+}
+
+/* The opening answer, as the landing pages set it. */
+.mdx-page article > header + p,
+.blog-post-page article > .markdown > p:first-child {
+  max-width: 40em;
+  color: var(--scl-ink);
+  font-size: 1.19rem;
+  line-height: 1.52;
+}
+
+@media (min-width: 997px) {
+  :is(.mdx-page, .blog-post-page) .main-wrapper > .container > .row:has(> .col--2) {
+    grid-template-columns: minmax(0, 1fr) 15.4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .mdx-page article:has(> h2),
+  .blog-post-page article > .markdown {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 50.2rem);
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  :where(.mdx-page article:has(> h2), .blog-post-page article > .markdown) > * {
+    grid-column: 2;
+  }
+
+  .mdx-page article:has(> h2) > header,
+  .mdx-page article:has(> h2) > header + p,
+  .blog-post-page article > .markdown > p:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Three rows tall, so a long heading does not push the paragraphs apart. */
+  .mdx-page article > h2,
+  .blog-post-page article > .markdown > h2 {
+    grid-row: span 3;
+    grid-column: 1;
+    font-size: 1.45rem;
+    line-height: 1.18;
+  }
+
+  .mdx-page article > :is(h2, h2 + *),
+  .blog-post-page article > .markdown > :is(h2, h2 + *) {
+    margin-top: 3.4rem;
+  }
+
+  /* A note's colophon and its newer and older links, under its text. */
+  .blog-post-page article > :not(header, .markdown),
+  .blog-post-page .pagination-nav {
+    max-width: 50.2rem;
+    margin-left: 17.5rem;
+  }
+}
+
+/* ===========================================
+   ADMONITIONS: a raised panel with the site's mark in front of its title. A
+   ring for a note, a pale solid for a tip, orange for a warning. Danger, where
+   coins can be lost, is a red block.
    =========================================== */
 
 .theme-admonition {
-  --scl-note-rule: var(--scl-dim2);
-  --scl-note-label: var(--scl-muted);
+  --scl-note-mark: inset 0 0 0 3px var(--scl-ring);
+  --scl-note-fill: transparent;
   margin: 1.75rem 0;
-  padding: 0.85rem 1.1rem;
+  padding: 1.2rem 1.45rem 1.25rem;
   border: 0;
-  border-left: 2px solid var(--scl-note-rule);
-  border-radius: 0;
-  background: var(--scl-band);
+  border-radius: var(--scl-radius);
+  background: var(--scl-panel);
   box-shadow: none;
   color: var(--scl-ink-2);
 }
 
 .theme-admonition [class*="admonitionHeading"] {
-  margin-bottom: 0.4rem;
-  color: var(--scl-note-label);
-  font-family: var(--scl-font-mono);
-  font-size: 0.7rem;
+  position: relative;
+  margin-bottom: 0.35rem;
+  padding-left: 1.75rem;
+  color: var(--scl-ink);
+  font-size: 1.14rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  font-stretch: 108%;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.theme-admonition [class*="admonitionHeading"]::before {
+  content: "";
+  position: absolute;
+  top: 0.24em;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--scl-note-fill);
+  box-shadow: var(--scl-note-mark);
+}
+
+/* An untitled notice is headed by its type, which Docusaurus writes lower case. */
+.theme-admonition [class*="admonitionHeading"]::first-letter {
   text-transform: uppercase;
 }
 
@@ -702,19 +1037,38 @@ li {
 }
 
 .theme-admonition-tip {
-  --scl-note-rule: var(--scl-ok);
-  --scl-note-label: var(--scl-ok);
+  --scl-note-mark: none;
+  --scl-note-fill: var(--scl-ink);
 }
 
 .theme-admonition-warning,
 .theme-admonition-caution {
-  --scl-note-rule: var(--scl-amber);
-  --scl-note-label: var(--scl-amber);
+  --scl-note-mark: none;
+  --scl-note-fill: var(--scl-hot);
 }
 
 .theme-admonition-danger {
-  --scl-note-rule: var(--scl-danger);
-  --scl-note-label: var(--scl-danger);
+  --scl-note-mark: none;
+  --scl-note-fill: #fff;
+  --scl-link-rule: #fff;
+  --scl-link-on: #8d1c0b;
+  background: var(--scl-danger);
+  box-shadow:
+    inset 0 2px 0 #ff8a73,
+    inset 0 -3px 0 #8d1c0b;
+  color: #fff;
+}
+
+.theme-admonition-danger :is([class*="admonitionHeading"], strong, a) {
+  color: #fff;
+}
+
+.markdown .theme-admonition-danger a:not([class*="_"]) {
+  color: #fff;
+}
+
+.markdown .theme-admonition-danger a:not([class*="_"]):hover {
+  color: var(--scl-link-on);
 }
 
 /* ===========================================
@@ -722,39 +1076,43 @@ li {
    =========================================== */
 
 .footer {
-  padding: 3rem 1.25rem 2rem;
-  border-top: var(--scl-rule);
-  background: var(--scl-bg);
+  padding: 3.25rem 0 2.25rem;
+  background: var(--scl-deep);
 }
 
 .footer--dark {
-  --ifm-footer-background-color: var(--scl-bg);
+  --ifm-footer-background-color: var(--scl-deep);
+}
+
+.footer .container {
+  max-width: var(--scl-wrap);
+  padding: 0 var(--scl-gutter);
 }
 
 .footer__title {
-  margin-bottom: 0.75rem;
-  color: var(--scl-muted);
-  font-family: var(--scl-font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  color: var(--scl-ink);
+  font-size: 1.0625rem;
+  font-weight: 640;
+  font-stretch: 106%;
 }
 
 .footer__item {
-  padding: 0.15rem 0;
+  padding: 0.22rem 0;
 }
 
 .footer__link-item {
-  color: var(--scl-ink-2);
-  font-size: 0.875rem;
+  color: var(--scl-muted);
+  font-size: 0.97rem;
+  line-height: 1.5;
 }
 
 .footer__link-item:hover {
   color: var(--scl-ink);
   text-decoration: underline;
-  text-decoration-color: var(--scl-amber);
-  text-underline-offset: 3px;
+  text-decoration-color: var(--scl-hot);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 /* External-link arrows Infima adds to footer links. */
@@ -763,28 +1121,28 @@ li {
 }
 
 .footer__bottom {
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.35rem;
   border-top: var(--scl-rule);
+  text-align: left;
 }
 
 .footer__copyright {
-  color: var(--scl-faint);
-  font-family: var(--scl-font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  color: var(--scl-muted);
+  font-size: 0.92rem;
 }
 
 /* Underlined: inside a line of text, colour alone does not mark a link (WCAG 1.4.1). */
 .footer__copyright a {
-  color: var(--scl-muted);
+  color: var(--scl-ink-2);
   text-decoration: underline;
-  text-decoration-color: var(--scl-dim2);
-  text-underline-offset: 3px;
+  text-decoration-color: var(--scl-ring);
+  text-underline-offset: 4px;
 }
 
 .footer__copyright a:hover {
   color: var(--scl-ink);
+  text-decoration-color: var(--scl-hot);
 }
 
 /* ===========================================
@@ -793,15 +1151,14 @@ li {
 
 a[class*="tag_"] {
   display: inline-flex;
-  align-items: center;
   gap: 0.4rem;
-  padding: 0.15rem 0.5rem;
-  border: var(--scl-rule-strong);
-  border-radius: 3px;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border: var(--scl-rule);
+  border-radius: 5px;
   background: none;
-  color: var(--scl-muted);
-  font-family: var(--scl-font-mono);
-  font-size: 0.75rem;
+  color: var(--scl-ink-2);
+  font-size: 0.9rem;
   text-decoration: none;
 }
 
@@ -811,14 +1168,16 @@ a[class*="tag_"]::after {
 }
 
 a[class*="tag_"]:hover {
-  border-color: var(--scl-faint);
-  color: var(--scl-ink);
+  border-color: var(--scl-hot);
+  background: var(--scl-hot);
+  color: var(--scl-on-hot);
   text-decoration: none;
 }
 
 a[class*="tagWithCount"] span {
   position: static;
   padding: 0;
+  border: 0;
   background: none;
-  color: var(--scl-faint);
+  color: inherit;
 }

@@ -3,32 +3,35 @@
 
 Walks docs/**/*.md and *.mdx, parses the frontmatter title, and renders a 1200x630 PNG
 to static/img/og/ following the URL slug structure. Writes a manifest file
-at src/data/ogManifest.json mapping doc URL paths to image paths, each card's
-right band alone to static/img/og/band/ (the landing pages' guide cards).
+at src/data/ogManifest.json mapping doc URL paths to image paths.
 
 Design system
 -------------
-Left column carries the words: brand rule, section breadcrumb, title.
-Right band carries the evidence: either a section photograph, or a field of
-dice whose faces are derived from SHA-256 of the page URL. The roll is
-deterministic, so regenerating produces byte-identical output and git stays
-quiet. The first three hash bytes are printed as a plate mark.
+Left column carries the words: site name, section trail, title. Between it and
+the band runs a strip of steel with eleven places, punched where the SHA-256 of
+the page URL has a 1. Right band carries the evidence: a section photograph, or
+a drawing of what the page explains (og_theme.py). Everything is derived from
+the URL, so regenerating produces byte-identical output and git stays quiet.
 
-Fonts: Inter Display for titles, JetBrains Mono for every utility string.
-Falls back to Noto Sans / Noto Mono when those are not installed.
+The site-wide card is the homepage's steel plate with three words punched.
+
+Fonts: Archivo for the words, Martian Mono for values in the drawings, both cut
+into scripts/assets/fonts/.
 """
 import json
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageStat
+from PIL import Image, ImageDraw, ImageStat
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from og_theme import (  # noqa: E402
-    AMBER, BAND_BG, BAND_X, BAND_W, BG, DISPLAY_BOLD, HAIRLINE, HEIGHT, MONO_BOLD,
-    MONO_MED, MUTED, MUTED_BRIGHT, MOTIF_BY_URL, PAD, PHOTO_TARGET_LUMA, SCALE,
-    TEXT_MAX_W, WHITE, WIDTH, dice_field, draw_motif, entropy_bytes, font, Pen,
+    AMBER, BAND_BG, BAND_X, BAND_W, BG, DISPLAY_BOLD, HEIGHT, MUTED,
+    MUTED_BRIGHT, MOTIF_BY_URL, ON_STEEL, PAD, PHOTO_TARGET_LUMA, SCALE,
+    STEEL_RULE, STEEL_SHADE, STRIP_HOLES, STRIP_W, TEXT_MAX_W, TEXT_SEMI, WHITE,
+    WIDTH, draw_motif, entropy_bytes, font, punch, steel,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,12 +39,9 @@ DOCS = ROOT / "docs"
 NOTES = ROOT / "notes"
 IMG_DIR = ROOT / "static" / "img"
 OG_DIR = IMG_DIR / "og"
-# Each card's right band alone, same file name as the card (.webp).
-BAND_DIR = OG_DIR / "band"
 MANIFEST = ROOT / "src" / "data" / "ogManifest.json"
 BRAND_CARD = IMG_DIR / "social-card.png"
 LOGO_MARK = Path(__file__).resolve().parent / "assets" / "logo-mark.png"
-BRAND_PHOTO = IMG_DIR / "seed" / "dice.webp"
 
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---", re.DOTALL)
 TITLE_RE = re.compile(r'^title:\s*"?(.*?)"?\s*$', re.MULTILINE)
@@ -131,16 +131,16 @@ def url_to_image_name(url: str) -> str:
 
 
 def breadcrumb(url: str) -> str:
-    """Section trail for the eyebrow: /docs/learn/keys/seed/ -> LEARN / KEYS."""
+    """Section trail over the title: /docs/learn/keys/seed/ -> Learn / Keys."""
     if url.startswith("/notes/"):
-        return "FIELD NOTES"
+        return "Field notes"
     parts = [p for p in url.strip("/").split("/") if p][1:]
     if not parts:
-        return "GUIDES"
+        return "Guides"
     trail = [SECTION_LABELS.get(parts[0], parts[0].replace("-", " "))]
     if len(parts) > 2:
         trail.append(parts[1].replace("-", " "))
-    return " / ".join(t.upper() for t in trail)
+    return " / ".join(t[0].upper() + t[1:] for t in trail)
 
 
 def motif_for(url: str) -> str:
@@ -165,33 +165,6 @@ def photo_for(url: str):
         return None
     p = IMG_DIR / rel
     return p if p.exists() else None
-
-
-def _unused_entropy(url: str, n: int) -> bytes:
-    """Deterministic byte stream keyed on the page URL."""
-    out = b""
-    block = url.encode()
-    while len(out) < n:
-        block = hashlib.sha256(block).digest()
-        out += block
-    return out[:n]
-
-
-def tracked_text(draw, xy, text, fnt, fill, tracking=0.0):
-    """Draw text with letter-spacing; Pillow has no native tracking."""
-    x, y = xy
-    step = tracking * SCALE
-    for ch in text:
-        draw.text((x, y), ch, font=fnt, fill=fill)
-        x += draw.textlength(ch, font=fnt) + step
-    return x - step - xy[0]
-
-
-def tracked_width(draw, text, fnt, tracking=0.0):
-    if not text:
-        return 0
-    step = tracking * SCALE
-    return sum(draw.textlength(c, font=fnt) for c in text) + step * (len(text) - 1)
 
 
 def wrap_text(draw, text, fnt, max_width):
@@ -221,7 +194,7 @@ def fit_title(draw, title, max_width, max_height, max_lines=4):
 
 
 def draw_photo_band(img, photo_path, url):
-    """Cover-crop the photo into the band, cooled and darkened, fading in at the left.
+    """Cover-crop the photo into the band, toned down to sit with the drawings.
 
     The crop window is offset deterministically by URL, so the handful of pages
     that share a photograph (the dice, the ThinkPads, the NSD board) are framed
@@ -247,39 +220,11 @@ def draw_photo_band(img, photo_path, url):
     if abs(gain - 1.0) > 0.02:
         crop = crop.point(lambda v: min(255, int(v * gain)))
 
-    # Pull most of the colour out, then push the remaining light amber so the
-    # photo sits in the same temperature as the rest of the set.
-    grey = crop.convert("L")
-    tinted = Image.merge(
-        "RGB",
-        [
-            grey.point(lambda p: min(255, int(p * 1.02 + 6))),
-            grey.point(lambda p: int(p * 0.86)),
-            grey.point(lambda p: int(p * 0.62)),
-        ],
-    )
-    crop = Image.blend(crop, tinted, 0.88)
-    crop = Image.blend(Image.new("RGB", crop.size, BG), crop, 0.62)
-
-    # Vertical scrim: sink the top and bottom edges so the band has no hard seam
-    # against the card and the photo reads as lit from the middle.
-    scrim = Image.new("L", (band_w, band_h), 255)
-    sdraw = ImageDraw.Draw(scrim)
-    top_fade, bot_fade = int(band_h * 0.34), int(band_h * 0.40)
-    for i in range(top_fade):
-        sdraw.line([(0, i), (band_w, i)], fill=int(255 * (i / top_fade) ** 0.85))
-    for i in range(bot_fade):
-        y = band_h - 1 - i
-        sdraw.line([(0, y), (band_w, y)], fill=int(255 * (i / bot_fade) ** 0.85))
-    crop = Image.composite(crop, Image.new("RGB", crop.size, BG), scrim)
-
-    # Horizontal fade so the band dissolves into the page instead of butting against it.
-    fade = 190 * SCALE
-    mask = Image.new("L", (band_w, band_h), 255)
-    mdraw = ImageDraw.Draw(mask)
-    for i in range(fade):
-        mdraw.line([(i, 0), (i, band_h)], fill=int(255 * (i / fade) ** 1.7))
-    img.paste(crop, (BAND_X * SCALE, 0), mask)
+    # Pull half of the colour out, so photographs from many sources read as one
+    # set, and sink the rest a little so the title stays the brightest thing.
+    crop = Image.blend(crop, crop.convert("L").convert("RGB"), 0.5)
+    crop = Image.blend(Image.new("RGB", crop.size, BG), crop, 0.78)
+    img.paste(crop, (BAND_X * SCALE, 0))
 
 
 def render_card(title, url, out_path):
@@ -293,148 +238,110 @@ def render_card(title, url, out_path):
         draw_photo_band(img, photo, url)
     else:
         draw_motif(img, url, motif_for(url))
-    draw.line(
-        [(BAND_X * SCALE, 0), (BAND_X * SCALE, HEIGHT * SCALE)], fill=HAIRLINE, width=SCALE
-    )
+    # The strip: eleven places from the first bits of the page's hash.
+    plate = steel(STRIP_W * SCALE, HEIGHT * SCALE)
+    img.paste(plate, (BAND_X * SCALE, 0))
+    bits = int.from_bytes(entropy_bytes(url, 2), "big") >> (16 - STRIP_HOLES)
+    step = HEIGHT / STRIP_HOLES
+    for i in range(STRIP_HOLES):
+        on = bits >> (STRIP_HOLES - 1 - i) & 1
+        punch(draw, BAND_X + STRIP_W / 2, step * (i + 0.5), 7.5, on)
 
-    # Brand row: amber tally bar + wordmark
-    brand_f = font(MONO_BOLD, 20)
-    by = PAD * SCALE
-    draw.rectangle(
-        [(PAD * SCALE, by), (PAD * SCALE + 4 * SCALE, by + 24 * SCALE)], fill=AMBER
-    )
-    tracked_text(
-        draw, (PAD * SCALE + 18 * SCALE, by + 1 * SCALE),
-        "SELF CUSTODY LABS", brand_f, WHITE, tracking=2.6,
-    )
+    # Site name behind the site's round mark
+    by = PAD
+    draw.ellipse([(PAD * SCALE, (by + 5) * SCALE), ((PAD + 14) * SCALE, (by + 19) * SCALE)],
+                 fill=AMBER)
+    draw.text(((PAD + 26) * SCALE, by * SCALE), "Self Custody Labs",
+              font=font(DISPLAY_BOLD, 21), fill=WHITE)
 
-    # Body: eyebrow and title travel together, optically centred between the
-    # brand row and the footer, so short and four-line titles both sit right.
-    body_top, body_bottom = 154 * SCALE, (HEIGHT - PAD - 88) * SCALE
-    eyebrow_f = font(MONO_BOLD, 18)
-    eyebrow_block = 46 * SCALE
+    # Body: trail and title travel together, optically centred between the name
+    # and the footer, so short and four-line titles both sit right.
+    body_top, body_bottom = 140 * SCALE, (HEIGHT - PAD - 62) * SCALE
+    trail_f = font(TEXT_SEMI, 24)
+    trail_block = 50 * SCALE
     title_f, lines, size = fit_title(
-        draw, title, TEXT_MAX_W * SCALE, body_bottom - body_top - eyebrow_block
+        draw, title, TEXT_MAX_W * SCALE, body_bottom - body_top - trail_block
     )
     line_h = int(size * 1.09) * SCALE
-    block_h = eyebrow_block + len(lines) * line_h
+    block_h = trail_block + len(lines) * line_h
     gy = body_top + (body_bottom - body_top - block_h) // 2
 
-    tracked_text(draw, (PAD * SCALE, gy), breadcrumb(url), eyebrow_f, AMBER, tracking=3.4)
-    ty = gy + eyebrow_block
+    draw.text((PAD * SCALE, gy), breadcrumb(url), font=trail_f, fill=AMBER)
+    ty = gy + trail_block
     for i, line in enumerate(lines):
         draw.text((PAD * SCALE, ty + i * line_h), line, font=title_f, fill=WHITE)
 
-    # Footer: hairline, domain, and the plate mark for this page's roll. The
-    # plate stays in the left column so a photo band never swallows it.
-    fy = (HEIGHT - PAD - 26) * SCALE
-    draw.line(
-        [(PAD * SCALE, fy - 26 * SCALE), (PAD * SCALE + 56 * SCALE, fy - 26 * SCALE)],
-        fill=AMBER, width=2 * SCALE,
-    )
-    foot_f = font(MONO_MED, 19)
-    tracked_text(draw, (PAD * SCALE, fy), "selfcustodylabs.com", foot_f, MUTED_BRIGHT, tracking=0.8)
-
-    plate_f = font(MONO_MED, 16)
-    plate = entropy_bytes(url, 3).hex()
-    pw = tracked_width(draw, plate, plate_f, tracking=2.2)
-    tracked_text(
-        draw, ((BAND_X - 56) * SCALE - pw, (HEIGHT - PAD - 22) * SCALE),
-        plate, plate_f, MUTED, tracking=2.2,
-    )
+    draw.text((PAD * SCALE, (HEIGHT - PAD - 24) * SCALE), "selfcustodylabs.com",
+              font=font(TEXT_SEMI, 22), fill=MUTED)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    img.resize((WIDTH, HEIGHT), Image.LANCZOS).save(out_path, "PNG", optimize=True)
-
-    # The band on its own, right of the hairline, for the guide cards and rows
-    # on /, /learn/ and /guides/: the page lists show the same evidence the
-    # share card does.
-    band = img.crop(((BAND_X + 1) * SCALE, 0, WIDTH * SCALE, HEIGHT * SCALE))
-    BAND_DIR.mkdir(parents=True, exist_ok=True)
-    band.resize((BAND_W - 1, HEIGHT), Image.LANCZOS).save(
-        BAND_DIR / out_path.with_suffix(".webp").name, "WEBP", quality=80, method=6
-    )
+    card = img.resize((WIDTH, HEIGHT), Image.LANCZOS)
+    if photo:
+        # 256 dithered colours keep a photo card well under the 300 KB that some
+        # chat apps stop previewing at.
+        card = card.quantize(256, method=Image.Quantize.MEDIANCUT,
+                             dither=Image.Dither.FLOYDSTEINBERG)
+    card.save(out_path, "PNG", optimize=True)
 
 
-def brand_photo(w, h, blur):
-    """The dice photograph as the brand card uses it: cover-cropped to w x h,
-    exposure-normalised, toned to the set's temperature, thrown out of focus
-    and sunk towards the background."""
-    src = Image.open(BRAND_PHOTO).convert("RGB")
-    k = max(w / src.width, h / src.height)
-    src = src.resize((max(w, int(src.width * k)), max(h, int(src.height * k))), Image.LANCZOS)
-    photo = src.crop(((src.width - w) // 2, (src.height - h) // 2,
-                      (src.width - w) // 2 + w, (src.height - h) // 2 + h))
-
-    mean = ImageStat.Stat(photo.convert("L")).mean[0]
-    gain = min(2.8, max(0.70, PHOTO_TARGET_LUMA / max(mean, 1.0)))
-    photo = photo.point(lambda v: min(255, int(v * gain)))
-    grey = photo.convert("L")
-    photo = Image.blend(photo, Image.merge("RGB", [
-        grey.point(lambda p: min(255, int(p * 1.02 + 6))),
-        grey.point(lambda p: int(p * 0.86)),
-        grey.point(lambda p: int(p * 0.62))]), 0.90)
-
-    # Out of focus: the dice stay recognisable while whatever sits on top of
-    # them is the only sharp thing.
-    photo = photo.filter(ImageFilter.GaussianBlur(blur))
-    return Image.blend(Image.new("RGB", photo.size, BG), photo, 0.42)
+# The words the homepage's plate opens with, by their places in the BIP39 list
+# (EXAMPLE in src/components/landing/SeedPlate.jsx).
+BRAND_WORDS = (("REWARD", 0b10111000101), ("SYMPTOM", 0b11011100100), ("RUDE", 0b10111100111))
 
 
 def render_brand_card(out_path):
-    """The site-wide card: the logo over the dice, for every non-doc route.
-
-    This one deliberately breaks the left-words/right-evidence split the doc
-    cards use. It is the cover of the set, not a member of it, so the mark leads
-    and the dice run full bleed behind it: rolling your own entropy is the thing
-    the whole site is about.
-    """
-    w, h = WIDTH * SCALE, HEIGHT * SCALE
-    photo = brand_photo(w, h, 5 * SCALE)
-
-    # Vignette, weighted to the centre where the type sits.
-    vig = Image.new("L", photo.size, 0)
-    ImageDraw.Draw(vig).ellipse(
-        [(w // 2 - 700 * SCALE, h // 2 - 430 * SCALE),
-         (w // 2 + 700 * SCALE, h // 2 + 430 * SCALE)], fill=205)
-    vig = vig.filter(ImageFilter.GaussianBlur(130 * SCALE))
-    img = Image.composite(photo, Image.new("RGB", photo.size, BG), vig)
-
+    """The site-wide card, for every route without its own: the homepage's words
+    on the left and its steel plate, three words punched, on the right."""
+    img = Image.new("RGB", (WIDTH * SCALE, HEIGHT * SCALE), BG)
     draw = ImageDraw.Draw(img)
-    pen = Pen(draw)
 
-    # Amber halo so the mark separates from whatever pip falls behind it.
-    halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(halo).ellipse(
-        [((WIDTH // 2 - 168) * SCALE, 22 * SCALE), ((WIDTH // 2 + 168) * SCALE, 358 * SCALE)],
-        fill=(245, 158, 11, 46))
-    img.paste(Image.alpha_composite(img.convert("RGBA"), halo.filter(
-        ImageFilter.GaussianBlur(70 * SCALE))).convert("RGB"), (0, 0))
-    draw = ImageDraw.Draw(img)
-    pen = Pen(draw)
-
-    mark_px = 180
+    mark_px = 92
     mark = Image.open(LOGO_MARK).convert("RGBA").resize(
         (mark_px * SCALE, mark_px * SCALE), Image.LANCZOS)
-    img.paste(mark, ((WIDTH // 2 - mark_px // 2) * SCALE, 68 * SCALE), mark)
+    img.paste(mark, (PAD * SCALE, 64 * SCALE), mark)
+    draw.text(((PAD + mark_px + 20) * SCALE, (64 + mark_px // 2) * SCALE), "Self Custody Labs",
+              font=font(DISPLAY_BOLD, 27), fill=WHITE, anchor="lm")
 
-    pen.text(WIDTH // 2, 282, "SELF CUSTODY LABS", font(MONO_BOLD, 23), WHITE,
-             tracking=5.2, anchor="ma")
-    draw.text((WIDTH // 2 * SCALE, 340 * SCALE), "Hold your own Bitcoin keys.",
-              font=font(DISPLAY_BOLD, 60), fill=WHITE, anchor="ma")
-    pen.line([(WIDTH // 2 - 34, 434), (WIDTH // 2 + 34, 434)], AMBER, 2)
-    pen.text(WIDTH // 2, 458, "Dice-rolled seeds, air-gapped signing, your own node.",
-             font(MONO_MED, 17), MUTED_BRIGHT, tracking=0.6, anchor="ma")
-    pen.text(WIDTH // 2, 538, "selfcustodylabs.com", font(MONO_BOLD, 19), AMBER,
-             tracking=2.4, anchor="ma")
+    title_f = font(DISPLAY_BOLD, 64)
+    for i, line in enumerate(("Hold your own", "Bitcoin keys.")):
+        draw.text((PAD * SCALE, (246 + i * 68) * SCALE), line, font=title_f, fill=WHITE)
+    text_f = font(TEXT_SEMI, 25)
+    for i, line in enumerate(("Dice-rolled seeds, air-gapped signing,", "your own node.")):
+        draw.text((PAD * SCALE, (412 + i * 34) * SCALE), line, font=text_f, fill=MUTED_BRIGHT)
+    draw.text((PAD * SCALE, (HEIGHT - PAD - 24) * SCALE), "selfcustodylabs.com",
+              font=font(TEXT_SEMI, 22), fill=AMBER)
+
+    # The plate, running off the right edge as if it lies half in frame.
+    px, py, pw, ph = 598, 64, WIDTH - 598 + 20, HEIGHT - 128
+    mask = Image.new("L", (pw * SCALE, ph * SCALE), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [(0, 0), (pw * SCALE, ph * SCALE)], radius=12 * SCALE, fill=255)
+    base = Image.new("RGB", mask.size, STEEL_SHADE)
+    img.paste(base, (px * SCALE, (py + 4) * SCALE), mask)
+    img.paste(steel(pw * SCALE, ph * SCALE), (px * SCALE, py * SCALE), mask)
+
+    num_f, word_f = font(TEXT_SEMI, 21), font(DISPLAY_BOLD, 25)
+    rows, pad = 8, 22
+    row_h = (ph - 2 * pad) / rows
+    for r in range(rows):
+        cy = py + pad + row_h * (r + 0.5)
+        if r:
+            y = (cy - row_h / 2) * SCALE
+            draw.line([((px + 22) * SCALE, y), (WIDTH * SCALE, y)], fill=STEEL_RULE, width=SCALE)
+        draw.text(((px + 36) * SCALE, cy * SCALE), str(r + 1), font=num_f, fill=ON_STEEL, anchor="mm")
+        word, value = BRAND_WORDS[r] if r < len(BRAND_WORDS) else (None, 0)
+        for c in range(11):
+            cx = px + 74 + c * 27 + (c // 4) * 11
+            punch(draw, cx, cy, 11, value >> (10 - c) & 1)
+        if word:
+            draw.text(((px + 392) * SCALE, cy * SCALE), word, font=word_f, fill=ON_STEEL, anchor="lm")
 
     img.resize((WIDTH, HEIGHT), Image.LANCZOS).save(out_path, "PNG", optimize=True)
 
 
 def main():
     OG_DIR.mkdir(parents=True, exist_ok=True)
-    manifest = {}
-    count = 0
+    manifest, cards = {}, []
     # .mdx too: four docs are MDX, and until Oct 2026 this loop missed them,
     # so they silently shipped the generic social card.
     for md in sorted([*DOCS.rglob("*.md"), *DOCS.rglob("*.mdx")]):
@@ -444,9 +351,8 @@ def main():
             continue
         url = doc_path_to_url(md)
         image_name = url_to_image_name(url)
-        render_card(title, url, OG_DIR / image_name)
+        cards.append((title, url, OG_DIR / image_name))
         manifest[url] = f"/img/og/{image_name}"
-        count += 1
     # Field notes: the blog plugin routes notes/<name>.md to /notes/<name>/
     # (no date in the file name, no slug), so the URL comes from the path here too.
     for md in sorted(NOTES.glob("*.md")):
@@ -455,13 +361,15 @@ def main():
             continue
         url = f"/notes/{md.stem}/"
         image_name = url_to_image_name(url)
-        render_card(title, url, OG_DIR / image_name)
+        cards.append((title, url, OG_DIR / image_name))
         manifest[url] = f"/img/og/{image_name}"
-        count += 1
+    with ProcessPoolExecutor() as pool:
+        for job in [pool.submit(render_card, *card) for card in cards]:
+            job.result()
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     render_brand_card(BRAND_CARD)
-    print(f"Generated {count} OG images and bands + social-card.png, "
+    print(f"Generated {len(cards)} OG images + social-card.png, "
           f"manifest at {MANIFEST.relative_to(ROOT)}")
 
 

@@ -12,10 +12,10 @@
  * the description of every other doc.
  *
  * Shape:
- *   docs:     { [permalink]: { title, name, lead, brief, eyebrow, plate, band, label,
+ *   docs:     { [permalink]: { title, name, lead, brief, eyebrow, plate, label,
  *               description, sidebar, order, guide, steps, command, updated } }
  *   sidebars: { [sidebarId]: [{ label, link, items: [permalink] }] }
- *   notes:    [{ permalink, title, description, date, plate, band }], newest first
+ *   notes:    [{ permalink, title, description, date, plate }], newest first
  *             (field notes, from the blog plugin, for the homepage)
  *
  * What the lists show is read from the page, like plugins/structured-data, so
@@ -25,9 +25,8 @@
  *   lead     the first sentence of the opening answer (CLAUDE.md rule 7)
  *   brief    the lead cut at its first colon or semicolon when it runs long, for
  *            cards
- *   eyebrow, plate, band  as on the page's OG card: the section trail, the
- *            SHA-256 plate mark, and the card's right band from
- *            static/img/og/band/ (scripts/generate-og-images.py)
+ *   eyebrow, plate  as on the page's OG card (scripts/generate-og-images.py):
+ *            the section trail and the SHA-256 plate mark
  *   steps    the names of the page's `## Step N: ...` headings (the same steps
  *            plugins/structured-data turns into HowTo), or null
  *   command  the page's first one-line shell block (```bash, ```sh), or null:
@@ -112,13 +111,6 @@ function briefOf(lead) {
   return cut >= 30 ? `${lead.slice(0, cut)}.` : lead;
 }
 
-/** The card's band image, from the OG manifest. Throws: a listed page must have a card. */
-function bandOf(manifest, url) {
-  const card = manifest[url];
-  if (!card) throw new Error(`[site-index] no OG card for ${url}; run scripts/generate-og-images.py`);
-  return card.replace(/^\/img\/og\//, "/img/og/band/").replace(/\.png$/, ".webp");
-}
-
 /**
  * Top-level groups of one resolved sidebar. A category becomes a group of its
  * link doc's children; a nested category contributes only its link doc (its
@@ -193,8 +185,6 @@ export default function siteIndexPlugin(context) {
       const order = sidebarOrder(sidebars);
       const permalinkById = new Map(all.map((doc) => [doc.id, withSlash(doc.permalink)]));
 
-      const manifest = JSON.parse(readFileSync(join(context.siteDir, "src/data/ogManifest.json"), "utf8"));
-
       const docs = {};
       for (const doc of all) {
         const url = withSlash(doc.permalink);
@@ -209,7 +199,6 @@ export default function siteIndexPlugin(context) {
           brief: briefOf(lead) ?? doc.description ?? "",
           eyebrow: eyebrowOf(url),
           plate: plateOf(url),
-          band: bandOf(manifest, url),
           label: doc.frontMatter?.sidebar_label ?? null,
           description: doc.description ?? "",
           sidebar: doc.sidebar ?? null,
@@ -235,7 +224,6 @@ export default function siteIndexPlugin(context) {
             description: metadata.description ?? "",
             date: new Date(metadata.date).toISOString().slice(0, 10),
             plate: plateOf(url),
-            band: bandOf(manifest, url),
           };
         });
 
