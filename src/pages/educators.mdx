@@ -1,0 +1,59 @@
+---
+title: Bitcoin Self-Custody Educators
+description: Four educators we point people to for Bitcoin self custody, with what each one is best for, where to start, how they earn money and where we differ.
+keywords: [bitcoin educators, bitcoin self custody educators, learn bitcoin self custody, arman the parman, sovereign sessions, ben perrin, the bitcoin way, jeff booth]
+hide_table_of_contents: true
+---
+
+import Shelf from "@site/src/components/landing/Shelf";
+
+export const educators = [
+  {
+    title: "Arman the Parman",
+    image: "/img/educators/arman-the-parman.webp",
+    href: "https://armantheparman.com/",
+    description:
+      "Written guides that ask you to trust as little as possible. The [ZeroTrust system](https://armantheparman.com/zerotrust/) goes through custody in eight levels, from coins on an exchange to multisig, coinjoin and inheritance planning. Parman also makes Parmanode, the node software in our [Parmanode guide](/docs/bitcoin-node/parmanode-setup/).",
+    facts: [
+      ["Earns from", "one-to-one mentorship, ready-made nodes and air-gapped computers. The guides are free."],
+    ],
+  },
+  {
+    title: "Sovereign Sessions",
+    image: "/img/educators/sovereign-sessions.webp",
+    href: "https://www.youtube.com/@SovereignSessions",
+    description:
+      "Video tutorials for beginners from Ben Perrin, who also makes BTC Sessions, if you would rather watch a wallet being set up than read about it. A good first video is [making a seed with dice on a SeedSigner](https://www.youtube.com/watch?v=oMDPMZL5xLw). The channel also covers privacy and AI.",
+    facts: [
+      ["Earns from", "sponsors, paid coaching and affiliate links, including links for the Trezor, BitBox and Jade wallets it reviews. Keep that in mind when you watch the reviews."],
+    ],
+  },
+  {
+    title: "The Bitcoin Way",
+    image: "/img/educators/the-bitcoin-way.webp",
+    href: "https://www.thebitcoinway.com",
+    description:
+      "A company whose staff help you set up a hardware wallet, a node and backups, for a fee. Its [podcast](https://podcasts.apple.com/us/podcast/the-bitcoin-way-podcast/id1736983610) is free: in the Ask the Tech Team episodes the staff answer custody questions, such as whether one hardware wallet is enough.",
+    facts: [
+      ["Earns from", "setup packages, cybersecurity services and help with residency in Panama."],
+      ["Before you hire anyone", "the company says it [never asks for your seed phrase or holds your keys](https://www.thebitcoinway.com/resources/faqs). Hold every helper to that."],
+    ],
+  },
+  {
+    title: "Jeff Booth",
+    image: "/img/educators/jeff-booth.webp",
+    href: "https://www.jeffbooth.ca/",
+    description:
+      "The author of The Price of Tomorrow, which is on our [book list](/books/). Good on why self custody matters, not on how to do it: in interviews Booth tells people to hold their own bitcoin and run a node.",
+    facts: [
+      ["Earns from", "Ego Death Capital, a fund that invests in bitcoin companies. Booth is also on the boards of [Fedi, Breez and Core Scientific](https://conference-2026.b.tc/speaker/jeff-booth---ego-death-capital)."],
+      ["Where we differ", "Fedi's wallet is shared custody, not self custody: a group of guardians holds the coins."],
+    ],
+  },
+];
+
+# Bitcoin self-custody educators
+
+Four educators to learn from beyond this site. Each name links to their own site or channel. Nobody paid to be listed, none of the links are affiliate links, and we do not recommend everything they sell or promote.
+
+<Shelf items={educators} width={320} height={320} />

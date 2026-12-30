@@ -4171,6 +4171,22 @@
         "https://selfcustodylabs.com/#organization"
       ]
     },
+    "/educators/": {
+      "title": "Bitcoin Self-Custody Educators | Self Custody Labs",
+      "description": "Four educators we point people to for Bitcoin self custody, with what each one is best for, where to start, how they earn money and where we differ.",
+      "canonical": "https://selfcustodylabs.com/educators/",
+      "robots": [
+        "max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "ogImage": "https://selfcustodylabs.com/img/social-card.png",
+      "jsonLd": [
+        "Organization+EducationalOrganization",
+        "WebSite"
+      ],
+      "organizationIds": [
+        "https://selfcustodylabs.com/#organization"
+      ]
+    },
     "/guides/": {
       "title": "Bitcoin Self-Custody Guides: Setup, Security & Privacy | Self Custody Labs",
       "description": "Step-by-step Bitcoin guides: hardware wallet setup, seed generation, multisig configuration, node setup, privacy tools, and security best practices.",
@@ -4283,22 +4299,6 @@
       "ogImage": "https://selfcustodylabs.com/img/og/notes-site-rebuild-2026.png",
       "jsonLd": [
         "BlogPosting",
-        "Organization+EducationalOrganization",
-        "WebSite"
-      ],
-      "organizationIds": [
-        "https://selfcustodylabs.com/#organization"
-      ]
-    },
-    "/podcasts/": {
-      "title": "Bitcoin Podcasts | Self Custody Labs",
-      "description": "Must-listen podcasts about Bitcoin and the disgrace of fiat money.",
-      "canonical": "https://selfcustodylabs.com/podcasts/",
-      "robots": [
-        "max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-      ],
-      "ogImage": "https://selfcustodylabs.com/img/social-card.png",
-      "jsonLd": [
         "Organization+EducationalOrganization",
         "WebSite"
       ],
@@ -4594,7 +4594,8 @@
     "/docs/seed/requirements/": "/docs/learn/keys/random/",
     "/docs/utxo-management/": "/docs/learn/privacy/utxo-management/",
     "/docs/utxo-management/coin-control/": "/docs/learn/privacy/utxo-management/",
-    "/docs/utxo-management/consolidation/": "/docs/learn/privacy/utxo-management/"
+    "/docs/utxo-management/consolidation/": "/docs/learn/privacy/utxo-management/",
+    "/podcasts/": "/educators/"
   },
   "sitemap": [
     "https://selfcustodylabs.com/",
@@ -4702,6 +4703,7 @@
     "https://selfcustodylabs.com/docs/wallet-setup/hardware-wallet/jade-plus/",
     "https://selfcustodylabs.com/docs/wallet-setup/hardware-wallet/trezor-safe-5/",
     "https://selfcustodylabs.com/donate/",
+    "https://selfcustodylabs.com/educators/",
     "https://selfcustodylabs.com/guides/",
     "https://selfcustodylabs.com/learn/",
     "https://selfcustodylabs.com/notes/",
@@ -4709,7 +4711,6 @@
     "https://selfcustodylabs.com/notes/coldcard-no-longer-recommended/",
     "https://selfcustodylabs.com/notes/correction-device-dice-entry/",
     "https://selfcustodylabs.com/notes/site-rebuild-2026/",
-    "https://selfcustodylabs.com/podcasts/",
     "https://selfcustodylabs.com/privacy/",
     "https://selfcustodylabs.com/worksheets/",
     "https://selfcustodylabs.com/worksheets/backup-check/",

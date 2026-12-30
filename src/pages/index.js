@@ -129,9 +129,9 @@ export default function Home() {
             "No sponsors",
             <>
               Source public on{" "}
-              <a href="https://github.com/selfcustodylabs/website" className="scl-link">
+              <Link to="https://github.com/selfcustodylabs/website" className="scl-link">
                 GitHub
-              </a>
+              </Link>
             </>,
             updated ? `Last change ${updated}` : "Corrected in public",
           ]}
@@ -213,9 +213,9 @@ export default function Home() {
           <p className={styles.closing}>
             Self Custody Labs is published under a pseudonym, with the full source and history of every
             page{" "}
-            <a href="https://github.com/selfcustodylabs/website" className="scl-link">
+            <Link to="https://github.com/selfcustodylabs/website" className="scl-link">
               on GitHub
-            </a>
+            </Link>
             . Mistakes get corrected in public:{" "}
             <Link to="/about/" className="scl-link">
               how to reach us and check who we are

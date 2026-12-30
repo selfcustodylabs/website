@@ -364,6 +364,14 @@ export const redirects = [
     from: "/docs/category/keys-and-seeds",
     to: "/docs/learn/keys",
   },
+  // =============================================
+  // STANDALONE PAGES
+  // =============================================
+  // Replaced on 30 Dec 2026: the four podcasts were about money, not custody.
+  {
+    from: "/podcasts",
+    to: "/educators",
+  },
 ];
 
 /**

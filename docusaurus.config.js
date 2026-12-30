@@ -371,7 +371,7 @@ const config = {
             position: 'left',
             items: [
               { to: '/books/', label: 'Books' },
-              { to: '/podcasts/', label: 'Podcasts' },
+              { to: '/educators/', label: 'Educators' },
               { type: 'html', value: '<hr class="scl-menu-sep" />' },
               { href: 'https://mempool.space/', label: 'Mempool' },
               { href: 'https://timechainstats.com/', label: 'TimechainStats' },
@@ -461,8 +461,8 @@ const config = {
                 to: '/books/',
               },
               {
-                label: 'Podcasts',
-                to: '/podcasts/',
+                label: 'Educators',
+                to: '/educators/',
               },
               {
                 label: 'BIP39 Word List',
@@ -503,10 +503,10 @@ const config = {
         copyright:
           `© ${new Date().getFullYear()} Self Custody Labs · ` +
           (COMMIT
-            ? `build <a href="https://github.com/selfcustodylabs/website/commit/${COMMIT}">${COMMIT}</a>, ${BUILD_DATE} · `
+            ? `build <a href="https://github.com/selfcustodylabs/website/commit/${COMMIT}" target="_blank" rel="noopener noreferrer">${COMMIT}</a>, ${BUILD_DATE} · `
             : "") +
-          'Nostr <a href="https://primal.net/p/nprofile1qqspxh8lqez8f9kt2cv7626rfax0phl8lu8tgt0jjjkwa6n8lhmt9qgxf4ey5">selfcustodylabs@selfcustodylabs.com</a> · ' +
-          '<a href="https://keybase.io/selfcustodylabs">Keybase</a>',
+          'Nostr <a href="https://primal.net/p/nprofile1qqspxh8lqez8f9kt2cv7626rfax0phl8lu8tgt0jjjkwa6n8lhmt9qgxf4ey5" target="_blank" rel="noopener noreferrer">selfcustodylabs@selfcustodylabs.com</a> · ' +
+          '<a href="https://keybase.io/selfcustodylabs" target="_blank" rel="noopener noreferrer">Keybase</a>',
       },
       
       // ===========================================

@@ -50,6 +50,11 @@
   line-height: 1.55;
 }
 
+.shelf .fact {
+  margin: 0.6rem 0 0;
+  line-height: 1.55;
+}
+
 .shelf .host {
   margin: 0.55rem 0 0;
   color: var(--scl-muted);
