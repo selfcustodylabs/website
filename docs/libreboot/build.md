@@ -53,10 +53,10 @@ On any other distribution, replace `debian` with the name of its list. As of 26 
 
 `ls config/dependencies` shows the lists in your copy of lbmk, so check there if yours is not in the table. It also shows a `ubuntu2404` list; use `ubuntu` instead, on 24.04 too. As of December 2026 the `ubuntu2404` list leaves out three libraries flashprog needs (`libftdi1-dev`, `libgpiod-dev` and `libjaylink-dev`), and [building flashprog](/docs/libreboot/build-flashprog/) then stops with `The following features require libftdi1`. The `ubuntu` and `mint` lists are links to the `debian` list, which has them.
 
-On Debian, Ubuntu and Linux Mint, install one more package. The list includes `gcc-arm-none-eabi`, the ARM compiler for the Pico firmware, but as of December 2026 it leaves out the C library that compiler recommends, and lbmk tells apt to skip recommended packages:
+On Debian, Ubuntu and Linux Mint, install one more package. The list includes `gcc-arm-none-eabi`, the ARM compiler for the Pico firmware, but as of December 2026 it leaves out the C and C++ libraries that firmware needs. Without the C++ one, [building serprog](/docs/libreboot/raspberry-pico/build-serprog/) stops with `fatal error: cstdlib: No such file or directory`. This package installs both:
 
 ```bash
-sudo apt install --no-install-recommends libnewlib-arm-none-eabi
+sudo apt install --no-install-recommends libstdc++-arm-none-eabi-newlib
 ```
 
 If you ran `./mk dependencies` for an older release on this computer, two cross compilers it installed conflict with the `gcc-multilib` package the list now includes. A ThinkPad build uses neither, so remove them and run `./mk dependencies` again:
