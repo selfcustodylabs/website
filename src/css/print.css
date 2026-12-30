@@ -96,12 +96,14 @@
     break-after: avoid;
   }
 
-  /* The groove under a link is a background, which paper drops. */
+  /* The groove under a link is a background, which paper drops. No fade, or a
+     page printed at once could catch the words halfway from pale to black. */
   .scl-link,
   .markdown a:not([class*="_"]),
   .mdx-page article a:not([class*="_"]) {
     background: none !important;
     text-decoration: underline !important;
+    transition: none !important;
   }
 
   .markdown a[href^="http"]::after {

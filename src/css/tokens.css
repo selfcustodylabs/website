@@ -79,7 +79,7 @@
   --scl-on-hot: #1b0d00;
   --scl-ring: #7d868b;
   --scl-focus: #7c9bff;
-  --scl-danger: #cc3118;
+  --scl-danger: #8a2616; /* rust: white text on it is 8.9:1 */
 
   /* Steel */
   --scl-steel:

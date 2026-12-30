@@ -1026,7 +1026,7 @@ li {
 /* ===========================================
    ADMONITIONS: a raised panel with the site's mark in front of its title. A
    ring for a note, a pale solid for a tip, orange for a warning. Danger, where
-   coins can be lost, is a red block.
+   coins can be lost, is a rust red block.
    =========================================== */
 
 .theme-admonition {
@@ -1098,8 +1098,8 @@ li {
   --scl-link-on: #fff;
   background: var(--scl-danger);
   box-shadow:
-    inset 0 2px 0 #ff8a73,
-    inset 0 -3px 0 #8d1c0b;
+    inset 0 2px 0 #bd4f3a,
+    inset 0 -3px 0 #5a170c;
   color: #fff;
 }
 
