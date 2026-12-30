@@ -72,11 +72,8 @@
 }
 
 .bulletin a {
-  --scl-link-rule: #fff;
-  --scl-link-on: #8d1c0b;
-}
-
-.bulletin a:not(:hover) {
+  --scl-link-rule: #ffffffb3;
+  --scl-link-fill: #fff;
   color: #fff;
 }
 

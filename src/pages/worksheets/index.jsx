@@ -47,7 +47,7 @@ export default function WorksheetsIndex() {
           </p>
         </PageHead>
         <div className="scl-wide">
-          <table role="table" className={`scl-table ${styles.sheets}`}>
+          <table role="table" className={`scl-table scl-table--links ${styles.sheets}`}>
             <thead role="rowgroup">
               <tr role="row">
                 {["Worksheet", "What it is for", "Download"].map((h) => (
@@ -60,7 +60,7 @@ export default function WorksheetsIndex() {
             <tbody role="rowgroup">
               {worksheets.map((w) => (
                 <tr key={w.slug} role="row">
-                  <th role="rowheader" scope="row">
+                  <th role="rowheader" scope="row" className="scl-rowname">
                     <Link to={`/worksheets/${w.slug}/`} className="scl-link">
                       {w.heading}
                     </Link>

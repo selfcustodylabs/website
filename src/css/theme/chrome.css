@@ -58,9 +58,11 @@ li {
 }
 
 /* ===========================================
-   LINKS: a groove under the words that fills with orange when you reach it.
+   LINKS: a grey groove under the words that fills with orange, from the left,
+   when you reach it. The words and their background stay as they are.
    For links inside running text and tables. Lists of links (sidebar, contents,
-   navbar) are plain: there the position already says they are links.
+   navbar) are plain: there the position already says they are links. So are
+   links that name a table row (.scl-table--links in tables.css).
    =========================================== */
 
 .scl-link,
@@ -70,13 +72,13 @@ li {
   margin-inline: -0.1em;
   padding: 0.06em 0.1em 0.1em;
   border-radius: 2px;
-  background: linear-gradient(var(--scl-link-rule), var(--scl-link-rule)) 0 100% / 100% 2px no-repeat;
+  background:
+    linear-gradient(var(--scl-link-fill), var(--scl-link-fill)) 0 100% / 0 2px no-repeat,
+    linear-gradient(var(--scl-link-rule), var(--scl-link-rule)) 0 100% / 100% 2px no-repeat;
   color: var(--scl-ink);
   font-weight: 560;
   text-decoration: none;
-  transition:
-    background-size 0.18s,
-    color 0.12s;
+  transition: background-size 0.2s;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -85,8 +87,9 @@ li {
 .markdown a:not(.hash-link, .pagination-nav__link, [class*="_"]):hover,
 .mdx-page article a:not(.hash-link, [class*="_"]):hover,
 .theme-announcement-bar a:hover {
-  background-size: 100% 100%;
-  color: var(--scl-link-on);
+  background-size:
+    100% 2px,
+    100% 2px;
   text-decoration: none;
 }
 
@@ -113,9 +116,9 @@ li {
 /* Windows high contrast drops backgrounds, and with them the groove. */
 @media (forced-colors: active) {
   .scl-link,
-  .markdown a,
-  .mdx-page article a {
-    text-decoration: underline;
+  .markdown a:not([class*="_"]),
+  .mdx-page article a:not([class*="_"]) {
+    text-decoration: underline !important;
   }
 }
 
@@ -224,8 +227,14 @@ li {
   border-top: var(--scl-rule);
 }
 
-.dropdown__link:hover,
-.dropdown__link--active {
+.dropdown__link:hover {
+  background: var(--scl-line);
+  color: var(--scl-ink);
+}
+
+/* The page you are on. */
+.dropdown__link--active,
+.dropdown__link--active:hover {
   background: var(--scl-hot);
   color: var(--scl-on-hot);
 }
@@ -274,8 +283,8 @@ li {
 
 /* .theme-announcement-bar is the stable class; inner class names are hashed. */
 .theme-announcement-bar {
-  --scl-link-rule: var(--scl-on-hot);
-  --scl-link-on: #fff;
+  --scl-link-rule: #1b0d0099;
+  --scl-link-fill: var(--scl-on-hot);
   border: 0;
   background: var(--scl-hot) !important;
   color: var(--scl-on-hot) !important;
@@ -1050,8 +1059,8 @@ li {
 .theme-admonition-danger {
   --scl-note-mark: none;
   --scl-note-fill: #fff;
-  --scl-link-rule: #fff;
-  --scl-link-on: #8d1c0b;
+  --scl-link-rule: #ffffffb3;
+  --scl-link-fill: #fff;
   background: var(--scl-danger);
   box-shadow:
     inset 0 2px 0 #ff8a73,
@@ -1065,10 +1074,6 @@ li {
 
 .markdown .theme-admonition-danger a:not([class*="_"]) {
   color: #fff;
-}
-
-.markdown .theme-admonition-danger a:not([class*="_"]):hover {
-  color: var(--scl-link-on);
 }
 
 /* ===========================================
@@ -1169,8 +1174,7 @@ a[class*="tag_"]::after {
 
 a[class*="tag_"]:hover {
   border-color: var(--scl-hot);
-  background: var(--scl-hot);
-  color: var(--scl-on-hot);
+  color: var(--scl-ink);
   text-decoration: none;
 }
 

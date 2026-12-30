@@ -69,6 +69,7 @@
 /* A tablet: the facts go under the guide's name and text, as on a phone. */
 @media (max-width: 996px) {
   .group {
+    --scl-cell-x: 0px;
     display: block;
   }
 

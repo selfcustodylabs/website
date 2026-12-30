@@ -15,7 +15,7 @@ import styles from "./landing.module.css";
 export default function NotesTable({ notes }) {
   return (
     <div className="scl-tw">
-      <table role="table" className={clsx("scl-table", styles.notes)}>
+      <table role="table" className={clsx("scl-table scl-table--links", styles.notes)}>
         <thead role="rowgroup">
           <tr role="row">
             <th role="columnheader" scope="col">
@@ -32,7 +32,7 @@ export default function NotesTable({ notes }) {
               <td role="cell">
                 <time dateTime={note.date}>{formatDate(note.date)}</time>
               </td>
-              <th role="rowheader" scope="row">
+              <th role="rowheader" scope="row" className="scl-rowname">
                 <Link to={note.permalink} className="scl-link">
                   {note.title}
                 </Link>

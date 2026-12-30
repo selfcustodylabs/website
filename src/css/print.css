@@ -24,7 +24,6 @@
     --scl-ink: #000;
     --scl-ink-2: #000;
     --scl-muted: #333;
-    --scl-link-on: #000;
   }
 
   html,
@@ -97,8 +96,12 @@
     break-after: avoid;
   }
 
-  .markdown a {
-    text-decoration: underline;
+  /* The groove under a link is a background, which paper drops. */
+  .scl-link,
+  .markdown a:not([class*="_"]),
+  .mdx-page article a:not([class*="_"]) {
+    background: none !important;
+    text-decoration: underline !important;
   }
 
   .markdown a[href^="http"]::after {
@@ -131,8 +134,13 @@
     font-weight: 700;
   }
 
-  .scl-mark {
+  .scl-mark,
+  .scl-table--links .scl-rowname::before {
     display: none;
+  }
+
+  .scl-table.scl-table--links tbody .scl-rowname {
+    padding-left: var(--scl-cell-x);
   }
 
   .markdown table thead {

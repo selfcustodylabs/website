@@ -72,7 +72,7 @@ export default function GuideTable({ groups }) {
         </output>
       </div>
       <div className="scl-tw">
-        <table role="table" className={clsx("scl-table", styles.table)}>
+        <table role="table" className={clsx("scl-table scl-table--links", styles.table)}>
           <thead role="rowgroup">
             <tr role="row">
               {COLUMNS.map(([label], c) => (
@@ -94,7 +94,7 @@ export default function GuideTable({ groups }) {
           <tbody role="rowgroup">
             {shown.map((g) => (
               <tr key={g.permalink} role="row">
-                <th role="rowheader" scope="row">
+                <th role="rowheader" scope="row" className="scl-rowname">
                   <Link to={g.permalink} className="scl-link">
                     {g.name}
                   </Link>
@@ -128,7 +128,7 @@ const NOT_STATED = "Not stated";
 export function GuideGroupTable({ guides, label }) {
   return (
     <div className="scl-tw">
-      <table role="table" aria-label={label} className={clsx("scl-table", styles.group)}>
+      <table role="table" aria-label={label} className={clsx("scl-table scl-table--links", styles.group)}>
         <thead role="rowgroup">
           <tr role="row">
             {["Guide", "Time", "Cost", "Skill", "Last change"].map((h) => (
@@ -143,7 +143,7 @@ export function GuideGroupTable({ guides, label }) {
             const pages = pageCount(g.permalink);
             return (
               <tr key={g.permalink} role="row">
-                <th role="rowheader" scope="row">
+                <th role="rowheader" scope="row" className="scl-rowname">
                   <Link to={g.permalink} className="scl-link">
                     {g.name}
                   </Link>

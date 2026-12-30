@@ -1,4 +1,4 @@
-import React, { isValidElement } from "react";
+import React, { Children, isValidElement } from "react";
 import clsx from "clsx";
 
 import { readTable, textOf } from "@site/src/components/table/readTable";
@@ -16,6 +16,12 @@ function isBitGrid({ head, rows }) {
 function isBitColumn(cells) {
   const values = cells.map((cell) => textOf(cell).trim()).filter((text) => !/^[–-]?$/.test(text));
   return values.length > 0 && values.every((text) => /^[01]+$/.test(text));
+}
+
+/** Is a cell one link and nothing else? */
+function isLink(cell) {
+  const [only, ...rest] = Children.toArray(cell);
+  return rest.length === 0 && isValidElement(only) && Boolean(only.props.href);
 }
 
 function BitGrid({ head, rows }) {
@@ -87,6 +93,7 @@ export default function Table({ children }) {
     Math.max(label.length, ...rows.map((row) => textOf(row[c]).trim().length)),
   );
   const bits = head.map((_, c) => isBitColumn(rows.map((row) => row[c])));
+  const links = rows.length > 0 && rows.every((row) => isLink(row[0]));
   const compact = widest.reduce((sum, n) => sum + n, 0) <= COMPACT_CHARS;
 
   return (
@@ -98,6 +105,7 @@ export default function Table({ children }) {
           compact && "scl-table--compact",
           compact && head.length > 6 && "scl-table--many",
           !compact && head.length === 2 && "scl-table--pairs",
+          links && "scl-table--links",
         )}
       >
         <thead role="rowgroup">
@@ -116,6 +124,7 @@ export default function Table({ children }) {
                 <td
                   key={c}
                   role="cell"
+                  className={links && c === 0 ? "scl-rowname" : undefined}
                   data-label={labels[c] || undefined}
                   data-bits={bits[c] ? textOf(cell).trim() : undefined}
                 >

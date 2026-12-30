@@ -7,8 +7,12 @@
  * - A round mark carries every state. Solid orange is yes, on, or where you
  *   are; a ring is no, off, or not yet; half is partly. The same mark is in the
  *   sidebar, the table of contents, the comparison table and the notices.
- * - Orange is for those marks, the one main action and the rule under a link.
- *   Red is for a notice about losing coins, and for nothing else.
+ * - Orange is for those marks, the one main action and the link you are
+ *   pointing at. Red is for a notice about losing coins, and for nothing else.
+ * - A link never changes its words or their background. In running text a grey
+ *   rule under it fills with orange; where it names a row of a table or a list,
+ *   a ring in front of it does (.scl-link in theme/chrome.css, .scl-table--links
+ *   in tables.css).
  * - Steel (--scl-steel) is for plates: the homepage plate, the dice grids, the
  *   contents strip, the index plates. Never a background for reading.
  * - Archivo is one variable font used at three widths: wide for titles, normal
@@ -101,9 +105,10 @@
   --scl-wrap: 90rem;
   --scl-gutter: clamp(1rem, 2.8vw, 2.5rem);
 
-  /* The rule under a link and the text on it once it has filled (.scl-link). */
-  --scl-link-rule: var(--scl-hot);
-  --scl-link-on: var(--scl-on-hot);
+  /* The rule under a link (.scl-link), and what it fills with when you point at
+     it. Set again where the background is orange or red. */
+  --scl-link-rule: var(--scl-ring);
+  --scl-link-fill: var(--scl-hot);
 }
 
 /* Docusaurus / Infima read these. */

@@ -9,6 +9,8 @@
  *   with --many columns, one for each bit, they are all the same width.
  * - .scl-plate: a grid of bits (the dice guide), drawn as punched steel.
  *
+ * With --links, a link names every row, and the whole row is that link.
+ *
  * Everything inside a table is selected through :where(), so it weighs one class
  * and a component's own stylesheet can always override it.
  *
@@ -21,6 +23,11 @@
 
 .scl-tw {
   margin: 1.6rem 0;
+}
+
+/* The space at the left of a cell: 0 where a layout turns the rows into blocks. */
+:where(.scl-table) {
+  --scl-cell-x: 1rem;
 }
 
 .scl-table {
@@ -126,6 +133,76 @@
 
 .scl-table--many :where(td[data-bits="0"]) {
   color: var(--scl-muted);
+}
+
+/* ---------- rows that are links ---------- */
+
+/*
+ * The name is plain and a ring in front of it fills with orange, as in the
+ * lists on /learn/ (PageList). The cell that holds the link is .scl-rowname.
+ *
+ * The link covers its row. What holds it there is the transform: before version
+ * 27, Safari ignores position: relative on a <tr>, and every link would cover
+ * the whole table, so any click would open the last row.
+ */
+.scl-table--links tbody tr {
+  transform: translate(0);
+}
+
+/* Two classes on the table, to outweigh the cell padding a component sets for
+   its own layouts. No groove under the name: made clear rather than removed,
+   because the rule for links in Markdown outweighs anything written here. */
+.scl-table.scl-table--links tbody .scl-rowname {
+  --scl-link-rule: transparent;
+  --scl-link-fill: transparent;
+  padding-left: calc(var(--scl-cell-x) + 1.75rem);
+}
+
+.scl-table--links .scl-rowname::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: calc((1.42em - 14px) / 2) 0 0 -1.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--scl-ring);
+}
+
+.scl-table--links tbody tr:hover > .scl-rowname::before {
+  background: var(--scl-hot);
+  box-shadow: none;
+}
+
+.scl-table--links .scl-rowname > a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.scl-table--links .scl-rowname > a:focus-visible {
+  outline: none;
+}
+
+.scl-table--links .scl-rowname > a:focus-visible::before {
+  outline: 3px solid var(--scl-focus);
+  outline-offset: -3px;
+}
+
+/* Other links in the row stay on top, and leave the ring empty. */
+.scl-table--links tbody :not(.scl-rowname) > a {
+  position: relative;
+  z-index: 1;
+}
+
+.scl-table--links tbody tr:has(:not(.scl-rowname) > a:hover) > .scl-rowname::before {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--scl-ring);
+}
+
+@media (forced-colors: active) {
+  .scl-table--links .scl-rowname::before {
+    border: 2px solid;
+  }
 }
 
 /* A heading you can sort by. */
@@ -349,6 +426,10 @@
 /* ---------- phones: a row becomes a block ---------- */
 
 @media (max-width: 680px) {
+  .scl-table:where(:not(.scl-table--compact)) {
+    --scl-cell-x: 0px;
+  }
+
   .scl-table:where(:not(.scl-table--compact)),
   .scl-table:where(:not(.scl-table--compact)) :where(tbody) {
     display: block;
