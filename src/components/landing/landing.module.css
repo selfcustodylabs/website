@@ -74,6 +74,7 @@
 .bulletin a {
   --scl-link-rule: #ffffffb3;
   --scl-link-fill: #fff;
+  --scl-link-on: #fff;
   color: #fff;
 }
 

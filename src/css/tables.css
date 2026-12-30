@@ -155,6 +155,7 @@
 .scl-table.scl-table--links tbody .scl-rowname {
   --scl-link-rule: transparent;
   --scl-link-fill: transparent;
+  --scl-link-on: var(--scl-ink);
   padding-left: calc(var(--scl-cell-x) + 1.75rem);
 }
 

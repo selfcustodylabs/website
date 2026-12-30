@@ -58,8 +58,8 @@ li {
 }
 
 /* ===========================================
-   LINKS: a grey groove under the words that fills with orange, from the left,
-   when you reach it. The words and their background stay as they are.
+   LINKS: a grey groove under the words. When you reach it, it fills with
+   orange, from the left, and the words turn orange too.
    For links inside running text and tables. Lists of links (sidebar, contents,
    navbar) are plain: there the position already says they are links. So are
    links that name a table row (.scl-table--links in tables.css).
@@ -78,7 +78,9 @@ li {
   color: var(--scl-ink);
   font-weight: 560;
   text-decoration: none;
-  transition: background-size 0.2s;
+  transition:
+    background-size 0.2s,
+    color 0.2s;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -90,6 +92,7 @@ li {
   background-size:
     100% 2px,
     100% 2px;
+  color: var(--scl-link-on);
   text-decoration: none;
 }
 
@@ -285,6 +288,7 @@ li {
 .theme-announcement-bar {
   --scl-link-rule: #1b0d0099;
   --scl-link-fill: var(--scl-on-hot);
+  --scl-link-on: var(--scl-on-hot);
   border: 0;
   background: var(--scl-hot) !important;
   color: var(--scl-on-hot) !important;
@@ -1091,6 +1095,7 @@ li {
   --scl-note-fill: #fff;
   --scl-link-rule: #ffffffb3;
   --scl-link-fill: #fff;
+  --scl-link-on: #fff;
   background: var(--scl-danger);
   box-shadow:
     inset 0 2px 0 #ff8a73,
@@ -1176,7 +1181,7 @@ li {
 }
 
 .footer__copyright a:hover {
-  color: var(--scl-ink);
+  color: var(--scl-hot);
   text-decoration-color: var(--scl-hot);
 }
 

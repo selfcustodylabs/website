@@ -78,6 +78,6 @@
 }
 
 .next a:hover {
-  color: var(--scl-ink);
+  color: var(--scl-hot);
   text-decoration-color: var(--scl-hot);
 }
