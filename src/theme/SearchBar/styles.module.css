@@ -32,7 +32,9 @@
   font: 500 13px var(--scl-font-mono);
 }
 
-@media (max-width: 996px) {
+/* Just the icon on phones, and up to 1099px, where the full menu has no room for
+   the word: from 997px it wrapped "Resources" and cut the site's name. */
+@media (max-width: 1099px) {
   .trigger {
     justify-content: center;
     width: 44px;

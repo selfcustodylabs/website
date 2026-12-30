@@ -175,6 +175,7 @@ li {
   color: var(--scl-muted);
   font-size: 0.97rem;
   font-weight: 520;
+  white-space: nowrap;
 }
 
 .navbar__items > .navbar__item,
