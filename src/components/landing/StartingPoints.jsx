@@ -1,13 +1,12 @@
 import React from "react";
 import Link from "@docusaurus/Link";
-import clsx from "clsx";
 
 import styles from "./StartingPoints.module.css";
 
 function Step({ to, when, children }) {
   return (
     <Link to={to} className={styles.step}>
-      <span className={clsx("scl-mark", when === "Start with" && "scl-mark--yes")} aria-hidden="true" />
+      <span className="scl-mark" aria-hidden="true" />
       <span>
         <span className={styles.when}>{when} </span>
         {children}
@@ -17,8 +16,8 @@ function Step({ to, when, children }) {
 }
 
 /**
- * "Where are you starting from": a situation, the page to read first (a solid
- * mark) and the page after it (a ring).
+ * "Where are you starting from": a situation, the page to read first and the page
+ * after it. Both have a ring that fills with orange when you point at the link.
  *
  * @param {object} props
  * @param {Array<{ situation: string, start: [string, string], then: [string, string] }>} props.routes
