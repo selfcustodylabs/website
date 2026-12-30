@@ -593,7 +593,13 @@ li {
   margin-top: 3rem;
 }
 
+/* A ring beside the name, on the outer edge, as in "Where are you starting from?" */
 .pagination-nav__link {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 0.85rem;
+  align-content: start;
+  align-items: center;
   height: 100%;
   padding: 1.1rem 1.35rem;
   border: 0;
@@ -602,10 +608,38 @@ li {
   color: var(--scl-ink);
 }
 
+.pagination-nav__link--next {
+  grid-template-columns: minmax(0, 1fr) 20px;
+}
+
+.pagination-nav__link::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--scl-ring);
+}
+
+.pagination-nav__link--next::before {
+  grid-column: 2;
+}
+
 .pagination-nav__link:hover {
-  background: var(--scl-hot);
-  color: var(--scl-on-hot);
+  background: var(--scl-panel-hover);
+  color: var(--scl-ink);
   text-decoration: none;
+}
+
+.pagination-nav__link:hover::before {
+  background: var(--scl-hot);
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .pagination-nav__link::before {
+    border: 2px solid;
+  }
 }
 
 /* Side by side on a phone, a long word in a title would be cut in two. */
@@ -623,10 +657,6 @@ li {
   color: var(--scl-muted);
   font-size: 0.9rem;
   font-weight: 420;
-}
-
-.pagination-nav__link:hover .pagination-nav__sublabel {
-  color: inherit;
 }
 
 .pagination-nav__label {

@@ -11,8 +11,8 @@
  *   pointing at. Red is for a notice about losing coins, and for nothing else.
  * - A link never changes its words or their background. In running text a grey
  *   rule under it fills with orange; where it names a row of a table or a list,
- *   a ring in front of it does (.scl-link in theme/chrome.css, .scl-table--links
- *   in tables.css).
+ *   a card or a search result, a ring beside it does (.scl-link in
+ *   theme/chrome.css, .scl-table--links in tables.css).
  * - Steel (--scl-steel) is for plates: the homepage plate, the dice grids, the
  *   contents strip, the index plates. Never a background for reading.
  * - Archivo is one variable font used at three widths: wide for titles, normal

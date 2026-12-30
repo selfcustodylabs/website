@@ -5,12 +5,11 @@
 }
 
 .route {
+  /* How far a row reaches past the text's edge, and no further than the page's. */
+  --bleed: min(1.1rem, var(--scl-gutter));
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0.4rem 1.75rem;
-  align-items: center;
-  margin: 0 -1.1rem;
-  padding: 0.95rem 1.1rem;
+  margin: 0 calc(-1 * var(--bleed));
   border-top: var(--scl-rule);
 }
 
@@ -18,17 +17,19 @@
   border-bottom: var(--scl-rule);
 }
 
-.route:hover {
-  background: var(--scl-panel);
+/* The size of the names in PageList: this one is not a link, so it must not
+   outweigh the two that are. */
+.situation {
+  align-self: center;
+  padding: 0.95rem var(--bleed);
+  color: var(--scl-ink);
+  font-size: 1.14rem;
+  font-weight: 640;
+  font-stretch: 104%;
+  line-height: 1.3;
 }
 
-.situation {
-  color: var(--scl-ink);
-  font-size: clamp(1.19rem, 1.75vw, 1.5rem);
-  font-weight: 640;
-  font-stretch: 106%;
-  line-height: 1.2;
-}
+/* Two links to a row, so each lights up its own cell, not the row. */
 
 .step,
 .step:hover {
@@ -36,21 +37,29 @@
   gap: 0.75rem;
   align-items: center;
   min-height: 44px;
+  padding: 0.95rem var(--bleed);
   color: var(--scl-ink);
   font-weight: 560;
   line-height: 1.35;
+  text-decoration: none;
 }
 
 .step:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--scl-hot);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
+  background: var(--scl-panel);
+}
+
+.step:focus-visible {
+  outline-offset: -3px;
 }
 
 .step :global(.scl-mark) {
   width: 20px;
   height: 20px;
+}
+
+.step:hover :global(.scl-mark) {
+  background: var(--scl-hot);
+  box-shadow: none;
 }
 
 .when {
@@ -63,15 +72,10 @@
 @media (max-width: 900px) {
   .route {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    margin-inline: 0;
-    padding-inline: 0;
-  }
-
-  .route:hover {
-    background: none;
   }
 
   .situation {
     grid-column: 1 / -1;
+    padding-bottom: 0;
   }
 }

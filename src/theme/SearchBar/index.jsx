@@ -147,7 +147,11 @@ export default function SearchBar() {
           <div className={styles.foot}>
             <span>Search runs in your browser; your query is not sent anywhere.</span>
             {query.trim() && total > results.length ? (
-              <Link to={`/search/?q=${encodeURIComponent(query.trim())}`} onClick={hide}>
+              <Link
+                to={`/search/?q=${encodeURIComponent(query.trim())}`}
+                className="scl-link"
+                onClick={hide}
+              >
                 All {total} results
               </Link>
             ) : null}

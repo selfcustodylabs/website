@@ -141,10 +141,6 @@
 }
 
 .foot a {
-  color: var(--scl-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--scl-hot);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  align-self: start;
   white-space: nowrap;
 }
