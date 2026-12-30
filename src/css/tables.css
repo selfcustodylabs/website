@@ -5,8 +5,7 @@
  *
  * - .scl-table: the default. On a phone each row becomes a block, every cell
  *   under the name of its column, so nothing hides behind a sideways scroll.
- * - .scl-table--compact: short values (a hex table). Stays a grid at any width;
- *   with --many columns, one for each bit, they are all the same width.
+ * - .scl-table--compact: short values (a hex table). Stays a grid at any width.
  * - .scl-plate: a grid of bits (the dice guide), drawn as punched steel.
  *
  * With --links, a link names every row, and the whole row is that link.
@@ -106,33 +105,10 @@
   padding-block: 0.42rem;
 }
 
-.scl-table--many {
-  table-layout: fixed;
-}
-
-.scl-table--many :where(th, td) {
-  padding-inline: 0;
-  text-align: center;
-}
-
-.scl-table--many :where(th, td):is(:first-child, :last-child) {
-  width: 10%;
-}
-
-/* Bits are in the code font wherever they are. One to a column, a 0 steps back
-   so the 1s that add up stand out. */
+/* Bits are in the code font wherever they are. */
 .scl-table :where(td[data-bits]) {
   font-family: var(--scl-font-mono);
   font-size: 0.9em;
-}
-
-.scl-table--many :where(td[data-bits="1"]) {
-  color: var(--scl-ink);
-  font-weight: 700;
-}
-
-.scl-table--many :where(td[data-bits="0"]) {
-  color: var(--scl-muted);
 }
 
 /* ---------- rows that are links ---------- */
@@ -291,7 +267,6 @@
 .scl-plate {
   display: table;
   width: 100%;
-  min-width: 35rem;
   margin: 0;
   padding: 0.9rem 1.1rem 1rem;
   border: 0;
@@ -337,8 +312,11 @@
   color: inherit;
 }
 
-.scl-plate :where(td:first-child) {
+.scl-plate :where(td) {
   font-variant-numeric: tabular-nums;
+}
+
+.scl-plate :where(td:first-child) {
   font-weight: 700;
 }
 
@@ -384,43 +362,43 @@
   box-shadow: inset 0 0 0 1.5px #878e9266;
 }
 
-/* All eleven bits fit a phone's width, so a row never has to be scrolled. */
+/* All eleven bits, and a total, fit a phone's width, so a row never has to be
+   scrolled. */
 @media (max-width: 620px) {
-  .scl-table--many,
-  .scl-table--many :where(th, td[data-bits]) {
-    font-size: 0.8125rem;
-  }
-
-  .scl-table--many :where(th, td):first-child {
-    width: 8.5%;
-  }
-
-  /* Room for "1024" and for the totals. */
-  .scl-table--many :where(th, td):nth-child(2) {
-    width: 9%;
-  }
-
-  .scl-table--many :where(th, td):last-child {
-    width: 13%;
-  }
-
   .scl-plate {
-    min-width: 0;
-    padding: 0.6rem 0.5rem 0.7rem;
+    --hole: clamp(18px, 5.4vw, 21px);
+    padding: 0.6rem 0.4rem 0.7rem;
+    font-size: 0.94rem;
   }
 
   .scl-plate :where(th, td) {
     padding: 3px 0;
   }
 
+  .scl-plate :where(thead th) {
+    font-size: 0.8125rem;
+  }
+
   .scl-plate :where(:is(th, td):is(:nth-child(5), :nth-child(9))) {
-    border-right-width: 7px;
+    border-right-width: 6px;
   }
 
   .scl-plate :where(i) {
-    width: 21px;
-    height: 21px;
+    width: var(--hole);
+    height: var(--hole);
     font-size: 13px;
+  }
+}
+
+/* The smallest phones: 1024, 512, 256 and 128 stand on their side, or they touch. */
+@media (max-width: 350px) {
+  .scl-plate {
+    --hole: 17px;
+    font-size: 0.875rem;
+  }
+
+  .scl-plate :where(thead th:not([colspan]):is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5))) {
+    writing-mode: vertical-rl;
   }
 }
 

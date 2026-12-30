@@ -6,10 +6,13 @@ import { readTable, textOf } from "@site/src/components/table/readTable";
 /** Narrower than this many characters in all, a table fits a phone as a grid. */
 const COMPACT_CHARS = 38;
 
-/** A grid of single bits, as the dice guide has: at least 11 columns of 0, 1 or blank. */
+/** The bit a cell holds: "0", "1", or "" for one that is not known yet (blank or a dash). */
+const bitOf = (cell) => textOf(cell).trim().replace(/^[–-]$/, "");
+
+/** A grid of single bits, as the dice guide has: at least 11 columns of bits. */
 function isBitGrid({ head, rows }) {
   if (head.length < 12) return false;
-  return rows.every((row) => row.slice(1, 12).every((cell) => /^[01]?$/.test(textOf(cell).trim())));
+  return rows.every((row) => row.slice(1, 12).every((cell) => /^[01]?$/.test(bitOf(cell))));
 }
 
 /** Is every value of a column a string of bits (blanks and dashes aside)? */
@@ -56,11 +59,11 @@ function BitGrid({ head, rows }) {
             <tr key={r}>
               <td>{row[0]}</td>
               {row.slice(1, 12).map((cell, c) => {
-                const bit = textOf(cell).trim();
+                const bit = bitOf(cell);
                 return (
                   <td key={c}>
                     <i data-bit={bit} data-worked={isValidElement(cell) || undefined}>
-                      {cell}
+                      {bit && cell}
                     </i>
                   </td>
                 );
@@ -103,7 +106,6 @@ export default function Table({ children }) {
         className={clsx(
           "scl-table",
           compact && "scl-table--compact",
-          compact && head.length > 6 && "scl-table--many",
           !compact && head.length === 2 && "scl-table--pairs",
           links && "scl-table--links",
         )}
